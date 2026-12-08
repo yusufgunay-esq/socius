@@ -35,6 +35,17 @@ export interface RosterSummary {
   wandererBotId: string | null;
 }
 
+/** How the 1 000-name pool divides across play rhythms. One table. */
+export const CADENCE_SHARES = {
+  casual: 0.42,
+  regular: 0.28,
+  hardcore: 0.1,
+  nightOwl: 0.05,
+  raider: 0.08,
+  weekend: 0.05,
+  hyperfocus: 0.02,
+} as const;
+
 const NICK_ROOTS = [
   "ShadowKite", "CritHappens", "LootGoblin", "NoManaLeft", "FrostByte", "LagWasReal",
   "TankYou", "HealPlz", "KaranlikOk", "GeceAvcisi", "PullMaster", "SableWolf",
@@ -68,7 +79,7 @@ export function generateLivingRoster(
   partial: Partial<RosterConfig> = {}
 ): RosterSummary {
   const cfg: RosterConfig = {
-    poolSize: partial.poolSize ?? 300,
+    poolSize: partial.poolSize ?? 1000,
     rng: partial.rng ?? cryptoRandom01,
     zones: partial.zones ?? ["capital_hub", "iron_valley", "dusk_woods", "frost_peak"],
     preExistingCliqueRatio: partial.preExistingCliqueRatio ?? 0.35,
@@ -89,6 +100,27 @@ export function generateLivingRoster(
 
     // Staggered schedules across 72h (4320 min) so online roster rotates organically.
     const scheduleRoll = rng();
+    let cadence: LoginCadence = { type: "REGULAR_CYCLE", organic: true };
+    const rhythmRoll = rng();
+    let rhythmCursor = 0;
+    for (const [rhythm, share] of Object.entries(CADENCE_SHARES) as Array<[keyof typeof CADENCE_SHARES, number]>) {
+      rhythmCursor += share;
+      if (rhythmRoll <= rhythmCursor) {
+        if (rhythm === "raider") cadence = { type: "RAIDER", daysOfWeek: rng() < 0.5 ? [1, 3] : [2, 4], startMinute: 1200, sessionMinutes: 180 };
+        else if (rhythm === "weekend") cadence = { type: "WEEKEND", startMinute: 780, sessionMinutes: 150 };
+        else if (rhythm === "hyperfocus")
+          cadence = {
+            type: "HYPERFOCUS_BURST",
+            burstDaysMin: 4,
+            burstDaysMax: 8,
+            hiatusDaysMin: 14,
+            hiatusDaysMax: 60,
+            dailySessionMinutes: 120,
+          };
+        break;
+      }
+    }
+
     let sessionMinutes: number;
     let offlineMinutes: number;
     if (scheduleRoll < 0.45) {
@@ -124,7 +156,7 @@ export function generateLivingRoster(
       sessionMinutes,
       offlineMinutes,
       phaseOffsetMinutes,
-      cadence: { type: "REGULAR_CYCLE", organic: true },
+      cadence,
     });
     society.ensureState(botId);
     botIds.push(botId);

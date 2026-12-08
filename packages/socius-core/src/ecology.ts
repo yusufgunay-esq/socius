@@ -25,7 +25,11 @@ export type LoginCadence =
   | { type: "REGULAR_CYCLE"; organic?: boolean }
   | { type: "MIN_GAP_DAYS"; minGapDays: number; sessionMinutes: number; phaseOffsetMinutes?: number; organic?: boolean }
   | { type: "MONTHLY_STREAK"; streakDays: number; startDayOfMonth?: number; dailySessionMinutes: number; dailyStartMinute?: number; organic?: boolean }
-  | { type: "HYPERFOCUS_BURST"; burstDaysMin: number; burstDaysMax: number; hiatusDaysMin: number; hiatusDaysMax: number; dailySessionMinutes: number };
+  | { type: "HYPERFOCUS_BURST"; burstDaysMin: number; burstDaysMax: number; hiatusDaysMin: number; hiatusDaysMax: number; dailySessionMinutes: number }
+  /** Two fixed raid evenings a week, always with the guild. 0 = Monday. */
+  | { type: "RAIDER"; daysOfWeek: number[]; startMinute: number; sessionMinutes: number; organic?: boolean }
+  /** Saturday/Sunday players. */
+  | { type: "WEEKEND"; startMinute: number; sessionMinutes: number; organic?: boolean };
 
 export interface BotProfile {
   botId: string;
@@ -65,6 +69,8 @@ export interface EcologyConfig {
   preventVendorArbitrage: boolean;
   disableBidFightAgainstPlayers: boolean;
   endgameItemLevelLimit: number;
+  /** Hard cap on simultaneously online bots so a home PC copes (default 300). */
+  maxOnline: number;
   governor?: Partial<GovernorConfig>;
   easterEgg?: {
     enabled: boolean;
@@ -76,6 +82,7 @@ export interface EcologyConfig {
 
 export const DEFAULT_ECOLOGY_CONFIG: EcologyConfig = {
   maxRawMemoriesPerBot: 24,
+  maxOnline: 300,
   smartScaleFloorMs: 50,
   smartScaleCeilingMs: 200,
   marketMinMultiplier: 0.75,
@@ -342,10 +349,22 @@ export class SociusEngine {
         const pos = ((serverMinute + bot.phaseOffsetMinutes) % baseCycle + baseCycle) % baseCycle;
         if (!c?.organic) return pos < bot.sessionMinutes;
         // Organic per-cycle variance (+/- 30% session length & start drift) so bots never feel like clockwork
-        const drift = Math.floor(hash01(`${this.worldSalt}:${bot.botId}:d:${cycleIdx}`) * Math.min(45, bot.offlineMinutes * 0.25));
-        const durScale = 0.7 + hash01(`${this.worldSalt}:${bot.botId}:l:${cycleIdx}`) * 0.6;
-        const sessionLen = Math.max(10, Math.floor(bot.sessionMinutes * durScale));
-        return pos >= drift && pos < drift + sessionLen;
+        // People play after work: a daily window that leans to the evening and runs
+        // longer at weekends. Some days they simply do not log in.
+        const minuteOfDay = ((serverMinute % 1440) + 1440) % 1440;
+        const dayOfWeek = ((Math.floor(serverMinute / 1440) % 7) + 7) % 7;
+        const day = Math.floor(serverMinute / 1440);
+        if (hash01(`${this.worldSalt}:${bot.botId}:skip:${day}`) < 0.1) return false;
+        const startRoll = hash01(`${this.worldSalt}:${bot.botId}:start`);
+        // ~12% play at night, the rest lean to the evening.
+        const startHour =
+          startRoll < 0.12
+            ? Math.floor((startRoll / 0.12) * 6)
+            : Math.floor(7 + 15 * Math.pow((startRoll - 0.12) / 0.88, 0.7));
+        const weekend = dayOfWeek === 5 || dayOfWeek === 6;
+        const durScale = 0.7 + hash01(`${this.worldSalt}:${bot.botId}:l:${day}`) * 0.6;
+        const windowLen = Math.max(150, Math.floor(bot.sessionMinutes * durScale)) + (weekend ? 150 : 0);
+        return minuteOfDay >= startHour * 60 && minuteOfDay < Math.min(1440, startHour * 60 + windowLen);
       }
       if (c.type === "MIN_GAP_DAYS") {
         const gapCycle = Math.max(1, c.minGapDays * 1440);
@@ -357,6 +376,13 @@ export class SociusEngine {
         return pos >= startDrift && pos < startDrift + dur;
       }
       const minuteOfDay = ((serverMinute % 1440) + 1440) % 1440;
+      const dayOfWeek = ((Math.floor(serverMinute / 1440) % 7) + 7) % 7; // 0 = Monday
+      if (c.type === "RAIDER") {
+        return c.daysOfWeek.includes(dayOfWeek) && minuteOfDay >= c.startMinute && minuteOfDay < c.startMinute + c.sessionMinutes;
+      }
+      if (c.type === "WEEKEND") {
+        return (dayOfWeek === 5 || dayOfWeek === 6) && minuteOfDay >= c.startMinute && minuteOfDay < c.startMinute + c.sessionMinutes;
+      }
       if (c.type === "MONTHLY_STREAK") {
         const monthIdx = Math.floor(serverMinute / (30 * 1440));
         const dayOfMonth = (Math.floor(serverMinute / 1440) % 30) + 1;
@@ -434,6 +460,31 @@ export class SociusEngine {
       } else {
         bot.tier = "HIBERNATED";
         hibernatedCount++;
+      }
+    }
+
+    // Home-PC cap: above maxOnline, the lowest-salience bots stay offline.
+    const onlineBots = () =>
+      [...this.bots.values()].filter((bot) => bot.tier !== "OFFLINE" && !bot.boundOwnerId && bot.controlMode !== "HUMAN_POSSESSED");
+    const online = onlineBots();
+    if (this.config.maxOnline > 0 && online.length > this.config.maxOnline) {
+      const salience = (bot: BotProfile): number => {
+        const humans = zoneMap.get(bot.currentZoneId)?.humanPlayerCount ?? 0;
+        return (humans > 0 ? 1000 : 0) + Math.min(999, bot.sessionMinutes) + hash01(`${this.worldSalt}:${bot.botId}:sal`);
+      };
+      const keep = new Set(
+        online
+          .sort((a, b) => salience(b) - salience(a) || a.botId.localeCompare(b.botId))
+          .slice(0, this.config.maxOnline)
+          .map((bot) => bot.botId)
+      );
+      for (const bot of online) {
+        if (keep.has(bot.botId)) continue;
+        if (bot.tier === "ACTIVE") activeCount--;
+        else if (bot.tier === "COARSE") coarseCount--;
+        else hibernatedCount--;
+        bot.tier = "OFFLINE";
+        offlineCount++;
       }
     }
 

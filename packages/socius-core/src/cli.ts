@@ -22,6 +22,7 @@ import {
   runSociusBenchmark,
   SociusBridgeRunner,
   generateBotPersonality,
+  chooseActivity,
   planSession,
   cryptoRandom01,
   tuneIkvGameplay,
@@ -223,6 +224,87 @@ function runWire(args: string[]): void {
   }, 1000);
 }
 
+
+function runPopulation(args: string[]): void {
+  const valueOf = (flag: string, fallback: number): number => {
+    const idx = args.indexOf(flag);
+    return idx >= 0 && args[idx + 1] ? Number(args[idx + 1]) : fallback;
+  };
+  const pool = valueOf("--pool", 1000);
+  const days = valueOf("--days", 30);
+  const maxOnline = valueOf("--max-online", 300);
+
+  const zones: ZoneState[] = [
+    { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 0, isSafeHub: true, isScenic: true },
+    { zoneId: "iron_valley", minLevel: 15, maxLevel: 35, humanPlayerCount: 0, isSafeHub: false },
+    { zoneId: "dusk_woods", minLevel: 30, maxLevel: 55, humanPlayerCount: 0, isSafeHub: false },
+    { zoneId: "frost_peak", minLevel: 55, maxLevel: 80, humanPlayerCount: 0, isSafeHub: false },
+  ];
+
+  const engine = new SociusEngine({ maxOnline });
+  const society = new LivingSociety(engine);
+  const roster = generateLivingRoster(engine, society, {
+    poolSize: pool,
+    zones: zones.map((z) => z.zoneId),
+  });
+  const ids = [...Array(roster.totalRegistered - (roster.wandererBotId ? 1 : 0)).keys()].map(
+    (i) => `player_${String(i + 1).padStart(3, "0")}`
+  );
+  if (roster.wandererBotId) ids.push(roster.wandererBotId);
+
+  const hourly = Array.from({ length: 24 }, () => ({ sum: 0, samples: 0 }));
+  let weekday = { sum: 0, samples: 0 };
+  let weekend = { sum: 0, samples: 0 };
+  let peak = 0;
+  const onlineDays = new Map<string, Set<number>>();
+
+  for (let minute = 0; minute < days * 1440; minute += 30) {
+    engine.tickEcology(minute, zones, 20);
+    let online = 0;
+    for (const id of ids) {
+      const bot = engine.getBot(id);
+      if (bot && bot.tier !== "OFFLINE") {
+        online++;
+        const day = Math.floor(minute / 1440);
+        const set = onlineDays.get(id) ?? new Set<number>();
+        set.add(day);
+        onlineDays.set(id, set);
+      }
+    }
+    peak = Math.max(peak, online);
+    const hour = Math.floor((minute % 1440) / 60);
+    hourly[hour].sum += online;
+    hourly[hour].samples += 1;
+    const dayOfWeek = Math.floor(minute / 1440) % 7;
+    if (dayOfWeek === 5 || dayOfWeek === 6) {
+      weekend.sum += online;
+      weekend.samples += 1;
+    } else {
+      weekday.sum += online;
+      weekday.samples += 1;
+    }
+  }
+
+  const averages = hourly.map((h) => (h.samples > 0 ? h.sum / h.samples : 0));
+  const trough = averages.reduce((min, value) => Math.min(min, value), Number.POSITIVE_INFINITY);
+  const prime = averages.reduce((max, value) => Math.max(max, value), 0);
+  console.log(`[Socius Population] pool=${roster.totalRegistered} days=${days} maxOnline=${maxOnline}`);
+  console.log("[Socius Population] hour  avg-online");
+  averages.forEach((value, hour) => console.log(`  ${String(hour).padStart(2, "0")}:00  ${value.toFixed(1)}`));
+  console.log(`[Socius Population] peak online = ${peak} (cap ${maxOnline})`);
+  console.log(`[Socius Population] prime/trough = ${(prime / trough).toFixed(2)}x`);
+  console.log(
+    `[Socius Population] weekend/weekday = ${((weekend.sum / weekend.samples) / (weekday.sum / weekday.samples)).toFixed(2)}x`
+  );
+
+  let maxGap = 0;
+  for (const set of onlineDays.values()) {
+    const sorted = [...set].sort((a, b) => a - b);
+    for (let i = 1; i < sorted.length; i++) maxGap = Math.max(maxGap, sorted[i] - sorted[i - 1] - 1);
+  }
+  console.log(`[Socius Population] largest offline gap between bursts = ${maxGap} days`);
+}
+
 const cmd = process.argv[2] ?? "demo";
 if (cmd === "demo") {
   runDemo();
@@ -230,6 +312,8 @@ if (cmd === "demo") {
   runBenchmark(process.argv[3], process.argv[4]);
 } else if (cmd === "bridge") {
   runBridge(process.argv[3], process.argv[4]);
+} else if (cmd === "population") {
+  runPopulation(process.argv.slice(3));
 } else if (cmd === "wire") {
   runWire(process.argv.slice(3));
 } else if (cmd === "init:cmangos") {

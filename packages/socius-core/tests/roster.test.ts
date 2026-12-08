@@ -196,3 +196,65 @@ test("Non-Deterministic OS Entropy Rule: two fresh worlds never produce identica
   }
   assert.ok(diffCount >= 50, `Expected non-deterministic OS entropy across runs, got ${diffCount} diffs`);
 });
+
+test("Population 017: prime time and weekends are busier, the home-PC cap holds, bursts gap 14+ days", () => {
+  const zones: ZoneState[] = [
+    { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 0, isSafeHub: true, isScenic: true },
+    { zoneId: "iron_valley", minLevel: 15, maxLevel: 35, humanPlayerCount: 0, isSafeHub: false },
+    { zoneId: "dusk_woods", minLevel: 30, maxLevel: 55, humanPlayerCount: 0, isSafeHub: false },
+    { zoneId: "frost_peak", minLevel: 55, maxLevel: 80, humanPlayerCount: 0, isSafeHub: false },
+  ];
+  const engine = new SociusEngine({ maxOnline: 300 });
+  const society = new LivingSociety(engine);
+  const roster = generateLivingRoster(engine, society, { poolSize: 300, zones: zones.map((z) => z.zoneId) });
+  const ids = [...Array(roster.totalRegistered - (roster.wandererBotId ? 1 : 0)).keys()].map(
+    (i) => `player_${String(i + 1).padStart(3, "0")}`
+  );
+
+  const hourly = Array.from({ length: 24 }, () => ({ sum: 0, samples: 0 }));
+  let weekday = { sum: 0, samples: 0 };
+  let weekend = { sum: 0, samples: 0 };
+  let peak = 0;
+  const days = 45;
+  const burstDays = new Map<string, Set<number>>();
+
+  for (let minute = 0; minute < days * 1440; minute += 30) {
+    engine.tickEcology(minute, zones, 20);
+    let online = 0;
+    for (const id of ids) {
+      const bot = engine.getBot(id);
+      if (!bot) continue;
+      if (bot.tier !== "OFFLINE") {
+        online++;
+        if (bot.cadence?.type === "HYPERFOCUS_BURST") {
+          const set = burstDays.get(id) ?? new Set<number>();
+          set.add(Math.floor(minute / 1440));
+          burstDays.set(id, set);
+        }
+      }
+    }
+    peak = Math.max(peak, online);
+    const hour = Math.floor((minute % 1440) / 60);
+    hourly[hour].sum += online;
+    hourly[hour].samples += 1;
+    const dayOfWeek = Math.floor(minute / 1440) % 7;
+    if (dayOfWeek === 5 || dayOfWeek === 6) { weekend.sum += online; weekend.samples++; }
+    else { weekday.sum += online; weekday.samples++; }
+  }
+
+  const avg = (bucket: { sum: number; samples: number }) => bucket.sum / Math.max(1, bucket.samples);
+  const hourlyAvg = hourly.map((h) => (h.samples ? h.sum / h.samples : 0));
+  const trough = hourlyAvg[4];
+  const prime = Math.max(...hourlyAvg);
+  assert.ok(prime >= 3 * Math.max(1, trough), `prime ${prime} vs 04:00 ${trough}`);
+  assert.ok(avg(weekend) >= 1.3 * avg(weekday), `weekend ${avg(weekend)} vs weekday ${avg(weekday)}`);
+  assert.ok(peak <= 300, `peak ${peak} above cap`);
+
+  assert.ok(burstDays.size > 0, "at least one burst bot in the pool");
+  let maxGap = 0;
+  for (const set of burstDays.values()) {
+    const sorted = [...set].sort((a, b) => a - b);
+    for (let i = 1; i < sorted.length; i++) maxGap = Math.max(maxGap, sorted[i] - sorted[i - 1] - 1);
+  }
+  assert.ok(maxGap >= 14, `burst gap ${maxGap}`);
+});

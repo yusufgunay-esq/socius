@@ -21,7 +21,13 @@
       "Playerbots.botActiveAloneSmartScaleWhenMaxLevel",
       "Playerbots.DynamicReactDelay",
       "Playerbots.EnableNewRpgStrategy",
-      "Playerbots.RandomBotGuildCount"
+      "Playerbots.RandomBotGuildCount",
+      "Playerbots.SyncLevelWithPlayers",
+      "Playerbots.RandomBotMinLevel",
+      "Playerbots.RandomBotMaxLevel",
+      "Playerbots.AutoGearCommand",
+      "Playerbots.AutoGearCommandAltBots",
+      "Playerbots.TwoRoundsGearInit"
     ]
   },
   "mod_ahbot.conf": {

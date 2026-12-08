@@ -50,6 +50,15 @@ export function generateAzerothCoreConfigs(profile: AzerothCoreStackProfile): {
     "Playerbots.DynamicReactDelay = 1",
     "Playerbots.EnableNewRpgStrategy = 1",
     "Playerbots.RandomBotGuildCount = 20",
+    "# Socius-managed bots keep the level and gear they earned (no re-levelling or re-gearing).",
+    "# Keys verified in playerbots.conf.dist: SyncLevelWithPlayers:757, RandomBotMinLevel:752,",
+    "# RandomBotMaxLevel:753, AutoGearCommand:607, AutoGearCommandAltBots:611, TwoRoundsGearInit:311.",
+    "Playerbots.SyncLevelWithPlayers = 0",
+    "Playerbots.RandomBotMinLevel = 1",
+    "Playerbots.RandomBotMaxLevel = 80",
+    "Playerbots.AutoGearCommand = 0",
+    "Playerbots.AutoGearCommandAltBots = 0",
+    "Playerbots.TwoRoundsGearInit = 0",
   ].join("\n");
 
   const ahBotConf = [
