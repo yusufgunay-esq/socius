@@ -1,0 +1,39 @@
+{
+  "profileName": "default-living-mmo-server",
+  "targetConcurrency": {
+    "registeredBots": 120,
+    "targetOnlineRatio": 0.45,
+    "maxActiveFullTickBots": 24,
+    "hibernationRule": "empty_zone_auto_hibernate"
+  },
+  "memory": {
+    "maxRawMemoriesPerBot": 24,
+    "scoringWeights": { "recency": 0.5, "relevance": 3.0, "importance": 2.0 },
+    "condensationKeepRatio": 0.6
+  },
+  "market": {
+    "enabled": true,
+    "antiInflationMinMultiplier": 0.75,
+    "antiInflationMaxMultiplier": 1.35,
+    "personaMix": { "STINGY": 0.3, "FAIR": 0.5, "GREEDY": 0.2 }
+  },
+  "chatter": {
+    "mode": "ZERO_API_TEMPLATE",
+    "chatCooldownMs": 45000,
+    "optionalLocalLlm": {
+      "enabled": false,
+      "provider": "ollama",
+      "endpoint": "http://localhost:11434"
+    }
+  },
+  "pawaCombatSeam": {
+    "enabled": false,
+    "pipeExtCoachToPartyChat": true
+  },
+  "easterEgg": {
+    "enabled": true,
+    "wandererName": "Hottestmanalive",
+    "intervalMinutes": 240,
+    "stayMinutes": 10
+  }
+}

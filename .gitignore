@@ -1,0 +1,16 @@
+_claude/
+_rea_*/
+_ekran/
+_demo/
+.claude/
+REA*.md
+docs/*REA*
+node_modules/
+out/
+*.ndjson
+*.state.json
+*.tmp
+_DRIVE-UYARI.md
+_GEMINI-DURUM.md
+_guncelleme/
+.env

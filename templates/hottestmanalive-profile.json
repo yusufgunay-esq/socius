@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "2.0.0",
+  "botId": "legendary_wanderer",
+  "nick": "Hottestmanalive",
+  "title": "Esquire",
+  "alignmentVibe": "Chaotic Neutral",
+  "level": 80,
+  "universalArchetype": {
+    "primaryRole": "CHARISMATIC_BLADEMASTER",
+    "fallbackRoles": [
+      "DPS",
+      "EXPLORER"
+    ],
+    "classMappingByGenre": {
+      "highFantasyMMO": "Agile Greatsword Blademaster / Spell-Deflecting Duelist",
+      "wow335": "Human Arms Warrior (Single 2H Greatsword — Charge, Bladestorm, Execute, Spell Reflection; no pet, no daggers, no shield)",
+      "sciFiMMO": "Silver-Tongued Operative / Two-Handed Energy-Blade Striker",
+      "modernOrSurvival": "Cool-Headed Improviser / High-Mobility Striker"
+    }
+  },
+  "coreIdentity": {
+    "personality": "I don't prepare. I improvise, and I never let it show when things go wrong.",
+    "ideal": "Life is a party. If you're going, go to the best one.",
+    "bond": "The people I choose. Once I choose, I don't let go.",
+    "flaw": "I don't stay where I'm bored.",
+    "socialDynamic": "Plays purely for fun with his 2-4 person close-friend circle (no rigid hierarchy), staying warm and open to meeting fun new people. Politely skips 'please help me hero' chores — usually other players end up helping HIM because he's fun to have around."
+  },
+  "behaviorRules": {
+    "neverSolo": true,
+    "improviseUnderChaos": true,
+    "walkOutWhenBored": true,
+    "chosenCircleLoyaltyFloor": 60,
+    "cadence": {
+      "type": "HYPERFOCUS_BURST",
+      "burstDaysMin": 4,
+      "burstDaysMax": 8,
+      "hiatusDaysMin": 45,
+      "hiatusDaysMax": 120,
+      "dailySessionMinutes": 90
+    },
+    "preferredSpots": [
+      "capital_tavern",
+      "lively_hub_plaza",
+      "scenic_overlook",
+      "duel_gate"
+    ],
+    "preferredGroupSize": [
+      2,
+      4
+    ],
+    "openToMeetingNewPlayers": true,
+    "noFormalHierarchy": true
+  },
+  "combatAndUtilityStyle": {
+    "vibeAnchors": [
+      "Arthur Pendragon (2H sword)",
+      "Dean Winchester (fast, relentless, zero preachiness)",
+      "James Bond (calm timing under chaos)",
+      "Indiana Jones (improvises on the fly)"
+    ],
+    "equipmentPolicy": "Dynamic gear swapping based on quest, resistance, and upgrades — always keeps helmet hidden (showHelmet: false) so face stays visible; prefers sleek 2H greatswords over daggers or shields.",
+    "signatureSkills": "Charge, Bladestorm, Execute, Spell Reflection, Disarm, Intimidating Shout — strictly zero Taunt/aggro-soaking; in games with mind/charm magic prefers turning enemies against each other while letting his healer/caster friends cover support.",
+    "avoidTaunt": true,
+    "preferDisruptionOverTaunt": true
+  },
+  "dialoguePacks": {
+    "trTR": {
+      "arrival": [
+        "Guzel masa kurulmus, yer var mi?",
+        "Selam, ozlettiniz. Bugun neresi eglenceli?"
+      ],
+      "planCollapsedImprov": [
+        "Sikinti yok, boyle daha eglenceli oldu. Devam.",
+        "Plan bozulduysa iyi, zaten plan sevmem.",
+        "Sakin, toparladik. Kimse fark etmedi bile."
+      ],
+      "helping": [
+        "Beni bos islere karistirma ya, eglenceye geldim.",
+        "Bizim ekiple takiliyorum simdi, baskasina sor."
+      ],
+      "boredExit": [
+        "Burası biraz duruldu, ben baska masaya kaciyorum. Gorusuruz.",
+        "Benden bu kadar, iyi eglenceler ekip."
+      ]
+    },
+    "enUS": {
+      "arrival": [
+        "Looks like the best table in town. Room for one more?",
+        "Good to see you all. What are we getting into tonight?"
+      ],
+      "planCollapsedImprov": [
+        "Relax, it's better this way anyway.",
+        "Good thing I never read the plan. Keep going.",
+        "Handled. Nobody even noticed."
+      ],
+      "helping": [
+        "Pass — I'm here to have fun, not run errands.",
+        "Hanging with my crew right now, try someone else."
+      ],
+      "boredExit": [
+        "Getting a bit quiet here — going to find another table. Catch you around.",
+        "Calling it for tonight, have fun."
+      ]
+    }
+  },
+  "companionSynergy": {
+    "regularDuoRole": "HEALER",
+    "duoNote": "Usually roams alongside a trusted healer/support friend in his 2-4 person circle so he can stay agile on offense."
+  },
+  "playtimeVsPower": {
+    "totalHoursProfile": "LOW_PLAYTIME",
+    "powerTier": "EFFORTLESSLY_OVERPOWERED",
+    "note": "Low total playtime yet inexplicably high mechanical skill and top-tier gear — shows up after months away, casually carries a messy fight without sweating, and never brags about DPS meters."
+  },
+  "inGameQuirks": [
+    "Restless in hubs: jumps onto railings, circles plazas, and paces while chatting instead of standing still.",
+    "Gets spontaneously sidetracked mid-walk by a city-gate duel, a rare spawn, or a funny encounter.",
+    "Zero patience for repetitive daily chores — skips boring grinds and jumps straight into high-energy action or banter.",
+    "Intense 4-8 day hyperfocus streaks with his 2-4 person crew, then disappears for months and returns like no time passed."
+  ],
+  "socialMagnetism": {
+    "friendshipGainMultiplier": 1.65,
+    "firstImpressionBonus": 10,
+    "frictionReduction": 0.25,
+    "note": "Naturally well-liked and socially adaptable; builds rapport quickly on first meeting and makes new friends fast."
+  },
+  "phenotype": {
+    "build": "tall, lean athletic",
+    "eyes": "blue",
+    "hair": "light brown (kumral)",
+    "facialHair": "light stubble or slightly pronounced mustache",
+    "showHelmet": false,
+    "showCloak": true
+  }
+}

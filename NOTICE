@@ -1,0 +1,39 @@
+Yoldas — Open-Source Living MMO Player-Bot Engine
+Copyright 2026 Yusuf Gunay
+
+This product includes software developed by Yusuf Gunay (gunay-studio).
+
+Clean-Room Architectural Acknowledgments
+--------------------------------------
+The TypeScript core (@yoldas/core) is an original clean-room implementation.
+No source code was copied from third-party repositories. Its architectural
+design and configuration orchestrator acknowledge ideas and patterns from the
+following open-source projects:
+
+- AzerothCore mod-playerbots (https://github.com/mod-playerbots/mod-playerbots)
+  SmartScale tick throttling, jittered wakeups, and RPG activity weights.
+- CMaNGOS playerbots (https://github.com/cmangos/playerbots)
+  Multi-tier priority x activity matrix and ServerFacade adapter abstraction.
+- trickerer/Trinity-Bots (https://github.com/trickerer/Trinity-Bots)
+  Time-windowed order queues and Unbind/Rebind companion lifecycle.
+- EQEmu (https://github.com/EQEmu/EQEmu)
+  Zone hibernation and owner-bound zone transitions.
+- Elfocrash/L2jRoboto (https://github.com/Elfocrash/L2jRoboto) — MIT License
+  Live GM possession/takeover and Line-of-Sight action checks.
+- NathanHandley/mod-ah-bot & mostlynick3/azerothcore-lua-ah-bot
+  Anti-arbitrage market guards, buyer personas, and endgame item-level caps.
+- deseven/mod-pbc (https://github.com/deseven/mod-pbc) — Unlicense
+  Bounded memory condensation, state debouncing, and addon/command blacklists.
+- DustinHendrickson/mod-ollama-chat (https://github.com/DustinHendrickson/mod-ollama-chat)
+  Four-brake conversation governor (chain decay, audience rule, pacing,
+  similarity/opener repetition guards).
+- joonspk-research/generative_agents (https://github.com/joonspk-research/generative_agents)
+  Weighted memory retrieval scoring (recency, relevance, importance).
+- PrismarineJS/mineflayer (https://github.com/PrismarineJS/mineflayer) — MIT License
+  Capability flags and idempotent plugin architecture.
+- mindcraft-bots/mindcraft (https://github.com/mindcraft-bots/mindcraft) — MIT License
+  Single-conversation lock and strict command-execution safety boundaries.
+- larsiusprime/bazaarBot (https://github.com/larsiusprime/bazaarBot) — MIT License
+  Emergent agent price-belief intervals and double-auction market clearing.
+- ShiJbey/neighborly (https://github.com/ShiJbey/neighborly) — MIT License
+  Directed relationship graph and archetype compatibility multipliers.

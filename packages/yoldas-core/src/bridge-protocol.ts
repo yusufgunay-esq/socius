@@ -1,0 +1,72 @@
+/**
+ * Yoldas — Live Server Bridge Protocol (NDJSON / HTTP IPC, v0.4.0)
+ *
+ * Connects @yoldas/core to any live MMO server (AzerothCore Eluna Lua,
+ * TrinityCore, CMaNGOS, EQEmu, Mineflayer, or custom Godot/Unity/Rust server)
+ * using zero-dependency newline-delimited JSON (NDJSON) packets.
+ */
+
+export interface BridgeInboundEvent {
+  type: "TICK" | "PLAYER_LOGIN" | "PLAYER_LOGOUT" | "CHAT_RECEIVED" | "COMBAT_WIPE" | "HELP_REQUEST";
+  timestampMs: number;
+  zoneId?: string;
+  actorId?: string;
+  actorName?: string;
+  payload?: Record<string, unknown>;
+}
+
+export interface BridgeOutboundCommand {
+  command: "SPAWN_BOT" | "DESPAWN_BOT" | "SEND_CHAT" | "INVITE_PARTY" | "EXECUTE_TACTIC" | "POST_AUCTION";
+  botId: string;
+  params: Record<string, unknown>;
+}
+
+export interface BridgeTickResponse {
+  ok: true;
+  processedEvents: number;
+  commands: BridgeOutboundCommand[];
+}
+
+export class YoldasBridgeProtocol {
+  private readonly handlers = new Map<
+    BridgeInboundEvent["type"],
+    (event: BridgeInboundEvent) => BridgeOutboundCommand[]
+  >();
+
+  on(
+    type: BridgeInboundEvent["type"],
+    handler: (event: BridgeInboundEvent) => BridgeOutboundCommand[]
+  ): void {
+    this.handlers.set(type, handler);
+  }
+
+  /**
+   * Parses one or more NDJSON lines from a game server bridge and returns
+   * serialized NDJSON outbound commands.
+   */
+  processNdjsonBatch(ndjsonInput: string): BridgeTickResponse {
+    const lines = ndjsonInput
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+
+    const commands: BridgeOutboundCommand[] = [];
+    let processedEvents = 0;
+
+    for (const line of lines) {
+      const parsed = JSON.parse(line) as BridgeInboundEvent;
+      if (!parsed || typeof parsed.type !== "string") continue;
+      processedEvents += 1;
+      const handler = this.handlers.get(parsed.type);
+      if (handler) {
+        commands.push(...handler(parsed));
+      }
+    }
+
+    return { ok: true, processedEvents, commands };
+  }
+
+  serializeCommands(commands: BridgeOutboundCommand[]): string {
+    return commands.map((c) => JSON.stringify(c)).join("\n");
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "version": "1.0.0",
+  "mode": "ZERO_API_TEMPLATE",
+  "locales": {
+    "trTR": {
+      "FRIEND_PARTY_INVITE": [
+        "{friend} gel {goal} giriyoruz, yer ayirdim.",
+        "{friend} hazirsan {goal} yapalim, ekip toplanıyor.",
+        "Selam {friend}, {goal} lazim mi? Girelim mi?"
+      ],
+      "LFG_MISSING_ROLE": [
+        "{goal} icin {role} olan var mi? {missing} kisi eksik!",
+        "LF{missing}M {role} — {goal} haziriz, davet atilir.",
+        "{goal} grubuna son 1 {role} lazim, gelen?"
+      ],
+      "WTB_ITEM_NEED": [
+        "{item} ({qty} adet) satan var mi?",
+        "Elinde fazla {item} olan var mi, {qty} tane lazim.",
+        "WTB {qty}x {item}, makul fiyattan alirim."
+      ],
+      "TRADE_FRIEND_REPLY": [
+        "Bende var {buyer}, gel vereyim uyguna.",
+        "{buyer} bankada duruyordu, atayim sana simdi."
+      ],
+      "BOSS_KILL": {
+        "GAMER": ["gg temiz kill, loota bakalim", "tek seferde indi, elinize saglik"],
+        "ROLEPLAYER": ["Bu golge de sonunda sustu.", "Kiliclarimiz bugun bosa cikmadi."],
+        "TRICKSTER": ["Ben olmasam kesin wipe'ti, kabul edin.", "Loot'u esit paylasalim da ben ilk bakayim."],
+        "QUIET_PRO": ["Temiz. Siradaki?", "Guzeldi."],
+        "MENTOR": ["Guzel zamanlama, mekanikleri iyi tuttuk.", "Temiz rotasyon, tebrikler ekip."]
+      }
+    },
+    "enUS": {
+      "FRIEND_PARTY_INVITE": [
+        "{friend} come join {goal}, saved you a spot.",
+        "Hey {friend}, running {goal} in 2 mins, in?"
+      ],
+      "LFG_MISSING_ROLE": [
+        "LF{missing}M {role} for {goal}, ready to pull!",
+        "Need a {role} for {goal} ({missing} spot left)."
+      ],
+      "WTB_ITEM_NEED": [
+        "WTB {qty}x {item}, whisper price.",
+        "Anyone selling {qty} {item}?"
+      ],
+      "TRADE_FRIEND_REPLY": [
+        "Got some spare {buyer}, trade me.",
+        "I have it {buyer}, friend discount."
+      ],
+      "BOSS_KILL": {
+        "GAMER": ["gg clean kill", "nice burst, check loot"],
+        "ROLEPLAYER": ["Another shadow falls.", "Well fought, comrades."],
+        "TRICKSTER": ["Carried again, you're welcome.", "Don't ninja my drop."],
+        "QUIET_PRO": ["Clean. Next?", "Done."],
+        "MENTOR": ["Great timing on the interrupts.", "Solid teamwork everyone."]
+      }
+    }
+  }
+}

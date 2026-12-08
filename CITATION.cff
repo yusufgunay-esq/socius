@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Yoldas: A Zero-API, Non-Deterministic Multi-Agent Society Engine for Living MMORPGs"
+message: "If you use this software or its social/economic models in your research, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Gunay
+    given-names: Yusuf
+version: 0.4.0
+date-released: 2026-12-08
+license: AGPL-3.0-only
+keywords:
+  - mmorpg
+  - multi-agent-simulation
+  - game-ai
+  - social-simulation
+  - emergent-economy
+  - player-bots
+  - azerothcore
+  - zero-api
+abstract: >-
+  Yoldas is a clean-room, zero-API, non-deterministic multi-agent society engine
+  designed to populate single-player and small-community MMORPGs with believable
+  autonomous players. It combines multi-tier LOD scheduling, organic OS-entropy
+  login cadences, friend-first party formation, linear-decay social opinion graphs,
+  price-belief double-auction markets, a four-brake conversation governor, and
+  conflict-free World of Warcraft (AzerothCore) configuration orchestration.
