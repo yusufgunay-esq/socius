@@ -113,7 +113,7 @@ function computeJitterMs(id: string): number {
  * Combines generative_agents scoring (0.5*recency + 3*relevance + 2*importance),
  * mod-pbc bounded condensation, and mod-ollama-chat dirty-set tracking.
  */
-export class MemoryStream {
+export class AffinityMemory {
   private readonly itemsByBot = new Map<string, MemoryItem[]>();
   private readonly relationships = new Map<string, number>();
   private readonly dirtyPairs = new Set<string>();
@@ -210,7 +210,7 @@ export class SociusEngine {
   private readonly config: EcologyConfig;
   private readonly bots = new Map<string, BotProfile>();
   private readonly installedPlugins = new Set<string>();
-  public readonly memory: MemoryStream;
+  public readonly memory: AffinityMemory;
   public readonly governor: ConversationGovernor;
   private readonly worldSalt: string;
   private readonly pawaSeam?: PawaCombatSeam;
@@ -224,7 +224,7 @@ export class SociusEngine {
         ...(config.easterEgg ?? {}),
       },
     };
-    this.memory = new MemoryStream(this.config.maxRawMemoriesPerBot);
+    this.memory = new AffinityMemory(this.config.maxRawMemoriesPerBot);
     this.governor = new ConversationGovernor(this.config.governor);
     this.worldSalt = createWorldSalt();
     this.pawaSeam = pawaSeam;

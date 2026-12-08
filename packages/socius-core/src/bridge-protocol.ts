@@ -63,6 +63,9 @@ export class SociusBridgeProtocol {
         continue; // a half-written line must not drop the whole batch
       }
       if (!parsed || typeof parsed.type !== "string") continue;
+      // Normalise to v1 wire; TICK is a no-op there, anything unrepresentable is dropped.
+      const wire = bridgeEventToWire(parsed);
+      if (wire === null && parsed.type !== "TICK") continue;
       processedEvents += 1;
       const handler = this.handlers.get(parsed.type);
       if (handler) {
@@ -75,5 +78,41 @@ export class SociusBridgeProtocol {
 
   serializeCommands(commands: BridgeOutboundCommand[]): string {
     return commands.map((c) => JSON.stringify(c)).join("\n");
+  }
+}
+
+// --- v1 wire compatibility layer -------------------------------------------------
+// Old packets keep their names; internally each one is converted to a Socius Wire
+// event so bridges can migrate line by line (see docs/WIRE.md).
+
+import { WIRE_VERSION, type WireEvent } from "./wire.ts";
+
+/** Converts a v0 bridge event to a wire event. TICK has no wire equivalent (null). */
+export function bridgeEventToWire(event: BridgeInboundEvent): WireEvent | null {
+  const at = event.timestampMs;
+  const actor = event.actorName ?? event.actorId ?? "";
+  const payload = event.payload ?? {};
+  switch (event.type) {
+    case "PLAYER_LOGIN":
+      return { v: WIRE_VERSION, t: "event", kind: "login", at, actor, zone: event.zoneId };
+    case "PLAYER_LOGOUT":
+      return { v: WIRE_VERSION, t: "event", kind: "logout", at, actor, zone: event.zoneId };
+    case "CHAT_RECEIVED":
+      return {
+        v: WIRE_VERSION,
+        t: "event",
+        kind: "chat",
+        at,
+        actor,
+        channel: (payload.channel as "say" | "whisper" | "party" | "guild" | undefined) ?? "say",
+        target: typeof payload.target === "string" ? payload.target : undefined,
+        text: typeof payload.text === "string" ? payload.text : "",
+      };
+    case "COMBAT_WIPE":
+      return { v: WIRE_VERSION, t: "event", kind: "died", at, actor, by: typeof payload.by === "string" ? payload.by : undefined };
+    case "HELP_REQUEST":
+      return { v: WIRE_VERSION, t: "event", kind: "helped", at, actor: String(payload.helperName ?? actor), target: actor };
+    case "TICK":
+      return null;
   }
 }

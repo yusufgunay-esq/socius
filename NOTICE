@@ -35,5 +35,7 @@ following open-source projects:
   Single-conversation lock and strict command-execution safety boundaries.
 - larsiusprime/bazaarBot (https://github.com/larsiusprime/bazaarBot) — MIT License
   Emergent agent price-belief intervals and double-auction market clearing.
+- Memory retrieval and reflection adapted from Generative Agents (Park et al., 2023),
+  Apache-2.0, and AI Town (a16z), MIT.
 - ShiJbey/neighborly (https://github.com/ShiJbey/neighborly) — MIT License
   Directed relationship graph and archetype compatibility multipliers.

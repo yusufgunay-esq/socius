@@ -8,6 +8,8 @@
  *   node --experimental-strip-types src/cli.ts benchmark [poolSize] [hours]
  *   node --experimental-strip-types src/cli.ts bridge <worldserver-dir> <Companion1,Companion2>
  *   node --experimental-strip-types src/cli.ts init:azerothcore [outDir]
+ *   node --experimental-strip-types src/cli.ts wire <inbox> <outbox> [Companion1,...]
+ *   node --experimental-strip-types src/cli.ts wire tcp [port] [Companion1,...]
  */
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -21,6 +23,9 @@ import {
   SociusBridgeRunner,
   tuneIkvGameplay,
   tuneAiPlayerbotConf,
+  SociusWireSession,
+  WireFileTransport,
+  WireTcpServer,
   type ZoneState,
 } from "./index.ts";
 
@@ -172,6 +177,37 @@ function runInitAzerothCore(outDir: string): void {
   console.log(`[Socius] Wrote ${Object.keys(files).length} conflict-free AzerothCore configs to ${outDir}`);
 }
 
+
+function runWire(args: string[]): void {
+  const mode = args[0];
+  if (mode === "tcp") {
+    const port = Number(args[1] ?? 7878);
+    const companions = (args[2] ?? "").split(",").map((n) => n.trim()).filter(Boolean);
+    const session = new SociusWireSession(new SociusEngine(), { companions });
+    const server = new WireTcpServer({ port, onEvent: (event) => session.handle(event) });
+    server.start().then(({ host, port: bound }) => {
+      console.log(`[Socius Wire] TCP ${host}:${bound}. Ctrl+C to stop.`);
+    });
+    return;
+  }
+
+  const [inbox, outbox, names] = args;
+  if (!inbox || !outbox) {
+    console.error("Usage: wire <inbox.ndjson> <outbox.ndjson> [Companion1,Companion2] | wire tcp [port] [Companion1,Companion2]");
+    process.exit(1);
+  }
+  const companions = (names ?? "").split(",").map((n) => n.trim()).filter(Boolean);
+  const session = new SociusWireSession(new SociusEngine(), { companions });
+  const transport = new WireFileTransport(inbox, outbox);
+  console.log(`[Socius Wire] ${inbox} -> ${outbox}. Ctrl+C to stop.`);
+  setInterval(() => {
+    const events = transport.readEvents();
+    if (events.length === 0) return;
+    const intents = events.flatMap((event) => session.handle(event));
+    transport.writeIntents(intents);
+  }, 1000);
+}
+
 const cmd = process.argv[2] ?? "demo";
 if (cmd === "demo") {
   runDemo();
@@ -179,6 +215,8 @@ if (cmd === "demo") {
   runBenchmark(process.argv[3], process.argv[4]);
 } else if (cmd === "bridge") {
   runBridge(process.argv[3], process.argv[4]);
+} else if (cmd === "wire") {
+  runWire(process.argv.slice(3));
 } else if (cmd === "init:cmangos") {
   runInitCmangos(process.argv[3], process.argv[4]);
 } else if (cmd === "init:ikv") {

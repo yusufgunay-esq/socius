@@ -5,12 +5,12 @@
  *
  * Avoids 300-file clutter by persisting all bot relationships & metadata in a
  * single JSON snapshot using atomic temp-file + rename writes, driven by
- * MemoryStream.flushDirtyRelationships() so disk I/O only fires when state changes.
+ * AffinityMemory.flushDirtyRelationships() so disk I/O only fires when state changes.
  */
 
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import type { MemoryStream } from "./ecology.ts";
+import type { AffinityMemory } from "./ecology.ts";
 
 export interface SociusSnapshot {
   schemaVersion: 1;
@@ -41,7 +41,7 @@ export class SingleFileStorage {
   }
 
   /** Flushes only dirty relationships into the single snapshot file atomically. */
-  flushDirty(memory: MemoryStream, nowMs: number): { wrote: boolean; updatedCount: number } {
+  flushDirty(memory: AffinityMemory, nowMs: number): { wrote: boolean; updatedCount: number } {
     const dirty = memory.flushDirtyRelationships();
     if (dirty.length === 0) {
       return { wrote: false, updatedCount: 0 };

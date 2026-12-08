@@ -86,7 +86,7 @@ test("mod-pbc Roll Penalty (-45%), Blacklist, and N=5 StateDebouncer", () => {
   assert.equal(debouncer.poll("stormwind"), null); // already fired
 });
 
-test("MemoryStream: [0.5, 3, 2] retrieval, bounded condensation, and dirty-set flush", () => {
+test("AffinityMemory: [0.5, 3, 2] retrieval, bounded condensation, and dirty-set flush", () => {
   const engine = new SociusEngine({ maxRawMemoriesPerBot: 8 });
   const now = 1_000_000_000;
   for (let i = 0; i < 12; i++) {

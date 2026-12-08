@@ -8,6 +8,9 @@
  * Subjective-knowledge idea from James Ryan's "Talk of the Town" social simulation.
  */
 
+import type { MemoryStream } from "./memory-stream.ts";
+import { importanceForDeed } from "./memory-stream.ts";
+
 export type DeedKind = "RESCUED" | "SHARED_LOOT" | "NINJA_LOOTED" | "ABANDONED_GROUP" | "QUARRELED" | "LEGEND_SIGHTED";
 
 /** How much a deed moves a bot's affinity toward its actor, at full certainty. */
@@ -50,9 +53,15 @@ const NEWS_LIFETIME_MS = 30 * 86_400_000;
 export class RumorMill {
   private readonly beliefs = new Map<string, Map<string, Belief>>();
   private readonly maxPerBot: number;
+  private memory?: MemoryStream;
 
   constructor(maxPerBot = 24) {
     this.maxPerBot = maxPerBot;
+  }
+
+  /** Attaches the bot memory stream: witnesses and listeners write nodes into it. */
+  useMemory(memory: MemoryStream): void {
+    this.memory = memory;
   }
 
   /** Records a first-hand sighting. Returns the ids that learned something new. */
@@ -61,6 +70,15 @@ export class RumorMill {
     for (const id of new Set(witnessIds)) {
       if (id === deed.actorId || this.beliefs.get(id)?.has(deed.id)) continue;
       this.store(id, { deed, sourceId: null, hops: 0, confidence: 1 });
+      this.memory?.add({
+        at: deed.atMs,
+        kind: deed.kind,
+        subject: deed.actorId,
+        object: deed.targetId,
+        tags: this.deedTags(deed),
+        importance: importanceForDeed(deed.kind, "seen"),
+        source: "seen",
+      });
       learned.push(id);
     }
     return learned;
@@ -76,14 +94,33 @@ export class RumorMill {
     const known = this.beliefs.get(listenerId);
     let best: Belief | null = null;
     let bestScore = 0;
+    const eligible = (b: Belief): boolean =>
+      b.deed.actorId !== listenerId && !known?.has(b.deed.id) && b.hops < MAX_HOPS;
 
-    for (const b of this.beliefs.get(speakerId)?.values() ?? []) {
-      if (b.deed.actorId === listenerId || known?.has(b.deed.id) || b.hops >= MAX_HOPS) continue;
-      const freshness = 1 - (nowMs - b.deed.atMs) / NEWS_LIFETIME_MS;
-      const score = Math.abs(DEED_WEIGHT[b.deed.kind]) * b.confidence * freshness;
-      if (score > bestScore) {
-        best = b;
-        bestScore = score;
+    // What gets passed on is what the speaker remembers most strongly, not the
+    // single sharpest weight; retrieval order wins when a memory stream exists.
+    if (this.memory) {
+      const byDeedId = new Map<string, Belief>();
+      for (const b of this.beliefs.get(speakerId)?.values() ?? []) byDeedId.set(b.deed.id, b);
+      for (const node of this.memory.retrieve({ tags: ["deed"] }, 12)) {
+        const deedTag = node.tags.find((tag) => tag.startsWith("deed:"));
+        const candidate = deedTag ? byDeedId.get(deedTag.slice(5)) : undefined;
+        if (candidate && eligible(candidate)) {
+          best = candidate;
+          break;
+        }
+      }
+    }
+
+    if (!best) {
+      for (const b of this.beliefs.get(speakerId)?.values() ?? []) {
+        if (!eligible(b)) continue;
+        const freshness = 1 - (nowMs - b.deed.atMs) / NEWS_LIFETIME_MS;
+        const score = Math.abs(DEED_WEIGHT[b.deed.kind]) * b.confidence * freshness;
+        if (score > bestScore) {
+          best = b;
+          bestScore = score;
+        }
       }
     }
     if (!best) return null;
@@ -92,12 +129,25 @@ export class RumorMill {
     if (confidence < MIN_CONFIDENCE) return null;
     const belief: Belief = { deed: best.deed, sourceId: speakerId, hops: best.hops + 1, confidence };
     this.store(listenerId, belief);
+    this.memory?.add({
+      at: nowMs,
+      kind: belief.deed.kind,
+      subject: belief.deed.actorId,
+      object: belief.deed.targetId,
+      tags: [...this.deedTags(belief.deed), `heard_from:${speakerId}`],
+      importance: importanceForDeed(belief.deed.kind, "heard"),
+      source: "heard",
+    });
     return { speakerId, listenerId, belief, affinityDelta: Math.round(DEED_WEIGHT[belief.deed.kind] * confidence) };
   }
 
   /** Everything `ownerId` believes about `actorId`, with provenance. */
   about(ownerId: string, actorId: string): Belief[] {
     return [...(this.beliefs.get(ownerId)?.values() ?? [])].filter((b) => b.deed.actorId === actorId);
+  }
+
+  private deedTags(deed: Deed): string[] {
+    return ["deed", deed.kind.toLowerCase(), `deed:${deed.id}`, ...(deed.targetId ? [deed.targetId] : [])];
   }
 
   private store(ownerId: string, belief: Belief): void {

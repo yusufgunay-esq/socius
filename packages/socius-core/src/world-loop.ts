@@ -19,6 +19,7 @@ import { CommunityRealism, OfflineProxyManager } from "./community.ts";
 import { SociusEngine, type EcologyConfig } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
 import { AdaptiveLoadoutEngine } from "./loadout.ts";
+import { MemoryStream } from "./memory-stream.ts";
 import { HumanMicroBehaviorDirector, type MicroBehaviorAction } from "./micro-behaviors.ts";
 import { OpinionGraph } from "./opinion-graph.ts";
 import { DEED_WEIGHT, RumorMill, type Deed, type DeedKind, type Telling } from "./rumor.ts";
@@ -64,6 +65,8 @@ export class SociusWorld {
   public readonly society: LivingSociety;
   public readonly opinions: OpinionGraph;
   public readonly rumors = new RumorMill();
+  /** Long-term memory: deeds and tellings, scored and condensed. */
+  public readonly memories = new MemoryStream();
   /** Bots stay silent unless this is switched on. */
   public talk = false;
   private deedSeq = 0;
@@ -84,6 +87,7 @@ export class SociusWorld {
     this.market = new EmergentMarket();
     this.loadout = new AdaptiveLoadoutEngine();
     this.microDirector = new HumanMicroBehaviorDirector();
+    this.rumors.useMemory(this.memories);
     this.community = new CommunityRealism(this.engine, this.society);
     this.offlineProxy = new OfflineProxyManager();
   }
