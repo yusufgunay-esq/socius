@@ -21,4 +21,5 @@ Bu rehber, herhangi bir yapay zeka kodlama ajanının **Socius** çekirdeğini a
 - **Sınırsız bellek ve spam yasağı:** Her botun ham anı sayısı üst sınırlıdır (condensation zorunlu); sohbet soğuma süresi (`chatCooldownMs`) olmadan kanal çıktısı üretilemez.
 - **Test kapısı:** `packages/socius-core` içinde `npm test` yeşil olmadan hiçbir çekirdek değişikliği tamamlanmış sayılmaz.
 
+- **Build on `upstream/`, do not reimplement it:** the source projects are submodules there. Read them before writing combat, questing, pathing, auction or chat behavior; the owner's goal is "everything they have, plus our society layer". Changes to an upstream project stay under that project's license, outside the core.
 - **Lisans temizliği (çift lisans için şart):** Çekirdeğe yalnız MIT, BSD, Apache-2.0 veya Unlicense kod kopyalanır; kaynağı `NOTICE` dosyasına yazılır. GPL, AGPL ve lisanssız depolardan (`mod-playerbots` GPL-2.0, `mod-ollama-chat` AGPL, CMaNGOS ve Trinity-Bots lisans belirtmiyor) yalnız fikir alınır, satır alınmaz. Dışarıdan katkı kabul edilmeden önce katkıcı lisans sözleşmesi gerekir.
