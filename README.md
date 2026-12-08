@@ -47,34 +47,6 @@ Socius adds the social layer on top:
 
 Socius does not replace them. It is meant to sit beside them.
 
-## Included Projects
-
-The projects Socius builds on come with it as git submodules, each under its own authors and license:
-
-```bash
-git submodule update --init --depth 1
-```
-
-| Folder in `upstream/` | Project | License |
-| :--- | :--- | :--- |
-| `wow/azerothcore` | [AzerothCore, Playerbot branch](https://github.com/mod-playerbots/azerothcore-wotlk) | GPL-2.0 |
-| `wow/mod-playerbots` | [mod-playerbots](https://github.com/mod-playerbots/mod-playerbots) | GPL-2.0 |
-| `wow/mod-ale` | [AzerothCore Lua Engine](https://github.com/azerothcore/mod-ale) | GPL-3.0 |
-| `wow/mod-pbc` | [mod-pbc](https://github.com/deseven/mod-pbc) | Unlicense |
-| `wow/mod-ollama-chat` | [mod-ollama-chat](https://github.com/DustinHendrickson/mod-ollama-chat) | AGPL-3.0 |
-| `wow/mod-ah-bot-plus` | [mod-ah-bot-plus](https://github.com/NathanHandley/mod-ah-bot-plus) | none declared |
-| `wow/cmangos-playerbots` | [CMaNGOS playerbots](https://github.com/cmangos/playerbots) | none declared |
-| `wow/trinity-bots` | [Trinity-Bots](https://github.com/trickerer/Trinity-Bots) | none declared |
-| `other-games/eqemu` | [EQEmu](https://github.com/EQEmu/EQEmu) | GPL-3.0 |
-| `other-games/l2jroboto` | [L2jRoboto](https://github.com/Elfocrash/L2jRoboto) | MIT |
-| `other-games/mineflayer` | [Mineflayer](https://github.com/PrismarineJS/mineflayer) | MIT |
-| `other-games/mindcraft` | [Mindcraft](https://github.com/mindcraft-bots/mindcraft) | MIT |
-| `society/generative-agents` | [Generative Agents](https://github.com/joonspk-research/generative_agents) | Apache-2.0 |
-| `society/bazaarbot` | [bazaarBot](https://github.com/larsiusprime/bazaarBot) | MIT |
-| `society/neighborly` | [Neighborly](https://github.com/ShiJbey/neighborly) | MIT |
-
-The Socius license covers Socius only, not these folders.
-
 ## Quick Start (Node.js 22+, Zero Dependencies)
 
 ```bash
