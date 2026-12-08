@@ -31,6 +31,18 @@ The game server keeps doing what it does best. On WoW, `mod-playerbots` fights, 
 - One protocol for every game. A new MMO needs an adapter, never a fork of the brain.
 - Zero API, zero GPU by default. Local LLMs are an optional plug-in.
 
-## Sources studied
+## What we take from whom
 
-Local study copies live in `_rea_kaynaklar/` (never committed). Credits are in `NOTICE`.
+| Piece | Taken from | How |
+| --- | --- | --- |
+| Playing the game (combat, quests, paths) | mod-playerbots, cmangos playerbots | Run as is; adapter may copy (GPL) |
+| Memory stream, retrieval, reflection | Generative Agents, AI Town, Concordia | Port (Apache-2.0 / MIT) |
+| Who knows what, rumors | Talk of the Town | Port (MIT) |
+| Relationships, traits | Neighborly | Port (MIT) |
+| Opinion modifiers that fade | Crusader Kings III, RimWorld | Idea only |
+| Needs and choosing an activity | The Sims 4 autonomy, FreeSO, Crystal AI | Idea; Crystal AI port (MIT) |
+| World alive while nobody watches | S.T.A.L.K.E.R. A-Life (OpenXRay) | Idea only |
+| Prices and trading | bazaarBot | Port (MIT) |
+| Other games | Mineflayer, L2jRoboto, EQEmu | Adapter on their API |
+
+Study copies live in `_rea_kaynaklar/` and the shared REA pool (never committed). Credits are in `NOTICE`.
