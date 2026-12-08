@@ -1,11 +1,11 @@
 cff-version: 1.2.0
-title: "Yoldas: A Zero-API, Non-Deterministic Multi-Agent Society Engine for Living MMORPGs"
+title: "Socius: A Subjective-Knowledge Society Engine for Game Bots"
 message: "If you use this software or its social/economic models in your research, please cite it using these metadata."
 type: software
 authors:
   - family-names: Gunay
     given-names: Yusuf
-version: 0.4.0
+version: 0.5.0
 date-released: 2026-12-08
 license: AGPL-3.0-only
 keywords:
@@ -18,7 +18,7 @@ keywords:
   - azerothcore
   - zero-api
 abstract: >-
-  Yoldas is a clean-room, zero-API, non-deterministic multi-agent society engine
+  Socius is a clean-room, zero-API, non-deterministic multi-agent society engine
   designed to populate single-player and small-community MMORPGs with believable
   autonomous players. It combines multi-tier LOD scheduling, organic OS-entropy
   login cadences, friend-first party formation, linear-decay social opinion graphs,

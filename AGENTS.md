@@ -1,12 +1,12 @@
-# Yoldaş — Evrensel AI Kodlama Ajan Rehberi (Claude Code, Cursor, Codex, Gemini CLI)
+# Socius — Evrensel AI Kodlama Ajan Rehberi (Claude Code, Cursor, Codex, Gemini CLI)
 
-Bu rehber, herhangi bir yapay zeka kodlama ajanının **Yoldaş** çekirdeğini alıp **herhangi bir MMO sunucusuna** (WoW AzerothCore / CMaNGOS / TrinityCore, EQEmu, L2J, rAthena, Mineflayer veya özel Godot/Unity/Rust/C++ MMO) uçtan uca bağlaması için zorunlu iş akışını tanımlar.
+Bu rehber, herhangi bir yapay zeka kodlama ajanının **Socius** çekirdeğini alıp **herhangi bir MMO sunucusuna** (WoW AzerothCore / CMaNGOS / TrinityCore, EQEmu, L2J, rAthena, Mineflayer veya özel Godot/Unity/Rust/C++ MMO) uçtan uca bağlaması için zorunlu iş akışını tanımlar.
 
 ## 6 Alt Ajan ve Çalışma Sırası
 
 | Sıra | Alt Ajan | Görev | Çıktı |
 | :--- | :--- | :--- | :--- |
-| 1 | `agents/adaptor-mimari.md` | Hedef MMO sunucusunun aksiyon, bölge, grup, sohbet ve pazar giriş noktalarını çıkarır | `YoldasAdapter` uygulaması |
+| 1 | `agents/adaptor-mimari.md` | Hedef MMO sunucusunun aksiyon, bölge, grup, sohbet ve pazar giriş noktalarını çıkarır | `SociusAdapter` uygulaması |
 | 2 | `agents/bot-beyni-kurucu.md` | 2 katmanlı CPU-dostu zamanlayıcı, giriş-çıkış sirkülasyonu, 3'lü emir kuyruğu ve `[0.5, 3, 2]` bellek akışını bağlar | Ekoloji + bellek entegrasyonu |
 | 3 | `agents/ekonomi-ve-pazar-mimari.md` | Müzayede evi, zanaat/satıcı döngüsü, `STINGY/FAIR/GREEDY` alıcı kişilikleri ve anti-enflasyon bantlarını kurar | Pazar ekolojisi + kota ayarları |
 | 4 | `agents/sohbet-ve-kisilik-baglayici.md` | Sıfır-API olay sohbet paketlerini hazırlar; istenirse yerel Ollama / `mod-ollama-chat` / `mod-pbc` köprüsünü bağlar | Kişilik + sohbet katmanı |
@@ -19,4 +19,6 @@ Bu rehber, herhangi bir yapay zeka kodlama ajanının **Yoldaş** çekirdeğini 
 - **Sıfır ücretli API zorunluluğu:** Varsayılan kurulum %0 API ve %0 GPU ile tam çalışır; yerel LLM (Ollama / llama.cpp) ve `PAWA` köprüsü opsiyoneldir.
 - **Tekerleği yeniden icat etme:** AzerothCore, CMaNGOS, TrinityCore veya EQEmu gibi olgun ekosistemi olan sunucularda önce `REA-KAYNAKLAR.md` içindeki kanıtlanmış modülleri (`mod-playerbots`, `Trinity-Bots`, `mod-ah-bot-plus`, `mod-pbc`, `mod-ollama-chat`) orkestre et.
 - **Sınırsız bellek ve spam yasağı:** Her botun ham anı sayısı üst sınırlıdır (condensation zorunlu); sohbet soğuma süresi (`chatCooldownMs`) olmadan kanal çıktısı üretilemez.
-- **Test kapısı:** `packages/yoldas-core` içinde `npm test` yeşil olmadan hiçbir çekirdek değişikliği tamamlanmış sayılmaz.
+- **Test kapısı:** `packages/socius-core` içinde `npm test` yeşil olmadan hiçbir çekirdek değişikliği tamamlanmış sayılmaz.
+
+- **Lisans temizliği (çift lisans için şart):** Çekirdeğe yalnız MIT, BSD, Apache-2.0 veya Unlicense kod kopyalanır; kaynağı `NOTICE` dosyasına yazılır. GPL, AGPL ve lisanssız depolardan (`mod-playerbots` GPL-2.0, `mod-ollama-chat` AGPL, CMaNGOS ve Trinity-Bots lisans belirtmiyor) yalnız fikir alınır, satır alınmaz. Dışarıdan katkı kabul edilmeden önce katkıcı lisans sözleşmesi gerekir.

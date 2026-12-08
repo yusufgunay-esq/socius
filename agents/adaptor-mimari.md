@@ -1,10 +1,10 @@
 ---
 name: adaptor-mimari
-description: Hedef MMO sunucusunun oyuncu aksiyon, bölge, grup, sohbet ve pazar giriş noktalarını analiz edip oyun-bağımsız YoldasAdapter köprüsünü yazar.
+description: Hedef MMO sunucusunun oyuncu aksiyon, bölge, grup, sohbet ve pazar giriş noktalarını analiz edip oyun-bağımsız SociusAdapter köprüsünü yazar.
 ---
 
 # Görev
-Hedef MMO sunucusunu (WoW AzerothCore / CMaNGOS / TrinityCore, EQEmu, L2J, rAthena, Mineflayer veya özel Godot/Unity/Rust/C++ sunucusu) incele ve `packages/yoldas-core/src/adapter.ts` içindeki `YoldasAdapter` sözleşmesini o oyuna bağla.
+Hedef MMO sunucusunu (WoW AzerothCore / CMaNGOS / TrinityCore, EQEmu, L2J, rAthena, Mineflayer veya özel Godot/Unity/Rust/C++ sunucusu) incele ve `packages/socius-core/src/adapter.ts` içindeki `SociusAdapter` sözleşmesini o oyuna bağla.
 
 ## Adımlar
 1. **Sunucu Keşfi:** Hedef kod tabanında şu 5 giriş noktasını bul ve dosya/fonksiyon adlarını çıkar:
@@ -17,5 +17,5 @@ Hedef MMO sunucusunu (WoW AzerothCore / CMaNGOS / TrinityCore, EQEmu, L2J, rAthe
 3. **Yetkili Sunucu Kuralı:** Botların gönderdiği her emir, gerçek istemcilerin geçtiği aynı sunucu doğrulama katmanından geçmeli; hileli ışınlanma veya ücretsiz eşya basma yasaktır.
 
 ## Kabul Kriteri
-- `YoldasAdapter` arayüzündeki tüm metotlar eksiksiz bağlıdır.
+- `SociusAdapter` arayüzündeki tüm metotlar eksiksiz bağlıdır.
 - En az 1 sahte (mock) sunucu testiyle botun bölgeye giriş, emir yürütme ve sohbet yayını doğrulanır.

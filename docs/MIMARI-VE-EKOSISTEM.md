@@ -1,21 +1,21 @@
-# Yoldaş — Mimari ve Ekosistem Sentezi (v2)
+# Socius — Mimari ve Ekosistem Sentezi (v2)
 
 ## 1. Temel Sorun ve Çözüm
 Tek oyunculu MMO sunucularında iki zıt uç görülür:
 - **Ağır tam-oturum botları:** Yüzlerce bot aynı anda tam fizik/yol bulma çalıştırdığında ev bilgisayarının CPU/RAM'ini kilitler.
 - **Ruhsuz statik botlar:** Hiç çıkmayan, pazara uğramayan, seni hatırlamayan botlar 15 dakika sonra sahte olduğunu belli eder.
 
-Yoldaş bunu **3 katmanlı ayrım** ile çözer:
-1. **Zamanlayıcı Katmanı (`YoldasEngine.tickEcology`):** Botları gerçek insan varlığına göre `ACTIVE`, `HIBERNATED` ve `OFFLINE` durumlarına ayırır.
+Socius bunu **3 katmanlı ayrım** ile çözer:
+1. **Zamanlayıcı Katmanı (`SociusEngine.tickEcology`):** Botları gerçek insan varlığına göre `ACTIVE`, `HIBERNATED` ve `OFFLINE` durumlarına ayırır.
 2. **Sosyal & Ekonomik Katman (`MemoryStream` + `evaluateMarketListing`):** Sınırlı bellek akışı, ilişki puanı ve anti-enflasyonlu pazar kişilikleriyle yaşayan dünya hissi verir.
 3. **Opsiyonel Zekâ Köprüleri (`LocalLlmBridge` & `PawaCombatSeam`):** İsteyen yerel Ollama sohbetini, isteyen kritik boss dövüşleri için `PAWA (Stuntdouble)` refleks beynini takar; ikisi de zorunlu değildir.
 
 ## 2. PAWA (Stuntdouble) ile Ayrım ve Birleşim
-- **Yoldaş:** Sunucu tarafı **çoklu-bot dünya ekolojisi** (kim ne zaman girer, nerede kasılır, pazarda ne alır, kimi hatırlar).
+- **Socius:** Sunucu tarafı **çoklu-bot dünya ekolojisi** (kim ne zaman girer, nerede kasılır, pazarda ne alır, kimi hatırlar).
 - **PAWA (`Stuntdouble`):** İstemci/avatar tarafı **tekil taktik savaş beyni** (16 slot context steering, GOAP, refleks parry, `Ext.Coach`).
-- **Köprü Noktası:** Parti içindeki seçkin bir Yoldaş botu savaşta `Stuntdouble` refleksini çalıştırır; `Ext.Coach` kaydını (`DEFLECT_COUNTER`, `%18 HP`) Yoldaş'ın sohbet ve bellek katmanına aktararak **sıfır LLM maliyetiyle** gerçekçi savaş sonrası yorum üretir.
+- **Köprü Noktası:** Parti içindeki seçkin bir Socius botu savaşta `Stuntdouble` refleksini çalıştırır; `Ext.Coach` kaydını (`DEFLECT_COUNTER`, `%18 HP`) Socius'un sohbet ve bellek katmanına aktararak **sıfır LLM maliyetiyle** gerçekçi savaş sonrası yorum üretir.
 
 ## 3. Yol Haritası
-- **Faz 1 (Hazır):** Oyun-bağımsız `packages/yoldas-core` çekirdeği, 6 uzman AI alt ajanı, genişletilmiş REA kataloğu ve profil şablonu.
+- **Faz 1 (Hazır):** Oyun-bağımsız `packages/socius-core` çekirdeği, 6 uzman AI alt ajanı, genişletilmiş REA kataloğu ve profil şablonu.
 - **Faz 2 (Sıradaki):** AzerothCore (`mod-playerbots` + `mod-ah-bot-plus` + `mod-pbc` + `mod-ollama-chat`) için tek tık yapılandırma üreticisi ve Docker Compose paketi.
 - **Faz 3:** İkinci hedef adaptör (EQEmu veya Mineflayer / özel yerel MMO) + canlı telemetri paneli.

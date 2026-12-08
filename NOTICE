@@ -1,11 +1,11 @@
-Yoldas — Open-Source Living MMO Player-Bot Engine
+Socius — Open-Source Living MMO Player-Bot Engine
 Copyright 2026 Yusuf Gunay
 
 This product includes software developed by Yusuf Gunay (gunay-studio).
 
 Clean-Room Architectural Acknowledgments
 --------------------------------------
-The TypeScript core (@yoldas/core) is an original clean-room implementation.
+The TypeScript core (@socius/core) is an original clean-room implementation.
 No source code was copied from third-party repositories. Its architectural
 design and configuration orchestrator acknowledge ideas and patterns from the
 following open-source projects:

@@ -1,0 +1,67 @@
+{
+  "playerbots.conf": {
+    "repo": "mod-playerbots/mod-playerbots",
+    "commit": "b239315262c40ddb968ed6f14878aded345e908a",
+    "keys": [
+      "Playerbots.RandomBotAutologin",
+      "Playerbots.MinRandomBots",
+      "Playerbots.MaxRandomBots",
+      "Playerbots.DisabledWithoutRealPlayerLoginDelay",
+      "Playerbots.BotActiveAlone",
+      "Playerbots.BotActiveAloneDurationSeconds",
+      "Playerbots.BotActiveAloneForceWhenInRadius",
+      "Playerbots.BotActiveAloneForceWhenInZone",
+      "Playerbots.BotActiveAloneForceWhenInMap",
+      "Playerbots.BotActiveAloneForceWhenIsFriend",
+      "Playerbots.BotActiveAloneForceWhenInGuild",
+      "Playerbots.botActiveAloneSmartScale",
+      "Playerbots.botActiveAloneSmartScaleDiffLimitfloor",
+      "Playerbots.botActiveAloneSmartScaleDiffLimitCeiling",
+      "Playerbots.botActiveAloneSmartScaleWhenMinLevel",
+      "Playerbots.botActiveAloneSmartScaleWhenMaxLevel",
+      "Playerbots.DynamicReactDelay",
+      "Playerbots.EnableNewRpgStrategy",
+      "Playerbots.RandomBotGuildCount"
+    ]
+  },
+  "mod_ahbot.conf": {
+    "repo": "NathanHandley/mod-ah-bot",
+    "commit": "f685832994c825f90aa5a3dc0e1620aa568e875b",
+    "keys": [
+      "AuctionHouseBot.EnableSeller",
+      "AuctionHouseBot.ItemsPerCycle",
+      "AuctionHouseBot.BuyoutVariationReducePercent",
+      "AuctionHouseBot.BuyoutVariationAddPercent",
+      "AuctionHouseBot.BidVariationLowReducePercent",
+      "AuctionHouseBot.BuyoutBelowVendorVariationAddPercentEnabled",
+      "AuctionHouseBot.AdvancedListingRules.UseDropRates.Enabled",
+      "AuctionHouseBot.AdvancedListingRules.UseDropRates.MinDropRate"
+    ]
+  },
+  "playerbots_characters.conf": {
+    "repo": "deseven/mod-pbc",
+    "commit": "77d3eca21bf7ef8b6241ca3282a9d5dc940ef14c",
+    "keys": [
+      "PBC.Enable",
+      "PBC.MaxHistoryCtx",
+      "PBC.MaxMemoriesCtx",
+      "PBC.RollPenaltyOnAnswer",
+      "PBC.CombatEndDebounceCycles",
+      "PBC.LocationChangeDebounceCycles",
+      "PBC.IgnoreAllAddonMessages"
+    ]
+  },
+  "mod_ollama_chat.conf": {
+    "repo": "DustinHendrickson/mod-ollama-chat",
+    "commit": "906eb2a45f5b3b815a281977005371193517eb32",
+    "keys": [
+      "OllamaChat.Enable",
+      "OllamaChat.Url",
+      "OllamaChat.BotConversation.MaxChainDepth",
+      "OllamaChat.BotConversation.ChanceDecayPct",
+      "OllamaChat.DisableForParty",
+      "OllamaChat.DisableForSayYell",
+      "OllamaChat.EnableWhisperReplies"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@socius/core",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "description": "Offline-first social layer for MMO player bots: friendships, rumors, schedules and trade, with no paid API.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test \"tests/*.test.ts\"",
+    "demo": "node --experimental-strip-types src/cli.ts demo",
+    "benchmark": "node --experimental-strip-types src/cli.ts benchmark",
+    "bridge": "node --experimental-strip-types src/cli.ts bridge",
+    "init:azerothcore": "node --experimental-strip-types src/cli.ts init:azerothcore"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

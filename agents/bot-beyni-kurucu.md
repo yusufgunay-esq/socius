@@ -4,7 +4,7 @@ description: 2 katmanlı CPU-dostu zamanlayıcı, giriş-çıkış sirkülasyonu
 ---
 
 # Görev
-`packages/yoldas-core/src/ecology.ts` içindeki `YoldasEngine` ve `MemoryStream` yapılarını hedef MMO sunucusunun karakter ve dünya döngüsüne bağla.
+`packages/socius-core/src/ecology.ts` içindeki `SociusEngine` ve `MemoryStream` yapılarını hedef MMO sunucusunun karakter ve dünya döngüsüne bağla.
 
 ## Adımlar
 1. **2 Katmanlı Ekoloji (`ACTIVE` / `HIBERNATED` / `OFFLINE`):**

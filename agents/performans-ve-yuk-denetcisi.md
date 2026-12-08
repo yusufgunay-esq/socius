@@ -4,7 +4,7 @@ description: Aktif/uyku bot oranı, tick süresi, bellek tavanı, DB sorgu toplu
 ---
 
 # Görev
-Yoldaş kurulumunun sıradan bir ev bilgisayarında (API'siz, düşük CPU/RAM yüküyle) sorunsuz çalıştığını ölç ve darboğazları kapat.
+Socius kurulumunun sıradan bir ev bilgisayarında (API'siz, düşük CPU/RAM yüküyle) sorunsuz çalıştığını ölç ve darboğazları kapat.
 
 ## Denetim Listesi
 1. **Aktif Bot Tavanı:** `maxActiveFullTickBots` (varsayılan 24) aşılıyorsa en uzak/boş bölge botlarının `HIBERNATED` katmanına düştüğünü doğrula.
@@ -15,4 +15,4 @@ Yoldaş kurulumunun sıradan bir ev bilgisayarında (API'siz, düşük CPU/RAM y
 4. **GM Canlı Müdahale:** `setGmControl(botId, true)` çağrıldığında botun otonom kuyruğunun sıfırlandığını ve anında kontrole geçtiğini doğrula.
 
 ## Kabul Kriteri
-- Tüm bütçe kapıları ve `packages/yoldas-core` birim testleri sıfır hatayla geçer.
+- Tüm bütçe kapıları ve `packages/socius-core` birim testleri sıfır hatayla geçer.

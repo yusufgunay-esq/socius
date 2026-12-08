@@ -3,7 +3,8 @@ _rea_*/
 _ekran/
 _demo/
 .claude/
-REA*.md
+REA.md
+REA-*.md
 docs/*REA*
 node_modules/
 out/
