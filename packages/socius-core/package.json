@@ -13,6 +13,8 @@
     "demo": "node --experimental-strip-types src/cli.ts demo",
     "benchmark": "node --experimental-strip-types src/cli.ts benchmark",
     "bridge": "node --experimental-strip-types src/cli.ts bridge",
+    "init:cmangos": "node --experimental-strip-types src/cli.ts init:cmangos",
+    "init:ikv": "node --experimental-strip-types src/cli.ts init:ikv",
     "init:azerothcore": "node --experimental-strip-types src/cli.ts init:azerothcore"
   },
   "engines": {

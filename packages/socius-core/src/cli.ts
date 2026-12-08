@@ -8,7 +8,7 @@
  *   node --experimental-strip-types src/cli.ts init:azerothcore [outDir]
  */
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import {
   SociusEngine,
@@ -17,6 +17,8 @@ import {
   generateAzerothCoreConfigs,
   runSociusBenchmark,
   SociusBridgeRunner,
+  tuneIkvGameplay,
+  tuneAiPlayerbotConf,
   type ZoneState,
 } from "./index.ts";
 
@@ -130,6 +132,29 @@ function runBridge(dir?: string, names?: string): void {
   }, 1000);
 }
 
+function runInitIkv(path?: string, outPath?: string): void {
+  if (!path) {
+    console.error("Usage: init:ikv <gameplay.json> [output.json]");
+    process.exit(1);
+  }
+  const tuned = tuneIkvGameplay(JSON.parse(readFileSync(path, "utf8")));
+  const target = outPath ?? path;
+  if (target === path && !existsSync(`${path}.socius-orig`)) copyFileSync(path, `${path}.socius-orig`);
+  writeFileSync(target, JSON.stringify(tuned, null, 2), "utf8");
+  console.log(`[Socius] IKV bot rhythm written to ${target}`);
+}
+
+function runInitCmangos(path?: string, outPath?: string): void {
+  if (!path) {
+    console.error("Usage: init:cmangos <aiplayerbot.conf> [output.conf]");
+    process.exit(1);
+  }
+  const target = outPath ?? path;
+  if (target === path && !existsSync(`${path}.socius-orig`)) copyFileSync(path, `${path}.socius-orig`);
+  writeFileSync(target, tuneAiPlayerbotConf(readFileSync(path, "utf8")), "utf8");
+  console.log(`[Socius] CMaNGOS bot rhythm written to ${target}`);
+}
+
 function runInitAzerothCore(outDir: string): void {
   mkdirSync(outDir, { recursive: true });
   const files = generateAzerothCoreConfigs({
@@ -152,6 +177,10 @@ if (cmd === "demo") {
   runBenchmark(process.argv[3], process.argv[4]);
 } else if (cmd === "bridge") {
   runBridge(process.argv[3], process.argv[4]);
+} else if (cmd === "init:cmangos") {
+  runInitCmangos(process.argv[3], process.argv[4]);
+} else if (cmd === "init:ikv") {
+  runInitIkv(process.argv[3], process.argv[4]);
 } else if (cmd === "init:azerothcore") {
   runInitAzerothCore(process.argv[3] ?? "./out/azerothcore-conf");
 } else {

@@ -54,6 +54,8 @@ cd packages/socius-core
 npm test                  # Run the test suite
 npm run demo              # Run live 300-player 24h society simulation
 npm run init:azerothcore  # Generate 4 conflict-free AzerothCore .conf files
+npm run init:cmangos -- <aiplayerbot.conf>  # Human login/logout rhythm on CMaNGOS playerbots
+npm run init:ikv -- <gameplay.json>         # Same for the IKV community server (not yet verified)
 npm run benchmark         # Tick latency with 500 bots
 npm run bridge -- <worldserver-dir> Name1,Name2
 ```

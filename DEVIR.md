@@ -1,5 +1,11 @@
 # Handoff
 
+## 2026-12-08, CMaNGOS live test (Claude Sonnet 5.5)
+- `init:cmangos` verified on a copy of SPP Classics V2 (wotlk): 40 bots, timers 120-240 s, 118 logins / 117 logouts in 8 min. First start took 32 min (one-off equipment cache).
+- Settings only: Socius memory/rumors are not inside the server. No game client, so nothing was checked in-game. `init:ikv` unverified.
+- Offline duration reuses `Min/MaxRandomBotInWorldTime`.
+- Test copy: `D:\Games\_socius-test` (MySQL on 3311, world on 8095). The original install is untouched.
+
 ## 2026-12-08 (Claude Sonnet 5.5)
 - Yoldas pulled from Drive, renamed to Socius, repo created (private). `npm test` 44/44.
 - Added `rumor.ts`; encounters now feed the affinity that parties and trades read; bots silent unless `world.talk`.
