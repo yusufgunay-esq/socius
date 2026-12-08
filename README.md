@@ -2,7 +2,7 @@
 
 *Socius* is Latin for companion and the root of *society*. In Turkish: *yoldaş*.
 
-[![License](https://img.shields.io/badge/License-AGPL_3.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/License-Source--Available-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22.0.0-brightgreen.svg)](packages/socius-core/package.json)
 
 **Socius** is a clean-room, zero-dependency, **zero-API** multi-agent society engine and universal AI-agent toolkit for single-player and small-community MMORPGs. Designed with **World of Warcraft (AzerothCore)** as its primary orchestration target and an adapter boundary for any MMO server (CMaNGOS, TrinityCore, EQEmu, L2J, Mineflayer, or custom Godot/Unity/Rust/C++ worlds), Socius simulates **how real MMO players actually behave** — forming friend-first parties, chasing item needs through dungeons or haggled peer trades, keeping irregular human schedules, and remembering past encounters and knowing only what they saw or heard, without requiring a GPU or paid LLM API.
@@ -66,7 +66,7 @@ npm run bridge -- <worldserver-dir> Name1,Name2
 - `docs/PAPER.md` — Formal architecture & research paper.
 - `AGENTS.md` + `agents/` — Six universal AI coding subagents for porting Socius to any MMO.
 - `templates/` — Starter world profile, `trTR`/`enUS` zero-API chatter packs, and character profile template.
-- `LICENSE` + `NOTICE` + `CITATION.cff` — **AGPL-3.0-only** license, clean-room acknowledgments, and citation metadata.
+- `LICENSE` + `NOTICE` + `CITATION.cff` — source-available license, third-party credits, and citation metadata.
 
 ## Citation
 
@@ -78,11 +78,11 @@ If you use Socius or its social/economic models in research or software, please 
   title   = {Socius: A Subjective-Knowledge Society Engine for Game Bots},
   year    = {2026},
   version = {0.5.0},
-  license = {AGPL-3.0-only},
+  license = {Socius Source-Available License 1.0},
   url     = {https://github.com/yusufgunay-esq/socius}
 }
 ```
 
 ## License
 
-Dual licensed: open source under the [GNU Affero General Public License v3.0 (AGPL-3.0-only)](LICENSE), or a separate commercial license from the author for closed-source games. See [NOTICE](NOTICE) for copyright and architectural acknowledgments.
+Source-available under the [Socius Source-Available License](LICENSE): free to read, cite, run on your own non-commercial server and contribute to ([CONTRIBUTING.md](CONTRIBUTING.md)). Copying the code into other projects, publishing modified versions, commercial use and AI training are not permitted without written permission. Third-party credits are in [NOTICE](NOTICE).

@@ -6,7 +6,7 @@ Socius is built from the best open bot projects, not beside them. Each layer tak
 
 ```
  ┌──────────────────────────────────────────────┐
- │ 1. Society brain   packages/socius-core      │  ours, dual license (AGPL-3.0 / commercial)
+ │ 1. Society brain   packages/socius-core      │  ours, source-available (LICENSE)
  │    memory stream, relationships, rumors,     │  ports permissive code: Generative Agents
  │    schedules, economy beliefs                │  (Apache-2.0), Neighborly, bazaarBot (MIT)
  └───────────────▲──────────────┬───────────────┘

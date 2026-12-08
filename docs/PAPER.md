@@ -3,7 +3,7 @@
 **Author:** Yusuf Gunay (gunay-studio)  
 **Date:** December 2026  
 **Version:** 0.4.0  
-**License:** AGPL-3.0-only (Software & Technical Documentation)
+**License:** Socius Source-Available License 1.0 (see LICENSE)
 
 ---
 

@@ -17,4 +17,4 @@
 - Added `rumor.ts`; encounters now feed the affinity that parties and trades read; bots silent unless `world.talk`.
 - Open: Lua bridge never run on a live AzerothCore server. Chat voice needs real chat samples.
 - Drive `Projeler/Yoldas` still holds the old 0.4.0 tree; do not bisync without resolving that.
-- Before going public: REA notes stay ignored; dual licensing means copying only permissive-licensed code.
+- Before going public: REA notes stay ignored; core is source-available (LICENSE): copy only permissive-licensed code into it; server modules under bridges/ follow their host license.
