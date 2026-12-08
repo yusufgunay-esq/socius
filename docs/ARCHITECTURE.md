@@ -29,6 +29,7 @@ The game server keeps doing what it does best. On WoW, `mod-playerbots` fights, 
 - The brain never links game code, so it stays ours and runs next to any server.
 - An adapter may copy from its host's bot project when the licenses match. It ships with its own `LICENSE`.
 - One protocol for every game. A new MMO needs an adapter, never a fork of the brain.
+- Bots act like MMO players, not survivors: they chase gear, friends and rank, and dying is part of the game. Nothing in the brain rewards hiding.
 - Zero API, zero GPU by default. Local LLMs are an optional plug-in.
 
 ## What we take from whom
