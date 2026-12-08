@@ -37,5 +37,8 @@ following open-source projects:
   Emergent agent price-belief intervals and double-auction market clearing.
 - Memory retrieval and reflection adapted from Generative Agents (Park et al., 2023),
   Apache-2.0, and AI Town (a16z), MIT.
+- Crystal AI (https://github.com/ggagiozis/crystal-ai) — MIT License
+  Utility considerations and response curves.
 - ShiJbey/neighborly (https://github.com/ShiJbey/neighborly) — MIT License
   Directed relationship graph and archetype compatibility multipliers.
+  Directed relationship facets and trait modifiers adapted from Neighborly (Shi Johnson-Bey), MIT.

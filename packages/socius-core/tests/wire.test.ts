@@ -42,6 +42,7 @@ const INTENTS: WireIntent[] = [
   { v: WIRE_VERSION, t: "intent", kind: "offer_trade", at: 8, actor: "Mira", target: "Aylin", item: "iron_ore", gold: 2 },
   { v: WIRE_VERSION, t: "intent", kind: "logout_after", at: 9, actor: "Mira", seconds: 30 },
   { v: WIRE_VERSION, t: "intent", kind: "login_at", at: 10, actor: "Mira", at: 99 },
+  { v: WIRE_VERSION, t: "intent", kind: "activity", at: 11, actor: "Mira", name: "dungeon", zone: "Elwynn" },
 ];
 
 test("Wire: every event and intent kind round-trips through encodeWire/parseWireLine", () => {

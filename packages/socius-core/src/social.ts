@@ -106,12 +106,12 @@ export class LivingSociety {
 
   getFriends(botId: string, candidateIds: string[]): string[] {
     return candidateIds
-      .filter((id) => id !== botId && this.engine.memory.getAffinity(botId, id) >= FRIEND_AFFINITY_THRESHOLD)
-      .sort((a, b) => this.engine.memory.getAffinity(botId, b) - this.engine.memory.getAffinity(botId, a));
+      .filter((id) => id !== botId && this.engine.relationships.legacyAffinity(botId, id) >= FRIEND_AFFINITY_THRESHOLD)
+      .sort((a, b) => this.engine.relationships.legacyAffinity(botId, b) - this.engine.relationships.legacyAffinity(botId, a));
   }
 
   isRival(botA: string, botB: string): boolean {
-    return this.engine.memory.getAffinity(botA, botB) <= RIVAL_AFFINITY_THRESHOLD;
+    return this.engine.relationships.legacyAffinity(botA, botB) <= RIVAL_AFFINITY_THRESHOLD;
   }
 
   /**
@@ -284,7 +284,7 @@ export class LivingSociety {
         const stock = this.ensureState(bot.botId).surplusInventory.get(need.itemId);
         if (!stock || stock.quantity < need.quantity) return null;
         if (need.maxUnitPrice !== undefined && stock.askUnitPrice > need.maxUnitPrice) return null;
-        const aff = this.engine.memory.getAffinity(buyerId, bot.botId);
+        const aff = this.engine.relationships.legacyAffinity(buyerId, bot.botId);
         return { bot, stock, isFriend: aff >= FRIEND_AFFINITY_THRESHOLD, aff };
       })
       .filter((x): x is NonNullable<typeof x> => x !== null)
@@ -385,7 +385,7 @@ export class LivingSociety {
   }
 
   getRelationshipTier(botA: string, botB: string): RelationshipTier {
-    const aff = this.engine.memory.getAffinity(botA, botB);
+    const aff = this.engine.relationships.legacyAffinity(botA, botB);
     if (aff >= CLOSE_FRIEND_THRESHOLD) return "CLOSE_FRIEND";
     if (aff >= FRIEND_AFFINITY_THRESHOLD) return "FRIEND";
     if (aff >= ACQUAINTANCE_THRESHOLD) return "ACQUAINTANCE";
@@ -403,7 +403,7 @@ export class LivingSociety {
     const bond = this.getRelationshipTier(speakerId, listenerId);
     if (bond !== "FRIEND" && bond !== "CLOSE_FRIEND") return 0;
 
-    const speakerOpinion = this.engine.memory.getAffinity(speakerId, subjectId);
+    const speakerOpinion = this.engine.relationships.legacyAffinity(speakerId, subjectId);
     if (Math.abs(speakerOpinion) < 15) return 0;
 
     const weight = bond === "CLOSE_FRIEND" ? 0.35 : 0.2;
@@ -431,7 +431,7 @@ export class LivingSociety {
    * even after a multi-month HYPERFOCUS_BURST hiatus.
    */
   applyIdleDrift(botA: string, botB: string, weeksIdle: number, nowMs: number): number {
-    const current = this.engine.memory.getAffinity(botA, botB);
+    const current = this.engine.relationships.legacyAffinity(botA, botB);
     if (current <= 0 || weeksIdle <= 0) return current;
     const isClose = current >= CLOSE_FRIEND_THRESHOLD;
     const floor = isClose ? 30 : 0;
@@ -449,7 +449,7 @@ export class LivingSociety {
       botB,
       -decay
     );
-    return this.engine.memory.getAffinity(botA, botB);
+    return this.engine.relationships.legacyAffinity(botA, botB);
   }
 
   /**

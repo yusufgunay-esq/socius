@@ -57,6 +57,7 @@ What the brain does with them:
 | `offer_trade` | `target`, `item?`, `gold?` |
 | `logout_after` | `seconds` |
 | `login_at` | `at` (the moment to log in; it reuses the envelope field) |
+| `activity` | `name` is one of dungeon, raid, quest, auction, gather, city, pvp, logout; `zone?` |
 
 ## Examples
 

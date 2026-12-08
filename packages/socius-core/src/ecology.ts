@@ -19,6 +19,7 @@ import type {
 } from "./adapter.ts";
 import { ConversationGovernor, type GovernorConfig } from "./governor.ts";
 import { createWorldSalt } from "./entropy.ts";
+import { RelationshipStore } from "./relationship.ts";
 
 export type LoginCadence =
   | { type: "REGULAR_CYCLE"; organic?: boolean }
@@ -49,6 +50,8 @@ export interface BotProfile {
   jitterMs: number;
   /** Trinity-Bots inspired bounded, time-windowed order queue (max 3). */
   orderQueue: BotOrder[];
+  /** Activities chosen for this evening (autonomy.ts planSession). */
+  activityPlan?: string[];
 }
 
 export interface EcologyConfig {
@@ -211,6 +214,7 @@ export class SociusEngine {
   private readonly bots = new Map<string, BotProfile>();
   private readonly installedPlugins = new Set<string>();
   public readonly memory: AffinityMemory;
+  public readonly relationships: RelationshipStore;
   public readonly governor: ConversationGovernor;
   private readonly worldSalt: string;
   private readonly pawaSeam?: PawaCombatSeam;
@@ -225,6 +229,17 @@ export class SociusEngine {
       },
     };
     this.memory = new AffinityMemory(this.config.maxRawMemoriesPerBot);
+    this.relationships = new RelationshipStore({
+      baseAffinity: (owner, target) => this.memory.getAffinity(owner, target),
+      onAffinityChange: (owner, target, delta, now) => {
+        this.memory.record(
+          owner,
+          { id: `rel_${owner}_${target}_${now}`, timestampMs: now, importance: 3, tags: [target], summary: "facet change" },
+          target,
+          delta
+        );
+      },
+    });
     this.governor = new ConversationGovernor(this.config.governor);
     this.worldSalt = createWorldSalt();
     this.pawaSeam = pawaSeam;

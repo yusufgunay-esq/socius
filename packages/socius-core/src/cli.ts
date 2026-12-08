@@ -21,6 +21,9 @@ import {
   generateAzerothCoreConfigs,
   runSociusBenchmark,
   SociusBridgeRunner,
+  generateBotPersonality,
+  planSession,
+  cryptoRandom01,
   tuneIkvGameplay,
   tuneAiPlayerbotConf,
   SociusWireSession,
@@ -46,6 +49,18 @@ function runDemo(): void {
     includeLegendaryWanderer: true,
     wandererName: "Hottestmanalive",
   });
+
+  // What each bot wants to do this evening, chosen from its needs (autonomy.ts).
+  const activityHistogram = new Map<string, number>();
+  for (let i = 0; i < roster.totalRegistered; i++) {
+    const pers = generateBotPersonality();
+    const plan = planSession(
+      { ocean: pers.ocean, traits: pers.traits, needs: { gear: 0.5, gold: 0.5, social: 0.5, progress: 0.5, rest: 0.2 } },
+      { friendsOnline: Math.floor(cryptoRandom01() * 8), hour: 20, levelBand: "mid" }
+    );
+    for (const activity of plan) activityHistogram.set(activity, (activityHistogram.get(activity) ?? 0) + 1);
+  }
+  console.log(`[Socius Demo] Activity histogram -> ${JSON.stringify(Object.fromEntries(activityHistogram))}`);
 
   for (let i = 1; i <= 20; i++) {
     const id = `player_${String(i).padStart(3, "0")}`;

@@ -38,16 +38,6 @@ export type BotTrait =
   | "SET_COLLECTOR"
   | "CHARISMATIC";
 
-export type ActiveBotGoal =
-  | "QUEST_RUN"
-  | "DUNGEON_PARTY"
-  | "ITEM_HUNT"
-  | "CRAFT_AND_TRADE"
-  | "GATE_DUEL"
-  | "EXPLORE_RARE"
-  | "HELP_STRANGERS"
-  | "SOLO_GRIND";
-
 export interface BotPersonality {
   ocean: OceanVector;
   traits: BotTrait[];
@@ -130,41 +120,3 @@ export function generateBotPersonality(rng: () => number = cryptoRandom01): BotP
   return { ocean, traits };
 }
 
-/**
- * Active-Only Goal Picker:
- * Every online bot picks a concrete, lively MMO activity weighted by OCEAN + Traits.
- * Never returns an idle/AFK statue state; GRIND_HATER bots strictly get 0 weight on SOLO_GRIND.
- */
-export function pickActiveGoal(
-  personality: BotPersonality,
-  rng: () => number = cryptoRandom01
-): ActiveBotGoal {
-  const { ocean, traits } = personality;
-  const has = (t: BotTrait) => traits.includes(t);
-
-  const weights: Record<ActiveBotGoal, number> = {
-    QUEST_RUN: 18 + ocean.conscientiousness * 22 + (has("CAUTIOUS_PLANNER") ? 8 : 0),
-    DUNGEON_PARTY: 15 + ocean.extraversion * 24 + (has("SOCIAL_BUTTERFLY") ? 14 : 0) + (has("BOLD_IMPROVISER") ? 10 : 0) - (has("LONE_WOLF") ? 12 : 0),
-    ITEM_HUNT: 12 + ocean.openness * 14 + (has("SET_COLLECTOR") ? 18 : 0),
-    CRAFT_AND_TRADE: 10 + ocean.conscientiousness * 16 + (has("PEACEFUL_CRAFTER") ? 18 : 0) + (has("GREEDY_TRADER") ? 14 : 0),
-    GATE_DUEL: 6 + ocean.extraversion * 12 + (1 - ocean.neuroticism) * 10 + (has("DUEL_SEEKER") ? 20 : 0) + (has("BOLD_IMPROVISER") ? 8 : 0) - (has("PEACEFUL_CRAFTER") ? 8 : 0),
-    EXPLORE_RARE: 10 + ocean.openness * 22 + (has("CURIOUS_EXPLORER") ? 18 : 0),
-    HELP_STRANGERS: 8 + ocean.agreeableness * 20 + (has("HELPFUL_MENTOR") ? 20 : 0) + (has("GENEROUS") ? 10 : 0) + (has("CHARISMATIC") ? 8 : 0),
-    SOLO_GRIND: has("GRIND_HATER")
-      ? 0
-      : 8 + ocean.conscientiousness * 10 + (has("GRIND_LOVER") ? 24 : 0) + (has("LONE_WOLF") ? 12 : 0),
-  };
-
-  const entries = (Object.entries(weights) as Array<[ActiveBotGoal, number]>).map(
-    ([g, w]) => [g, Math.max(0, w)] as const
-  );
-  const total = entries.reduce((acc, [, w]) => acc + w, 0);
-  if (total <= 0) return "QUEST_RUN";
-
-  let roll = rng() * total;
-  for (const [goal, w] of entries) {
-    roll -= w;
-    if (roll <= 0) return goal;
-  }
-  return entries[0][0];
-}

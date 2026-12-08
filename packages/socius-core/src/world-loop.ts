@@ -20,10 +20,11 @@ import { SociusEngine, type EcologyConfig } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
 import { AdaptiveLoadoutEngine } from "./loadout.ts";
 import { MemoryStream } from "./memory-stream.ts";
+import type { RelationshipStore } from "./relationship.ts";
 import { HumanMicroBehaviorDirector, type MicroBehaviorAction } from "./micro-behaviors.ts";
-import { OpinionGraph } from "./opinion-graph.ts";
 import { DEED_WEIGHT, RumorMill, type Deed, type DeedKind, type Telling } from "./rumor.ts";
-import { generateBotPersonality, HOTTESTMANALIVE_PERSONALITY, pickActiveGoal, type BotPersonality } from "./personality.ts";
+import { generateBotPersonality, HOTTESTMANALIVE_PERSONALITY, type BotPersonality } from "./personality.ts";
+import { planSession } from "./autonomy.ts";
 import { generateLivingRoster, type RosterConfig, type RosterSummary } from "./roster.ts";
 import { LivingSociety } from "./social.ts";
 import { EmergentMarket, type ClearedTrade } from "./trade-engine.ts";
@@ -63,7 +64,9 @@ function shuffled<T>(items: T[]): T[] {
 export class SociusWorld {
   public readonly engine: SociusEngine;
   public readonly society: LivingSociety;
-  public readonly opinions: OpinionGraph;
+  /** One relationship model; `opinions` is the pre-004 name kept for callers. */
+  public readonly relationships: RelationshipStore;
+  public readonly opinions: RelationshipStore;
   public readonly rumors = new RumorMill();
   /** Long-term memory: deeds and tellings, scored and condensed. */
   public readonly memories = new MemoryStream();
@@ -83,7 +86,8 @@ export class SociusWorld {
   constructor(config: Partial<EcologyConfig> = {}) {
     this.engine = new SociusEngine(config);
     this.society = new LivingSociety(this.engine);
-    this.opinions = new OpinionGraph();
+    this.relationships = this.engine.relationships;
+    this.opinions = this.relationships;
     this.market = new EmergentMarket();
     this.loadout = new AdaptiveLoadoutEngine();
     this.microDirector = new HumanMicroBehaviorDirector();
@@ -110,6 +114,11 @@ export class SociusWorld {
 
       const pers = generateBotPersonality();
       this.personalities.set(id, pers);
+      // An evening is a short sequence of activities chosen from needs, not a fixed block.
+      bot.activityPlan = planSession(
+        { ocean: pers.ocean, traits: pers.traits, needs: { gear: 0.5, gold: 0.5, social: 0.5, progress: 0.5, rest: 0.2 } },
+        { friendsOnline: 4, hour: 20, levelBand: bot.level >= 60 ? "high" : bot.level >= 30 ? "mid" : "low" }
+      );
       // Distribute natural social charisma across the general population using OS entropy
       const socialRoll = cryptoRandom01();
       if (bot.archetype === "MENTOR" || socialRoll > 0.85) {
@@ -209,6 +218,8 @@ export class SociusWorld {
     const deed: Deed = { id: `deed_${++this.deedSeq}`, kind, actorId, targetId, atMs: nowMs };
     for (const id of this.rumors.witness(deed, witnessIds)) {
       this.shiftAffinity(id, actorId, DEED_WEIGHT[kind], nowMs, `saw ${actorId}: ${kind}`);
+      // The same deed lands in facets, bent by the witness's own traits.
+      this.relationships.apply(id, actorId, kind, this.personalities.get(id)?.traits ?? [], nowMs, false);
     }
     return deed;
   }
@@ -269,8 +280,8 @@ export class SociusWorld {
       for (let i = 0; i + 1 < Math.min(locals.length, 6); i += 2) {
         const a = locals[i];
         const b = locals[i + 1];
-        this.opinions.meetForFirstTime(a.botId, b.botId, nowMs);
-        const met = this.opinions.rollSocialEncounter({
+        this.relationships.meetForFirstTime(a.botId, b.botId, nowMs);
+        const met = this.relationships.rollSocialEncounter({
           ownerId: a.botId,
           targetId: b.botId,
           ownerArchetype: a.archetype,

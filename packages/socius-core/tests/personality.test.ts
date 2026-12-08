@@ -6,7 +6,7 @@ import {
   EXCLUSIVE_TRAIT_PAIRS,
   HOTTESTMANALIVE_PERSONALITY,
   generateBotPersonality,
-  pickActiveGoal,
+  bartleWeights,
 } from "../src/index.ts";
 
 test("Personality Distribution (300 bots): valid OCEAN [0..1] and zero contradictory exclusive traits", () => {
@@ -22,14 +22,9 @@ test("Personality Distribution (300 bots): valid OCEAN [0..1] and zero contradic
   }
 });
 
-test("Active-Only Goal Engine: Hottestmanalive (GRIND_HATER) never picks SOLO_GRIND and stays active", () => {
-  const counts = new Map<string, number>();
-  for (let i = 0; i < 500; i++) {
-    const goal = pickActiveGoal(HOTTESTMANALIVE_PERSONALITY);
-    assert.notEqual(goal, "SOLO_GRIND", "GRIND_HATER must never pick SOLO_GRIND");
-    counts.set(goal, (counts.get(goal) ?? 0) + 1);
-  }
-  // Should favor lively social/adventure goals (DUNGEON_PARTY, EXPLORE_RARE, HELP_STRANGERS, GATE_DUEL)
-  assert.ok((counts.get("DUNGEON_PARTY") ?? 0) > 60);
-  assert.ok((counts.get("EXPLORE_RARE") ?? 0) > 30);
+test("Bartle weights: OCEAN maps to four pulls that sum to one, and traits stay exclusive", () => {
+  const weights = bartleWeights(HOTTESTMANALIVE_PERSONALITY.ocean);
+  const total = weights.achiever + weights.explorer + weights.socializer + weights.killer;
+  assert.ok(Math.abs(total - 1) < 1e-9);
+  assert.ok(weights.socializer > weights.killer, "a charismatic extravert is more socializer than killer");
 });

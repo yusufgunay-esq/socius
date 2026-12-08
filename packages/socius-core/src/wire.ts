@@ -69,6 +69,7 @@ export interface UnfriendIntent extends WireEnvelope { t: "intent"; kind: "unfri
 export interface OfferTradeIntent extends WireEnvelope { t: "intent"; kind: "offer_trade"; target: string; item?: string; gold?: number }
 export interface LogoutAfterIntent extends WireEnvelope { t: "intent"; kind: "logout_after"; seconds: number }
 export interface LoginAtIntent extends WireEnvelope { t: "intent"; kind: "login_at"; at: number }
+export interface ActivityIntent extends WireEnvelope { t: "intent"; kind: "activity"; name: string; zone?: string }
 
 export type WireIntent =
   | WhisperIntent
@@ -80,7 +81,8 @@ export type WireIntent =
   | UnfriendIntent
   | OfferTradeIntent
   | LogoutAfterIntent
-  | LoginAtIntent;
+  | LoginAtIntent
+  | ActivityIntent;
 
 const EVENT_KINDS = new Set([
   "login", "logout", "zone", "seen", "grouped", "ungrouped",
@@ -89,7 +91,7 @@ const EVENT_KINDS = new Set([
 
 const INTENT_KINDS = new Set([
   "whisper", "invite", "leave_group", "follow", "stay",
-  "befriend", "unfriend", "offer_trade", "logout_after", "login_at",
+  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity",
 ]);
 
 type ParseResult = { ok: true; msg: WireEvent | WireIntent } | { ok: false; error: string };
@@ -163,6 +165,10 @@ function validateFields(msg: Record<string, unknown>): string | null {
       return isNumber(msg.seconds) ? null : "missing or invalid field: seconds";
     case "login_at":
       return isNumber(msg.at) ? null : "missing or invalid field: at";
+    case "activity":
+      return ["dungeon", "raid", "quest", "auction", "gather", "city", "pvp", "logout"].includes(String(msg.name))
+        ? null
+        : "missing or invalid field: name";
     default:
       return `unknown kind: ${kind}`;
   }
