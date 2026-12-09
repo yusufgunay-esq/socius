@@ -20,6 +20,7 @@ import type {
 import { ConversationGovernor, type GovernorConfig } from "./governor.ts";
 import { createWorldSalt } from "./entropy.ts";
 import { RelationshipStore } from "./relationship.ts";
+import type { ALife } from "./alife.ts";
 
 export type LoginCadence =
   | { type: "REGULAR_CYCLE"; organic?: boolean }
@@ -225,6 +226,7 @@ export class SociusEngine {
   public readonly governor: ConversationGovernor;
   private readonly worldSalt: string;
   private readonly pawaSeam?: PawaCombatSeam;
+  private alife?: ALife;
 
   constructor(config: Partial<EcologyConfig> = {}, pawaSeam?: PawaCombatSeam) {
     this.config = {
@@ -250,6 +252,12 @@ export class SociusEngine {
     this.governor = new ConversationGovernor(this.config.governor);
     this.worldSalt = createWorldSalt();
     this.pawaSeam = pawaSeam;
+  }
+
+  /** Attaches A-Life: from then on distance decides online/offline, not the schedule. */
+  setALife(alife: ALife): void {
+    this.alife = alife;
+    for (const bot of this.bots.values()) alife.registerBot({ id: bot.botId, zone: bot.currentZoneId });
   }
 
   /** Mineflayer-inspired idempotent plugin loader. */
@@ -278,6 +286,7 @@ export class SociusEngine {
       jitterMs: computeJitterMs(profile.botId),
       orderQueue: [],
     });
+    this.alife?.registerBot({ id: profile.botId, zone: profile.currentZoneId });
   }
 
   /** Trinity-Bots pattern: time-windowed order queue (max 3), pruned by expiresAtMs. */
@@ -429,7 +438,7 @@ export class SociusEngine {
     }
 
     for (const bot of this.bots.values()) {
-      let isOnline = isScheduledOnline(bot);
+      let isOnline = this.alife ? this.alife.isOnline(bot.botId) : isScheduledOnline(bot);
       if (isOnline && bot.neverSolo) {
         const zoneHumans = zoneMap.get(bot.currentZoneId)?.humanPlayerCount ?? 0;
         const zonePeers = onlinePeersByZone.get(bot.currentZoneId) ?? 0;

@@ -28,4 +28,4 @@ export * from "./wire.ts";
 export * from "./wire-transport.ts";
 export * from "./benchmark.ts";
 export * from "./squad-goap.ts";
-export * from "./spatial-streamer.ts";
+export * from "./alife.ts";

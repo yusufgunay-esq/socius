@@ -45,6 +45,7 @@ export interface ChatEvent extends WireEnvelope {
   text: string;
 }
 export interface DiedEvent extends WireEnvelope { t: "event"; kind: "died"; by?: string }
+export interface PlayerNearEvent extends WireEnvelope { t: "event"; kind: "player_near"; zone: string }
 
 export type WireEvent =
   | LoginEvent
@@ -57,7 +58,8 @@ export type WireEvent =
   | HelpedEvent
   | TradedEvent
   | ChatEvent
-  | DiedEvent;
+  | DiedEvent
+  | PlayerNearEvent;
 
 export interface WhisperIntent extends WireEnvelope { t: "intent"; kind: "whisper"; target: string; text: string }
 export interface InviteIntent extends WireEnvelope { t: "intent"; kind: "invite"; target: string }
@@ -70,6 +72,8 @@ export interface OfferTradeIntent extends WireEnvelope { t: "intent"; kind: "off
 export interface LogoutAfterIntent extends WireEnvelope { t: "intent"; kind: "logout_after"; seconds: number }
 export interface LoginAtIntent extends WireEnvelope { t: "intent"; kind: "login_at"; at: number }
 export interface ActivityIntent extends WireEnvelope { t: "intent"; kind: "activity"; name: string; zone?: string }
+export interface GoOnlineIntent extends WireEnvelope { t: "intent"; kind: "go_online"; zone?: string }
+export interface GoOfflineIntent extends WireEnvelope { t: "intent"; kind: "go_offline" }
 
 export type WireIntent =
   | WhisperIntent
@@ -82,16 +86,18 @@ export type WireIntent =
   | OfferTradeIntent
   | LogoutAfterIntent
   | LoginAtIntent
-  | ActivityIntent;
+  | ActivityIntent
+  | GoOnlineIntent
+  | GoOfflineIntent;
 
 const EVENT_KINDS = new Set([
   "login", "logout", "zone", "seen", "grouped", "ungrouped",
-  "killed", "helped", "traded", "chat", "died",
+  "killed", "helped", "traded", "chat", "died", "player_near",
 ]);
 
 const INTENT_KINDS = new Set([
   "whisper", "invite", "leave_group", "follow", "stay",
-  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity",
+  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity", "go_online", "go_offline",
 ]);
 
 type ParseResult = { ok: true; msg: WireEvent | WireIntent } | { ok: false; error: string };
@@ -145,6 +151,8 @@ function validateFields(msg: Record<string, unknown>): string | null {
         : "missing or invalid field: channel";
     case "died":
       return msg.by === undefined || typeof msg.by === "string" ? null : "invalid field: by";
+    case "player_near":
+      return requireString("zone");
 
     case "whisper":
     case "offer_trade": {
@@ -169,6 +177,10 @@ function validateFields(msg: Record<string, unknown>): string | null {
       return ["dungeon", "raid", "quest", "auction", "gather", "city", "pvp", "logout"].includes(String(msg.name))
         ? null
         : "missing or invalid field: name";
+    case "go_online":
+      return msg.zone === undefined || typeof msg.zone === "string" ? null : "invalid field: zone";
+    case "go_offline":
+      return null;
     default:
       return `unknown kind: ${kind}`;
   }

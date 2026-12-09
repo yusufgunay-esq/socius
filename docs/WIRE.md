@@ -34,6 +34,7 @@ stream.
 | `traded` | `target`, `item?`, `gold?` |
 | `chat` | `channel: "say" \| "whisper" \| "party" \| "guild"`, `target?`, `text` |
 | `died` | `by?` |
+| `player_near` | `zone` (a real player entered; A-Life wakes the neighbourhood) |
 
 What the brain does with them:
 
@@ -57,6 +58,8 @@ What the brain does with them:
 | `offer_trade` | `target`, `item?`, `gold?` |
 | `logout_after` | `seconds` |
 | `login_at` | `at` (the moment to log in; it reuses the envelope field) |
+| `go_online` | `zone?` (A-Life says this bot is now near a player) |
+| `go_offline` | — (A-Life says the bot is far away and can cost nothing) |
 | `activity` | `name` is one of dungeon, raid, quest, auction, gather, city, pvp, logout; `zone?` |
 
 ## Examples

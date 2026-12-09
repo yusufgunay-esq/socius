@@ -29,6 +29,7 @@ const EVENTS: WireEvent[] = [
   { v: WIRE_VERSION, t: "event", kind: "traded", at: 9, actor: "Aylin", target: "Mira", item: "iron_ore", gold: 3 },
   { v: WIRE_VERSION, t: "event", kind: "chat", at: 10, actor: "Aylin", channel: "say", text: "selam" },
   { v: WIRE_VERSION, t: "event", kind: "died", at: 11, actor: "Aylin", by: "Hogger" },
+  { v: WIRE_VERSION, t: "event", kind: "player_near", at: 12, actor: "Aylin", zone: "Elwynn" },
 ];
 
 const INTENTS: WireIntent[] = [
@@ -43,6 +44,8 @@ const INTENTS: WireIntent[] = [
   { v: WIRE_VERSION, t: "intent", kind: "logout_after", at: 9, actor: "Mira", seconds: 30 },
   { v: WIRE_VERSION, t: "intent", kind: "login_at", at: 10, actor: "Mira", at: 99 },
   { v: WIRE_VERSION, t: "intent", kind: "activity", at: 11, actor: "Mira", name: "dungeon", zone: "Elwynn" },
+  { v: WIRE_VERSION, t: "intent", kind: "go_online", at: 12, actor: "Mira", zone: "Elwynn" },
+  { v: WIRE_VERSION, t: "intent", kind: "go_offline", at: 13, actor: "Mira" },
 ];
 
 test("Wire: every event and intent kind round-trips through encodeWire/parseWireLine", () => {

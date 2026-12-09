@@ -1,0 +1,29 @@
+{
+  "zones": [
+    "stormwind", "ironforge", "darnassus", "orgrimmar", "thunder_bluff", "undercity",
+    "elwynn", "westfall", "redridge", "duskwood", "stranglethorn", "hillsbrad",
+    "arathi", "wetlands", "loch_modan", "tanaris", "ungoro", "felwood",
+    "winterspring", "eastern_plaguelands", "western_plaguelands", "hellfire",
+    "zangarmarsh", "terokkar", "nagrand", "shadowmoon", "blades_edge",
+    "borean_tundra", "howling_fjord", "dragonblight", "grizzly_hills",
+    "zul_drak", "sholazar_basin", "storm_peaks", "icecrown", "crystalsong",
+    "utgarde_keep", "naxxramas", "wintergrasp", "dalaran"
+  ],
+  "edges": [
+    ["stormwind", "elwynn", 3], ["elwynn", "westfall", 8], ["elwynn", "redridge", 12],
+    ["westfall", "duskwood", 10], ["redridge", "duskwood", 12], ["duskwood", "stranglethorn", 15],
+    ["stormwind", "ironforge", 25], ["ironforge", "loch_modan", 10], ["loch_modan", "wetlands", 12],
+    ["wetlands", "arathi", 15], ["arathi", "hillsbrad", 12], ["hillsbrad", "western_plaguelands", 18],
+    ["western_plaguelands", "eastern_plaguelands", 15], ["ironforge", "stormwind", 25],
+    ["orgrimmar", "thunder_bluff", 20], ["orgrimmar", "undercity", 25], ["thunder_bluff", "darnassus", 30],
+    ["orgrimmar", "stranglethorn", 25], ["stranglethorn", "tanaris", 20], ["tanaris", "ungoro", 12],
+    ["ungoro", "felwood", 25], ["felwood", "winterspring", 15], ["felwood", "darnassus", 20],
+    ["eastern_plaguelands", "hellfire", 30], ["hellfire", "zangarmarsh", 12], ["zangarmarsh", "terokkar", 12],
+    ["terokkar", "nagrand", 15], ["nagrand", "shadowmoon", 18], ["shadowmoon", "blades_edge", 15],
+    ["hellfire", "borean_tundra", 35], ["borean_tundra", "howling_fjord", 15], ["howling_fjord", "dragonblight", 18],
+    ["borean_tundra", "dragonblight", 18], ["dragonblight", "grizzly_hills", 15], ["grizzly_hills", "zul_drak", 12],
+    ["dragonblight", "sholazar_basin", 15], ["sholazar_basin", "storm_peaks", 18], ["storm_peaks", "icecrown", 15],
+    ["dragonblight", "crystalsong", 10], ["crystalsong", "dalaran", 5], ["crystalsong", "icecrown", 12],
+    ["utgarde_keep", "howling_fjord", 5], ["naxxramas", "dragonblight", 10], ["wintergrasp", "icecrown", 8]
+  ]
+}
