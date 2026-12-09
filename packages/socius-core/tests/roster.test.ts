@@ -6,6 +6,7 @@ import { SociusEngine } from "../src/ecology.ts";
 import { LivingSociety } from "../src/social.ts";
 import { generateLivingRoster } from "../src/roster.ts";
 import type { ZoneState } from "../src/adapter.ts";
+import { SociusWorld } from "../src/world-loop.ts";
 
 const ZONES: ZoneState[] = [
   { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 1, isSafeHub: true, isScenic: true },
@@ -257,4 +258,35 @@ test("Population 017: prime time and weekends are busier, the home-PC cap holds,
     for (let i = 1; i < sorted.length; i++) maxGap = Math.max(maxGap, sorted[i] - sorted[i - 1] - 1);
   }
   assert.ok(maxGap >= 14, `burst gap ${maxGap}`);
+});
+
+test("016: Hottestmanalive never logs in alone, is gone for weeks, and sightings become LEGEND_SIGHTED news", () => {
+  const world = new SociusWorld();
+  const summary = world.bootstrapRoster({ poolSize: 60, zones: ["capital_hub", "iron_valley"] });
+  const id = summary.wandererBotId!;
+  const bot = world.engine.getBot(id)!;
+  assert.equal(bot.neverSolo, true);
+  assert.ok(bot.cadence?.type === "HYPERFOCUS_BURST");
+  if (bot.cadence?.type === "HYPERFOCUS_BURST") assert.ok(bot.cadence.hiatusDaysMin >= 7);
+
+  const zones: ZoneState[] = [
+    { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 1, isSafeHub: true },
+    { zoneId: "iron_valley", minLevel: 15, maxLevel: 35, humanPlayerCount: 0, isSafeHub: false },
+  ];
+  let witnessId: string | null = null;
+  for (let m = 0; m < 3 * 1440 && !witnessId; m += 20) {
+    world.step({ serverMinute: m, zones });
+    const wanderer = world.engine.getBot(id);
+    if (wanderer?.tier === "ACTIVE") {
+      const witness = [...Array(59)]
+        .map((_, i) => `player_${String(i + 1).padStart(3, "0")}`)
+        .find((candidate) => world.engine.getBot(candidate)?.currentZoneId === wanderer.currentZoneId);
+      if (witness) witnessId = witness;
+    }
+  }
+  assert.ok(witnessId, "the wanderer logs in with company");
+  const anySighting = [...Array(59)]
+    .map((_, i) => `player_${String(i + 1).padStart(3, "0")}`)
+    .some((candidate) => world.rumors.about(candidate, id).some((belief) => belief.deed.kind === "LEGEND_SIGHTED"));
+  assert.ok(anySighting, "a sighting becomes LEGEND_SIGHTED news");
 });

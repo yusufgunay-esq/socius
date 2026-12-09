@@ -65,6 +65,13 @@ What the brain does with them:
 | `go_online` | `zone?` (A-Life says this bot is now near a player) |
 | `go_offline` | — (A-Life says the bot is far away and can cost nothing) |
 | `equip` | `item` (item entry already in the bags), `slot?` |
+| `cast_on` | `target`, `castKind: "buff" | "heal"` |
+| `emote` | `name` (wave, clap, nod, sit, cheer...) |
+| `jump` | — |
+| `move_to` | `zone?`, `x?`, `y?`, `z?`, `near?: "auction" | "mailbox" | "bank" | "inn" | "fountain"` |
+| `afk` | `seconds` |
+| `guild_invite` | `target` |
+| `guild_leave` | — |
 | `activity` | `name` is one of dungeon, raid, quest, auction, gather, city, pvp, logout; `zone?` |
 
 ## Examples

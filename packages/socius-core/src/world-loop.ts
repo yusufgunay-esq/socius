@@ -15,7 +15,7 @@
  */
 
 import type { ChatEmit, ZoneState } from "./adapter.ts";
-import { CommunityRealism, OfflineProxyManager } from "./community.ts";
+import { CommunityRealism } from "./community.ts";
 import { SociusEngine, type EcologyConfig } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
 import { AdaptiveLoadoutEngine, GearLearner } from "./loadout.ts";
@@ -79,7 +79,6 @@ export class SociusWorld {
   public readonly gear = new GearLearner(this.loadout);
   public readonly microDirector: HumanMicroBehaviorDirector;
   public readonly community: CommunityRealism;
-  public readonly offlineProxy: OfflineProxyManager;
   public readonly personalities = new Map<string, BotPersonality>();
   private botIds: string[] = [];
   private wandererId: string | null = null;
@@ -95,7 +94,6 @@ export class SociusWorld {
     this.microDirector = new HumanMicroBehaviorDirector();
     this.rumors.useMemory(this.memories);
     this.community = new CommunityRealism(this.engine, this.society);
-    this.offlineProxy = new OfflineProxyManager();
   }
 
   /**

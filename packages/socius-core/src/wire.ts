@@ -104,6 +104,21 @@ export interface ActivityIntent extends WireEnvelope { t: "intent"; kind: "activ
 export interface GoOnlineIntent extends WireEnvelope { t: "intent"; kind: "go_online"; zone?: string }
 export interface GoOfflineIntent extends WireEnvelope { t: "intent"; kind: "go_offline" }
 export interface EquipIntent extends WireEnvelope { t: "intent"; kind: "equip"; item: number; slot?: string }
+export interface CastOnIntent extends WireEnvelope { t: "intent"; kind: "cast_on"; target: string; castKind: "buff" | "heal" }
+export interface EmoteIntent extends WireEnvelope { t: "intent"; kind: "emote"; name: string }
+export interface JumpIntent extends WireEnvelope { t: "intent"; kind: "jump" }
+export interface MoveToIntent extends WireEnvelope {
+  t: "intent";
+  kind: "move_to";
+  zone?: string;
+  x?: number;
+  y?: number;
+  z?: number;
+  near?: "auction" | "mailbox" | "bank" | "inn" | "fountain";
+}
+export interface AfkIntent extends WireEnvelope { t: "intent"; kind: "afk"; seconds: number }
+export interface GuildInviteIntent extends WireEnvelope { t: "intent"; kind: "guild_invite"; target: string }
+export interface GuildLeaveIntent extends WireEnvelope { t: "intent"; kind: "guild_leave" }
 
 export type WireIntent =
   | WhisperIntent
@@ -119,7 +134,14 @@ export type WireIntent =
   | ActivityIntent
   | GoOnlineIntent
   | GoOfflineIntent
-  | EquipIntent;
+  | EquipIntent
+  | CastOnIntent
+  | EmoteIntent
+  | JumpIntent
+  | MoveToIntent
+  | AfkIntent
+  | GuildInviteIntent
+  | GuildLeaveIntent;
 
 const EVENT_KINDS = new Set([
   "login", "logout", "zone", "seen", "grouped", "ungrouped",
@@ -128,7 +150,7 @@ const EVENT_KINDS = new Set([
 
 const INTENT_KINDS = new Set([
   "whisper", "invite", "leave_group", "follow", "stay",
-  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity", "go_online", "go_offline", "equip",
+  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity", "go_online", "go_offline", "equip", "cast_on", "emote", "jump", "move_to", "afk", "guild_invite", "guild_leave",
 ]);
 
 type ParseResult = { ok: true; msg: WireEvent | WireIntent } | { ok: false; error: string };
@@ -232,6 +254,24 @@ function validateFields(msg: Record<string, unknown>): string | null {
       return null;
     case "equip":
       return isNumber(msg.item) ? null : "missing or invalid field: item";
+    case "cast_on": {
+      const target = requireString("target");
+      if (target) return target;
+      return msg.castKind === "buff" || msg.castKind === "heal" ? null : "missing or invalid field: castKind";
+    }
+    case "emote":
+      return requireString("name");
+    case "jump":
+    case "guild_leave":
+      return null;
+    case "move_to":
+      return msg.near === undefined || ["auction", "mailbox", "bank", "inn", "fountain"].includes(String(msg.near))
+        ? null
+        : "missing or invalid field: near";
+    case "afk":
+      return isNumber(msg.seconds) ? null : "missing or invalid field: seconds";
+    case "guild_invite":
+      return requireString("target");
     default:
       return `unknown kind: ${kind}`;
   }

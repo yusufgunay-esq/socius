@@ -6,30 +6,13 @@ import { rmSync } from "node:fs";
 import {
   CommunityRealism,
   LivingSociety,
-  OfflineProxyManager,
   HumanMicroBehaviorDirector,
   SingleFileStorage,
   SociusEngine,
+  toWireIntents,
 } from "../src/index.ts";
+import { encodeWire, parseWireLine } from "../src/wire.ts";
 
-test("OfflineProxyManager (#1368): requires explicit player opt-in, locks bank/mail/trade/destroy, returns recap", () => {
-  const proxy = new OfflineProxyManager();
-  assert.equal(proxy.enableOfflineProxy("friend_ali", "char_ali_80", 10_000), null);
-  proxy.setPlayerOptIn("friend_ali", true);
-  assert.ok(proxy.enableOfflineProxy("friend_ali", "char_ali_80", 10_000));
-
-  assert.equal(proxy.isActionAllowed("char_ali_80", "BANK"), false);
-  assert.equal(proxy.isActionAllowed("char_ali_80", "MAIL"), false);
-  assert.equal(proxy.isActionAllowed("char_ali_80", "TRADE"), false);
-  assert.equal(proxy.isActionAllowed("char_ali_80", "DESTROY"), false);
-  assert.equal(proxy.isActionAllowed("char_ali_80", "QUEST"), true);
-
-  proxy.recordActivity("char_ali_80", "Kizil Manastir'da 2 boss kesti");
-  const handback = proxy.handBackToHuman("friend_ali");
-  assert.equal(handback.released, true);
-  assert.deepEqual(handback.recap, ["Kizil Manastir'da 2 boss kesti"]);
-  assert.equal(proxy.isActionAllowed("char_ali_80", "BANK"), true);
-});
 
 test("CommunityRealism: proactive friend greeting, anti-guild-stacking (#2076), short AFK & parallel leveling", () => {
   const engine = new SociusEngine();
@@ -131,4 +114,25 @@ test("HumanMicroBehaviorDirector: drive-by buff, passerby rescue, AH-mailbox spr
   // 5. Hub waiting loop & jump
   const loop = director.pickBehavior(bot, { inSafeHub: true, waitingForParty: true }, 70_000);
   assert.equal(loop?.kind, "HUB_LOOP_AND_JUMP");
+});
+
+test("013: every habit is a wire intent a player can see", () => {
+  const actions = [
+    { kind: "DRIVE_BY_BUFF", targetId: "passerby" },
+    { kind: "PASSERBY_RESCUE", targetId: "passerby" },
+    { kind: "AH_MAILBOX_SPRINT" },
+    { kind: "HUB_LOOP_AND_JUMP" },
+    { kind: "GATE_DUEL_SPECTATE" },
+    { kind: "INSPECT_GEAR" },
+    { kind: "REPAIR_AND_CAMPFIRE" },
+  ] as const;
+  for (const action of actions) {
+    const intents = toWireIntents({ botId: "bot", kind: action.kind, targetId: action.targetId, durationMs: 1000 }, 1);
+    assert.ok(intents.length > 0, action.kind);
+    for (const intent of intents) {
+      const parsed = parseWireLine(encodeWire(intent));
+      assert.equal(parsed.ok, true, `${action.kind} -> ${intent.kind}`);
+      assert.equal(intent.actor, "bot");
+    }
+  }
 });

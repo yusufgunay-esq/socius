@@ -16,6 +16,7 @@
 
 import type { BotProfile } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
+import { WIRE_VERSION, type WireIntent } from "./wire.ts";
 
 export type MicroBehaviorKind =
   | "DRIVE_BY_BUFF"
@@ -142,5 +143,30 @@ export class HumanMicroBehaviorDirector {
       this.lastActionAtMs.set(bot.botId, nowMs);
     }
     return action;
+  }
+}
+
+/** Every habit is something a player on the server can actually see. */
+export function toWireIntents(action: MicroBehaviorAction, at: number): WireIntent[] {
+  const base = { v: WIRE_VERSION as 1, t: "intent" as const, at, actor: action.botId };
+  const target = action.targetId ?? "";
+  switch (action.kind) {
+    case "DRIVE_BY_BUFF":
+      return [{ ...base, kind: "cast_on", target, castKind: "buff" }];
+    case "PASSERBY_RESCUE":
+      return [{ ...base, kind: "cast_on", target, castKind: "heal" }];
+    case "AH_MAILBOX_SPRINT":
+      return [
+        { ...base, kind: "move_to", near: "mailbox" },
+        { ...base, kind: "move_to", near: "auction" },
+      ];
+    case "HUB_LOOP_AND_JUMP":
+      return [{ ...base, kind: "jump" }, { ...base, kind: "emote", name: "wave" }];
+    case "GATE_DUEL_SPECTATE":
+      return [{ ...base, kind: "emote", name: "clap" }];
+    case "INSPECT_GEAR":
+      return [{ ...base, kind: "emote", name: "nod" }];
+    case "REPAIR_AND_CAMPFIRE":
+      return [{ ...base, kind: "emote", name: "sit" }, { ...base, kind: "afk", seconds: 90 }];
   }
 }
