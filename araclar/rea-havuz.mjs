@@ -31,6 +31,7 @@ const SOURCES = [
   { id: "mod-dungeon-clear", root: `${ROOT}/mod-dungeon-clear`, license: "none" },
   { id: "mod-llm-chatter", root: `${ROOT}/mod-llm-chatter`, license: "AGPL-3.0" },
   { id: "mod-player-bot-level-brackets", root: `${ROOT}/mod-player-bot-level-brackets`, license: "none" },
+  { id: "multibot", root: `${ROOT}/multibot`, license: "GPL-3.0" },
   { id: "metin2-playerbots", root: `${ROOT}/metin2-playerbots`, license: "CC-BY-NC-ND-4.0" },
   { id: "ortak/openxray-alife", root: `${SHARED}/openxray-alife`, license: "none", shared: "openxray-alife" },
   { id: "ortak/crystal-ai", root: `${SHARED}/crystal-ai`, license: "MIT", shared: "crystal-ai" },
