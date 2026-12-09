@@ -1,0 +1,11 @@
+# Socius (c) 2026 Yusuf Gunay. GPL-2.0.
+# The brain speaks Socius Wire v1 over loopback TCP (packages/socius-core: npm run wire -- tcp 7878).
+
+Socius.Enable = 1
+Socius.Host = "127.0.0.1"
+Socius.Port = 7878
+Socius.ChatCooldownMs = 60000
+# 0 removes him from scheduling but never deletes the character.
+Socius.Wanderer = 1
+# Test-only: force the wanderer online, default 0.
+Socius.WandererForceOnline = 0

@@ -1,0 +1,11 @@
+# AzerothCore bridges — which one to use
+
+| | `socius_bridge.lua` | `mod-socius/` |
+| --- | --- | --- |
+| Requires a compile | no (needs mod-eluna) | yes (rebuild the core) |
+| Transport | file pair (`socius_events.ndjson`, `socius_commands.ndjson`) | loopback TCP, Socius Wire v1 |
+| Can do | greet a returning player, remember them | groups, follow/stay, friend list, whispers, logout timing |
+| Status | not yet verified on a live server | not compiled yet; needs the 005 toolchain |
+
+Start with the Lua bridge if you just want a companion that remembers you. Use
+`mod-socius` when you need bots to act on what the brain decides.
