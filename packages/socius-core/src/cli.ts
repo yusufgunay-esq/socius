@@ -31,6 +31,8 @@ import {
   SociusWireSession,
   WireFileTransport,
   WireTcpServer,
+  GearLearner,
+  AdaptiveLoadoutEngine,
   type ZoneState,
 } from "./index.ts";
 
@@ -200,7 +202,8 @@ function runWire(args: string[]): void {
   if (mode === "tcp") {
     const port = Number(args[1] ?? 7878);
     const companions = (args[2] ?? "").split(",").map((n) => n.trim()).filter(Boolean);
-    const session = new SociusWireSession(new SociusEngine(), { companions });
+    const engine = new SociusEngine();
+    const session = new SociusWireSession(engine, { companions, gear: new GearLearner(new AdaptiveLoadoutEngine()) });
     const server = new WireTcpServer({ port, onEvent: (event) => session.handle(event) });
     server.start().then(({ host, port: bound }) => {
       console.log(`[Socius Wire] TCP ${host}:${bound}. Ctrl+C to stop.`);

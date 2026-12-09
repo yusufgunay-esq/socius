@@ -18,7 +18,7 @@ import type { ChatEmit, ZoneState } from "./adapter.ts";
 import { CommunityRealism, OfflineProxyManager } from "./community.ts";
 import { SociusEngine, type EcologyConfig } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
-import { AdaptiveLoadoutEngine } from "./loadout.ts";
+import { AdaptiveLoadoutEngine, GearLearner } from "./loadout.ts";
 import { MemoryStream } from "./memory-stream.ts";
 import type { RelationshipStore } from "./relationship.ts";
 import { HumanMicroBehaviorDirector, type MicroBehaviorAction } from "./micro-behaviors.ts";
@@ -75,6 +75,8 @@ export class SociusWorld {
   private deedSeq = 0;
   public readonly market: EmergentMarket;
   public readonly loadout: AdaptiveLoadoutEngine;
+  /** Learned gear from real combat events (wire hit/took_hit/engage). */
+  public readonly gear = new GearLearner(this.loadout);
   public readonly microDirector: HumanMicroBehaviorDirector;
   public readonly community: CommunityRealism;
   public readonly offlineProxy: OfflineProxyManager;

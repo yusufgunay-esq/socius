@@ -11,6 +11,7 @@
 import { cryptoRandomInt } from "./entropy.ts";
 import type { SociusEngine } from "./ecology.ts";
 import type { DeedKind } from "./rumor.ts";
+import { elementForSchool, type GearItem, type GearLearner } from "./loadout.ts";
 import { GREETINGS } from "./bridge-runner.ts";
 
 export const WIRE_VERSION = 1 as const;
@@ -46,6 +47,30 @@ export interface ChatEvent extends WireEnvelope {
 }
 export interface DiedEvent extends WireEnvelope { t: "event"; kind: "died"; by?: string }
 export interface PlayerNearEvent extends WireEnvelope { t: "event"; kind: "player_near"; zone: string }
+export interface HitEvent extends WireEnvelope {
+  t: "event";
+  kind: "hit";
+  target: string;
+  targetEntry: number;
+  school: string;
+  dealt: number;
+  resisted: number;
+  absorbed: number;
+}
+export interface TookHitEvent extends WireEnvelope {
+  t: "event";
+  kind: "took_hit";
+  from: string;
+  fromEntry: number;
+  school: string;
+  amount: number;
+}
+export interface EngageEvent extends WireEnvelope { t: "event"; kind: "engage"; targetEntry: number; zone?: string }
+export interface BagsEvent extends WireEnvelope {
+  t: "event";
+  kind: "bags";
+  items: Array<{ entry: number; slot: string; schoolResists?: Record<string, number>; armor?: number; ilvl?: number; setId?: string }>;
+}
 
 export type WireEvent =
   | LoginEvent
@@ -59,7 +84,11 @@ export type WireEvent =
   | TradedEvent
   | ChatEvent
   | DiedEvent
-  | PlayerNearEvent;
+  | PlayerNearEvent
+  | HitEvent
+  | TookHitEvent
+  | EngageEvent
+  | BagsEvent;
 
 export interface WhisperIntent extends WireEnvelope { t: "intent"; kind: "whisper"; target: string; text: string }
 export interface InviteIntent extends WireEnvelope { t: "intent"; kind: "invite"; target: string }
@@ -74,6 +103,7 @@ export interface LoginAtIntent extends WireEnvelope { t: "intent"; kind: "login_
 export interface ActivityIntent extends WireEnvelope { t: "intent"; kind: "activity"; name: string; zone?: string }
 export interface GoOnlineIntent extends WireEnvelope { t: "intent"; kind: "go_online"; zone?: string }
 export interface GoOfflineIntent extends WireEnvelope { t: "intent"; kind: "go_offline" }
+export interface EquipIntent extends WireEnvelope { t: "intent"; kind: "equip"; item: number; slot?: string }
 
 export type WireIntent =
   | WhisperIntent
@@ -88,16 +118,17 @@ export type WireIntent =
   | LoginAtIntent
   | ActivityIntent
   | GoOnlineIntent
-  | GoOfflineIntent;
+  | GoOfflineIntent
+  | EquipIntent;
 
 const EVENT_KINDS = new Set([
   "login", "logout", "zone", "seen", "grouped", "ungrouped",
-  "killed", "helped", "traded", "chat", "died", "player_near",
+  "killed", "helped", "traded", "chat", "died", "player_near", "hit", "took_hit", "engage", "bags",
 ]);
 
 const INTENT_KINDS = new Set([
   "whisper", "invite", "leave_group", "follow", "stay",
-  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity", "go_online", "go_offline",
+  "befriend", "unfriend", "offer_trade", "logout_after", "login_at", "activity", "go_online", "go_offline", "equip",
 ]);
 
 type ParseResult = { ok: true; msg: WireEvent | WireIntent } | { ok: false; error: string };
@@ -153,6 +184,24 @@ function validateFields(msg: Record<string, unknown>): string | null {
       return msg.by === undefined || typeof msg.by === "string" ? null : "invalid field: by";
     case "player_near":
       return requireString("zone");
+    case "hit": {
+      const target = requireString("target");
+      if (target) return target;
+      if (!isNumber(msg.targetEntry) || !isNumber(msg.dealt) || !isNumber(msg.resisted) || !isNumber(msg.absorbed)) {
+        return "missing or invalid numeric field";
+      }
+      return isString(msg.school) ? null : "missing or invalid field: school";
+    }
+    case "took_hit": {
+      const from = requireString("from");
+      if (from) return from;
+      if (!isNumber(msg.fromEntry) || !isNumber(msg.amount)) return "missing or invalid numeric field";
+      return isString(msg.school) ? null : "missing or invalid field: school";
+    }
+    case "engage":
+      return isNumber(msg.targetEntry) ? null : "missing or invalid field: targetEntry";
+    case "bags":
+      return Array.isArray(msg.items) ? null : "missing or invalid field: items";
 
     case "whisper":
     case "offer_trade": {
@@ -181,6 +230,8 @@ function validateFields(msg: Record<string, unknown>): string | null {
       return msg.zone === undefined || typeof msg.zone === "string" ? null : "invalid field: zone";
     case "go_offline":
       return null;
+    case "equip":
+      return isNumber(msg.item) ? null : "missing or invalid field: item";
     default:
       return `unknown kind: ${kind}`;
   }
@@ -236,6 +287,8 @@ export interface WireSessionOptions {
   greetingCooldownMs?: number;
   /** Skip the login greeting entirely (the brain only listens). */
   silent?: boolean;
+  /** Learned gear: hit/took_hit/engage update it; engage returns equip intents. */
+  gear?: GearLearner;
 }
 
 const DEED_WEIGHT_BY_KIND: Record<DeedKind, number> = {
@@ -263,6 +316,8 @@ export class SociusWireSession {
   private readonly companions: string[];
   private readonly greetingCooldownMs: number;
   private readonly silent: boolean;
+  private readonly gear?: GearLearner;
+  private readonly bags = new Map<string, GearItem[]>();
   private readonly groups = new Map<string, string[]>();
   private readonly greetedAt = new Map<string, number>();
 
@@ -272,6 +327,7 @@ export class SociusWireSession {
     this.companions = opts.companions ?? [];
     this.greetingCooldownMs = opts.greetingCooldownMs ?? 5 * 60_000;
     this.silent = opts.silent ?? false;
+    this.gear = opts.gear;
   }
 
   handle(event: WireEvent): WireIntent[] {
@@ -321,9 +377,49 @@ export class SociusWireSession {
           this.witness("LEGEND_SIGHTED", actor, event.target, [actor], at);
         }
         break;
+      case "hit":
+        this.gear?.recordHit(actor, event, at);
+        break;
+      case "took_hit":
+        this.gear?.recordTookHit(actor, event, at);
+        break;
+      case "engage": {
+        const gear = this.gear;
+        if (gear) {
+          for (const equipped of gear.engage(actor, String(event.targetEntry), this.bags.get(actor) ?? [])) {
+            intents.push({
+              v: WIRE_VERSION,
+              t: "intent",
+              kind: "equip",
+              at,
+              actor,
+              item: Number(equipped.item),
+              slot: equipped.slot,
+            });
+          }
+        }
+        break;
+      }
+      case "bags":
+        this.bags.set(
+          actor,
+          event.items.map((item) => ({
+            itemId: String(item.entry),
+            name: String(item.entry),
+            slot: (item.slot as GearItem["slot"]) ?? "RING",
+            requiredLevel: 0,
+            basePower: item.ilvl ?? 0,
+            resistances: Object.fromEntries(
+              Object.entries(item.schoolResists ?? {}).map(([school, value]) => [elementForSchool(school) ?? school, value])
+            ) as GearItem["resistances"],
+            setId: item.setId,
+          }))
+        );
+        break;
       case "died":
       case "zone":
       case "chat":
+      case "player_near":
         break;
     }
 

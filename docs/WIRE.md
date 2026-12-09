@@ -35,6 +35,10 @@ stream.
 | `chat` | `channel: "say" \| "whisper" \| "party" \| "guild"`, `target?`, `text` |
 | `died` | `by?` |
 | `player_near` | `zone` (a real player entered; A-Life wakes the neighbourhood) |
+| `hit` | `target`, `targetEntry`, `school`, `dealt`, `resisted`, `absorbed` (aggregated, max one per bot+target per 10 s) |
+| `took_hit` | `from`, `fromEntry`, `school`, `amount` |
+| `engage` | `targetEntry`, `zone?` (a fight with a boss or elite starts) |
+| `bags` | `items: [{entry, slot, schoolResists?, armor?, ilvl?, setId?}]` |
 
 What the brain does with them:
 
@@ -60,6 +64,7 @@ What the brain does with them:
 | `login_at` | `at` (the moment to log in; it reuses the envelope field) |
 | `go_online` | `zone?` (A-Life says this bot is now near a player) |
 | `go_offline` | — (A-Life says the bot is far away and can cost nothing) |
+| `equip` | `item` (item entry already in the bags), `slot?` |
 | `activity` | `name` is one of dungeon, raid, quest, auction, gather, city, pvp, logout; `zone?` |
 
 ## Examples
