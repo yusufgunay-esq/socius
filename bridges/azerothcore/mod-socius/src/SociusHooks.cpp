@@ -10,6 +10,7 @@
 #include "Log.h"
 #include "Player.h"
 #include "ScriptMgr.h"
+#include "SocialMgr.h"
 #include "WorldSession.h"
 #include "SociusWireClient.h"
 
