@@ -39,6 +39,7 @@ stream.
 | `took_hit` | `from`, `fromEntry`, `school`, `amount` |
 | `engage` | `targetEntry`, `zone?` (a fight with a boss or elite starts) |
 | `bags` | `items: [{entry, slot, schoolResists?, armor?, ilvl?, setId?}]` |
+| `looted` | `item`, `quality`, `by`, `group: string[]` (a group member took something others needed) |
 
 What the brain does with them:
 
@@ -72,6 +73,7 @@ What the brain does with them:
 | `afk` | `seconds` |
 | `guild_invite` | `target` |
 | `guild_leave` | — |
+| `guild_create` | `name` |
 | `activity` | `name` is one of dungeon, raid, quest, auction, gather, city, pvp, logout; `zone?` |
 
 ## Examples

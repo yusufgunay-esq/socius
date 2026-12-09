@@ -4,7 +4,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SociusEngine } from "../src/ecology.ts";
 import { FRIEND_AFFINITY_THRESHOLD, LivingSociety } from "../src/social.ts";
-import type { ZoneState } from "../src/adapter.ts";
+import type { ZoneState } from "../src/types.ts";
 
 const HUB_ZONES: ZoneState[] = [
   { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 1, isSafeHub: true },

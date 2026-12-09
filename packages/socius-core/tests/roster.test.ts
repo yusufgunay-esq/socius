@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { SociusEngine } from "../src/ecology.ts";
 import { LivingSociety } from "../src/social.ts";
 import { generateLivingRoster } from "../src/roster.ts";
-import type { ZoneState } from "../src/adapter.ts";
+import type { ZoneState } from "../src/types.ts";
 import { SociusWorld } from "../src/world-loop.ts";
 
 const ZONES: ZoneState[] = [

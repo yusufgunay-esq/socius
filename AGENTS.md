@@ -13,7 +13,10 @@ Bu rehber, herhangi bir yapay zeka kodlama ajanının **Socius** çekirdeğini a
 | 3 | `agents/ekonomi-ve-pazar-mimari.md` | Müzayede evi, zanaat/satıcı döngüsü, `STINGY/FAIR/GREEDY` alıcı kişilikleri ve anti-enflasyon bantlarını kurar | Pazar ekolojisi + kota ayarları |
 | 4 | `agents/sohbet-ve-kisilik-baglayici.md` | Sıfır-API olay sohbet paketlerini hazırlar; istenirse yerel Ollama / `mod-ollama-chat` / `mod-pbc` köprüsünü bağlar | Kişilik + sohbet katmanı |
 | 5 | `agents/performans-ve-yuk-denetcisi.md` | Aktif/uyku bot oranı, tick süresi, RAM tavanı ve GM devralma (`setGmControl`) testlerini doğrular | Yük ve bütçe raporu |
-| 6 | `agents/pawa-kopru-mimari.md` | (Opsiyonel) Seçkin parti yoldaşlarına `PAWA (Stuntdouble)` 4 katmanlı savaş beyni ve `Ext.Coach` gerekçe akışını bağlar | `PawaCombatSeam` adaptörü |
+| 6 | `agents/pawa-kopru-mimari.md` | (Opsiyonel, planlı arayüz) Seçkin parti yoldaşlarına `PAWA (Stuntdouble)` refleks beyni bağlanır; bu depoda henüz uygulaması yok | `PawaCombatSeam` arayüzü |
+
+## Protokol
+Her adaptör `docs/WIRE.md` içindeki **Socius Wire v1**'i konuşur: oyun `event` satırları gönderir, beyin `intent` satırları döndürür. Dosya çifti (`WireFileTransport`) ya da loopback TCP (`WireTcpServer`).
 
 ## Kırmızı Çizgiler
 - **Sıfır determinizm kuralı (gerçek OS entropisi):** Botların giriş-çıkışları, başlangıç arkadaşlıkları, mikro-davranışları ve sohbet seçimleri varsayılan olarak asla sabit seed'li deterministik akışa kilitlenmez; her zaman gerçek işletim sistemi entropisi (`node:crypto` / `entropy.ts`) kullanılır.

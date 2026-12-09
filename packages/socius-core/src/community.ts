@@ -11,7 +11,7 @@
  * 4. Short Human AFK Quirks & Parallel Companion Leveling (r/MMORPG)
  */
 
-import type { ChatEmit } from "./adapter.ts";
+import type { ChatEmit } from "./types.ts";
 import type { BotProfile, SociusEngine } from "./ecology.ts";
 import type { LivingSociety } from "./social.ts";
 

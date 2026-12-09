@@ -16,7 +16,7 @@ import type {
   WorldEvent,
   SociusPlugin,
   ZoneState,
-} from "./adapter.ts";
+} from "./types.ts";
 import { ConversationGovernor, type GovernorConfig } from "./governor.ts";
 import { createWorldSalt } from "./entropy.ts";
 import { RelationshipStore } from "./relationship.ts";

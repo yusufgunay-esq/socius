@@ -12,7 +12,7 @@
  *    and surface natural LFG / WTB / friend banter when a real player is nearby.
  */
 
-import type { BotRole, ChatEmit } from "./adapter.ts";
+import type { BotRole, ChatEmit } from "./types.ts";
 import type { BotProfile, SociusEngine } from "./ecology.ts";
 
 export interface ItemNeed {

@@ -11,7 +11,7 @@
  * - Optional 1-in-N ultra-rare scenic wanderer ("Yusuf Gunay") in the roster.
  */
 
-import type { BotRole, MarketPersona, PersonalityArchetype } from "./adapter.ts";
+import type { BotRole, MarketPersona, PersonalityArchetype } from "./types.ts";
 import type { LoginCadence, SociusEngine } from "./ecology.ts";
 import { FRIEND_AFFINITY_THRESHOLD, type LivingSociety } from "./social.ts";
 import { cryptoRandom01 } from "./entropy.ts";

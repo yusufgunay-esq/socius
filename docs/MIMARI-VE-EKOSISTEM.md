@@ -1,4 +1,4 @@
-# Socius — Mimari ve Ekosistem Sentezi (v2)
+# Socius — Mimari ve Ekosistem Sentezi (v3)
 
 ## 1. Temel Sorun ve Çözüm
 Tek oyunculu MMO sunucularında iki zıt uç görülür:
@@ -6,9 +6,9 @@ Tek oyunculu MMO sunucularında iki zıt uç görülür:
 - **Ruhsuz statik botlar:** Hiç çıkmayan, pazara uğramayan, seni hatırlamayan botlar 15 dakika sonra sahte olduğunu belli eder.
 
 Socius bunu **3 katmanlı ayrım** ile çözer:
-1. **Zamanlayıcı Katmanı (`SociusEngine.tickEcology`):** Botları gerçek insan varlığına göre `ACTIVE`, `HIBERNATED` ve `OFFLINE` durumlarına ayırır.
-2. **Sosyal & Ekonomik Katman (`MemoryStream` + `evaluateMarketListing`):** Sınırlı bellek akışı, ilişki puanı ve anti-enflasyonlu pazar kişilikleriyle yaşayan dünya hissi verir.
-3. **Opsiyonel Zekâ Köprüleri (`LocalLlmBridge` & `PawaCombatSeam`):** İsteyen yerel Ollama sohbetini, isteyen kritik boss dövüşleri için `PAWA (Stuntdouble)` refleks beynini takar; ikisi de zorunlu değildir.
+1. **Zamanlayıcı ve A-Life Katmanı (`SociusEngine.tickEcology`, `ALife`):** Gerçek oyuncuya yakın botları çevrimiçi tutar; uzaktakiler bölge grafiğinde yolculuk eder, karşılaşır ve oyuncu yaklaşınca gerçek olur.
+2. **Sosyal & Ekonomik Katman (`MemoryStream`, `RelationshipStore`, `evaluateMarketListing`):** Sınırlı bellek akışı, yönlü ilişki facet'leri (affinity/trust/familiarity) ve anti-enflasyonlu pazar kişilikleriyle yaşayan dünya hissi verir.
+3. **Proto kol (`Socius Wire v1`):** Oyun olayları ve niyetler tek satırlık JSON olarak akar; dosya çifti ya da loopback TCP. Yerel LLM/`PAWA` yalnız arayüz olarak planlıdır, zorunlu değildir.
 
 ## 2. PAWA (Stuntdouble) ile Ayrım ve Birleşim
 - **Socius:** Sunucu tarafı **çoklu-bot dünya ekolojisi** (kim ne zaman girer, nerede kasılır, pazarda ne alır, kimi hatırlar).

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { SociusEngine } from "../src/ecology.ts";
 import { ConversationGovernor, StateDebouncer } from "../src/governor.ts";
 import { generateAzerothCoreConfigs } from "../src/azerothcore-config.ts";
-import type { MarketListing, ZoneState } from "../src/adapter.ts";
+import type { MarketListing, ZoneState } from "../src/types.ts";
 
 const ZONES: ZoneState[] = [
   { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 1, isSafeHub: true, isScenic: true },

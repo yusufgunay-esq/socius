@@ -2,7 +2,7 @@
 
 **Author:** Yusuf Gunay (gunay-studio)  
 **Date:** December 2026  
-**Version:** 0.4.0  
+**Version:** 0.6.0  
 **License:** Socius Source-Available License 1.0 (see LICENSE)
 
 ---
@@ -11,7 +11,7 @@
 
 Single-player and small-community Massively Multiplayer Online Role-Playing Game (MMORPG) servers suffer from an authenticity gap: open-source player-bot modules excel at combat execution and open-world pathing, yet populated servers quickly feel synthetic due to static 24/7 bot uptime, uncoordinated chat spam, one-way auction seeding, and stateless social memory. Conversely, purely Large Language Model (LLM)-driven agent frameworks impose prohibitive GPU/API latency and break down under hundreds of concurrent entities.
 
-We present **Socius**, a clean-room, zero-dependency, zero-API multi-agent society engine designed primarily for World of Warcraft (**AzerothCore**) orchestration while remaining engine-agnostic through a capability-flagged adapter interface. Socius introduces six integrated mechanisms: (1) **OS-entropy non-deterministic human cadences** including multi-day binge / multi-month hiatus cycles (`HYPERFOCUS_BURST`) and companion-gated presence (`neverSolo`); (2) **multi-tier server-load LOD degradation** (`ACTIVE -> COARSE -> HIBERNATED -> OFFLINE`); (3) **friend-first party formation and item-need peer trading** backed by a **price-belief double-auction market**; (4) a **multi-layered linear-decay opinion graph** with archetype compatibility, friend-of-a-friend gossip vouching, and loyalty floors; (5) a **four-brake zero-LLM conversation governor** enforcing audience gating, exponential chain decay, repetition/opener filtering, and party roll penalties; and (6) **human MMO micro-behaviors** and **strict opt-in offline player proxies**. All 35 unit and multi-agent simulation tests execute in ~1.2 seconds on standard consumer hardware with zero external API calls.
+We present **Socius**, a clean-room, zero-dependency, zero-API multi-agent society engine designed primarily for World of Warcraft (**AzerothCore**) orchestration while remaining engine-agnostic through a capability-flagged adapter interface. Socius introduces seven integrated mechanisms: (1) **OS-entropy non-deterministic human cadences** including multi-day binge / multi-month hiatus cycles (`HYPERFOCUS_BURST`) and companion-gated presence (`neverSolo`), on evening-and-weekend daily play windows; (2) **A-Life**: two-radius online/offline switching on a zone graph, offline travel and meetings, and a salience budget so a home PC copes; (3) **friend-first party formation and item-need peer trading** backed by a **price-belief double-auction market**; (4) **one relationship model** with directed affinity, trust and familiarity facets, named decaying modifiers and trait multipliers; (5) a **retrieval-and-reflection memory stream** (recency, importance, Jaccard relevance; no language model); (6) a **four-brake zero-LLM conversation governor**; and (7) **Socius Wire v1**, a versioned event/intent protocol any game adapter can speak. The unit and simulation suite runs in a few seconds on consumer hardware with zero external API calls.
 
 ---
 
@@ -74,7 +74,7 @@ To guarantee zero spam across both template chatter and optional local LLM bridg
 ## 4. Conflict-Free AzerothCore Orchestration & Community Safeguards
 
 Rather than reimplementing C++ WoW combat internals, `generateAzerothCoreConfigs()` outputs synchronized configurations for `mod-playerbots`, `mod-ah-bot-plus`, `mod-pbc`, and `mod-ollama-chat`, automatically disabling overlapping party/say/yell/whisper hooks on `mod-ollama-chat` when `mod-pbc` is active. Community-requested safeguards include:
-- **Strict Opt-In Offline Proxy (`OfflineProxyManager`):** Disabled by default; requires explicit per-player consent (`setPlayerOptIn`), enforces `noBank`/`noMail`/`noTrade`/`noDestroy` locks, and returns an activity recap upon human login.
+- **A-Life (`ALife`):** Bots near a real player are online; far bots cost almost nothing but keep travelling and meeting on a zone graph, and the world remembers what happened when they come back.
 - **Anti-Guild-Stacking (`evaluateGuildInvite`):** Enforces per-guild bot caps and minimum trust tiers.
 - **Single-File Atomic Persistence (`SingleFileStorage`):** Flushes only dirty relationship pairs into one atomic temp-file-renamed JSON snapshot, avoiding per-NPC file proliferation.
 

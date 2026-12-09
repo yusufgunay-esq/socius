@@ -14,7 +14,7 @@
  * - Diverse Roster Charisma & Archetype distribution across ALL bots (not just VIPs)
  */
 
-import type { ChatEmit, ZoneState } from "./adapter.ts";
+import type { ChatEmit, ZoneState } from "./types.ts";
 import { CommunityRealism } from "./community.ts";
 import { SociusEngine, type EcologyConfig } from "./ecology.ts";
 import { cryptoRandom01 } from "./entropy.ts";
@@ -27,6 +27,7 @@ import { generateBotPersonality, HOTTESTMANALIVE_PERSONALITY, type BotPersonalit
 import { planSession } from "./autonomy.ts";
 import { generateLivingRoster, type RosterConfig, type RosterSummary } from "./roster.ts";
 import { LivingSociety } from "./social.ts";
+import { GuildPoliticsEngine } from "./guild-politics.ts";
 import { EmergentMarket, type ClearedTrade } from "./trade-engine.ts";
 
 export interface WorldBossRally {
@@ -68,6 +69,8 @@ export class SociusWorld {
   public readonly relationships: RelationshipStore;
   public readonly opinions: RelationshipStore;
   public readonly rumors = new RumorMill();
+  /** Guild life reads the same relationship store and chronicle memory. */
+  public readonly guilds: GuildPoliticsEngine;
   /** Long-term memory: deeds and tellings, scored and condensed. */
   public readonly memories = new MemoryStream();
   /** Bots stay silent unless this is switched on. */
@@ -93,6 +96,7 @@ export class SociusWorld {
     this.loadout = new AdaptiveLoadoutEngine();
     this.microDirector = new HumanMicroBehaviorDirector();
     this.rumors.useMemory(this.memories);
+    this.guilds = new GuildPoliticsEngine({ relationships: this.engine.relationships, memory: this.memories });
     this.community = new CommunityRealism(this.engine, this.society);
   }
 
