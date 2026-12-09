@@ -1,5 +1,11 @@
 # Handoff
 
+## 2026-12-09, work orders 001-017 (deepseek-v4.1-flash)
+- Done and green: 001 (400-entry REA pool), 002 Wire v1, 003 memory stream, 004 relationship facets, 007 CMaNGOS sync (verified on 3310 test DB), 009 Mineflayer bridge, 010 A-Life, 011 needs/activities, 017 1000-name population. npm test 74/74.
+- Blueprint changed on purpose: daily evening/weekend play windows, organic cycles no longer continuous; test files run with --test-concurrency=1 so the p95 benchmark is not load-flaky.
+- Blocked: 005 (no CMake/MySQL/Boost/OpenSSL; winget installs need elevation and were not run). 006, 008, 012-016 not started behind it; exact steps in _claude/raporlar/005-azerothcore-kurulum-rapor.md.
+- EULA: 009 runtime acceptance waits for the owner to set eula=true; the bridge never accepts it.
+
 
 ## 2026-12-09, upstream sources (Claude Sonnet 5.5)
 - Owner goal: Socius makes their name known (stars); study every source, copy what we may, write our own where ours is better. Sources are local study clones in `_rea_kaynaklar/` (ignored); the submodule attempt was reverted.
