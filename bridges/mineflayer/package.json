@@ -1,0 +1,15 @@
+{
+  "name": "@socius/mineflayer-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "SEE LICENSE IN ../../LICENSE",
+  "description": "Socius wire adapter for Minecraft: the same brain that runs WoW bots plays Minecraft like an MMO.",
+  "dependencies": {
+    "mineflayer": "^4.20.0",
+    "mineflayer-pathfinder": "^2.4.5"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}

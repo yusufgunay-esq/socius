@@ -17,7 +17,8 @@
     "init:ikv": "node --experimental-strip-types src/cli.ts init:ikv",
     "init:azerothcore": "node --experimental-strip-types src/cli.ts init:azerothcore",
     "wire": "node --experimental-strip-types src/cli.ts wire",
-    "population": "node --experimental-strip-types src/cli.ts population"
+    "population": "node --experimental-strip-types src/cli.ts population",
+    "sync:cmangos": "node --experimental-strip-types src/cli.ts sync:cmangos"
   },
   "engines": {
     "node": ">=22.0.0"

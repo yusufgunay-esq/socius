@@ -5,6 +5,7 @@ export * from "./rumor.ts";
 export * from "./memory-stream.ts";
 export * from "./ikv-config.ts";
 export * from "./cmangos-config.ts";
+export * from "./cmangos-social.ts";
 export * from "./bridge-runner.ts";
 export * from "./governor.ts";
 export * from "./ecology.ts";

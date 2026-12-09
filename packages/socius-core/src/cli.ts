@@ -27,6 +27,7 @@ import {
   cryptoRandom01,
   tuneIkvGameplay,
   tuneAiPlayerbotConf,
+  runSync,
   SociusWireSession,
   WireFileTransport,
   WireTcpServer,
@@ -305,6 +306,33 @@ function runPopulation(args: string[]): void {
   console.log(`[Socius Population] largest offline gap between bursts = ${maxGap} days`);
 }
 
+
+function runSyncCmangos(args: string[]): void {
+  const flag = (name: string): string | undefined => {
+    const idx = args.indexOf(name);
+    return idx >= 0 ? args[idx + 1] : undefined;
+  };
+  const mysqlPath = flag("--mysql");
+  const cnfPath = flag("--cnf");
+  const statePath = flag("--state");
+  if (!mysqlPath || !cnfPath || !statePath) {
+    console.error(
+      "Usage: sync:cmangos --mysql <mysql.exe> --cnf <connection.cnf> --port <n> --db <characters db> --state <snapshot.json> [--dry-run]"
+    );
+    process.exit(1);
+  }
+  const result = runSync({
+    mysqlPath,
+    cnfPath,
+    statePath,
+    port: flag("--port") ?? 3306,
+    db: flag("--db") ?? "characters",
+    dryRun: args.includes("--dry-run"),
+  });
+  if (args.includes("--dry-run")) console.log(result.sql);
+  console.log(`[Socius] ${result.inserted} mutual friend rows ${args.includes("--dry-run") ? "would be" : "were"} written`);
+}
+
 const cmd = process.argv[2] ?? "demo";
 if (cmd === "demo") {
   runDemo();
@@ -316,6 +344,8 @@ if (cmd === "demo") {
   runPopulation(process.argv.slice(3));
 } else if (cmd === "wire") {
   runWire(process.argv.slice(3));
+} else if (cmd === "sync:cmangos") {
+  runSyncCmangos(process.argv.slice(3));
 } else if (cmd === "init:cmangos") {
   runInitCmangos(process.argv[3], process.argv[4]);
 } else if (cmd === "init:ikv") {
