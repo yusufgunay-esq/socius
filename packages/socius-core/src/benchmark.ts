@@ -8,14 +8,17 @@
  *  - Diurnal Population Wave (peak-to-trough ratio of online bots)
  *  - Organic Roster Churn (non-static online set across simulated days)
  *  - Conversation Governor Discipline (zero empty-zone spam)
- *  - Tactical Interrupt Coordination (zero duplicate kicks on same cast)
+ *  - Subsystem cost: A-Life step, memory retrieval, relationship apply, wire parse
  */
 
 import { performance } from "node:perf_hooks";
 import { SociusEngine, type ZoneState } from "./ecology.ts";
 import { LivingSociety } from "./social.ts";
 import { generateLivingRoster } from "./roster.ts";
-import { TacticalCombatDirector, type CombatantState } from "./tactical-combat.ts";
+import { ALife } from "./alife.ts";
+import { MemoryStream } from "./memory-stream.ts";
+import { RelationshipStore } from "./relationship.ts";
+import { parseWireLine } from "./wire.ts";
 import { GuildPoliticsEngine } from "./guild-politics.ts";
 
 export interface BenchmarkReport {
@@ -32,7 +35,7 @@ export interface BenchmarkReport {
   onlineTrough: number;
   diurnalRatio: number;
   emptyZoneSpamCount: number;
-  interruptOverlapViolations: number;
+  subsystemLatencyMs: { alifeStep: number; memoryRetrieve: number; relationshipApply: number; wireParse: number };
   chronicleEvents: number;
 }
 
@@ -91,36 +94,33 @@ export function runSociusBenchmark(botPoolSize = 500, simulatedHours = 168): Ben
     if (check.allowed) emptyZoneSpamCount += 1;
   }
 
-  // Tactical interrupt overlap verification (20 casts)
-  const combat = new TacticalCombatDirector();
-  let interruptOverlapViolations = 0;
-  for (let c = 0; c < 20; c++) {
-    const party: CombatantState[] = [
-      { id: "m1", name: "Hottestmanalive", role: "MELEE_DPS", archetype: "ARMS_WARRIOR", hpPct: 90, manaPct: 80, x: 2, y: 0, interruptReadyAtMs: 0, defensiveReadyAtMs: 0, allowTaunt: false },
-      { id: "t1", name: "Bram", role: "TANK", archetype: "PROT_WARRIOR", hpPct: 85, manaPct: 70, x: 1, y: 0, interruptReadyAtMs: 0, defensiveReadyAtMs: 0, allowTaunt: true },
-      { id: "r1", name: "Soren", role: "RANGED_DPS", archetype: "FIRE_MAGE", hpPct: 95, manaPct: 90, x: -10, y: 0, interruptReadyAtMs: 0, defensiveReadyAtMs: 0, allowTaunt: false },
-    ];
-    const cmds = combat.evaluateCombatTick({
-      encounterId: "bench-boss",
-      nowMs: c * 15_000,
-      party,
-      enemy: {
-        enemyId: "boss",
-        spellName: "Arcane Volley",
-        interruptible: true,
-        isLethalNuke: false,
-        isHeavyMeleeBoss: false,
-        enemyHpPct: 60,
-        castEndsAtMs: c * 15_000 + 2500,
-        facingAngleRad: 0,
-        x: 0,
-        y: 0,
-      },
-      hazards: [],
-    });
-    const kicks = cmds.filter((x) => x.action === "INTERRUPT").length;
-    if (kicks > 1) interruptOverlapViolations += 1;
+  // Subsystem costs on the pieces that replaced the playing layer.
+  const zones60 = Array.from({ length: 60 }, (_, i) => `z${i}`);
+  const edges = zones60.slice(1).map((zone, i) => [zones60[i], zone, 4]);
+  const alife = new ALife({ zones: zones60, edges }, { maxOnline: 300 });
+  for (let i = 0; i < 1000; i++) alife.registerBot({ id: `bot_${i}`, zone: zones60[i % 60], activity: "quest" });
+  alife.playerAt("p", "z0");
+  let started = performance.now();
+  for (let step = 0; step < 20; step++) alife.step(step * 10);
+  const alifeStep = (performance.now() - started) / 20;
+
+  const memory = new MemoryStream();
+  for (let i = 0; i < 300; i++) {
+    memory.add({ at: i, kind: "SHARED_LOOT", subject: `bot_${i % 20}`, tags: ["deed", "party"], importance: (i % 10) + 1, source: "seen" });
   }
+  started = performance.now();
+  for (let i = 0; i < 500; i++) memory.retrieve({ tags: ["deed"], subject: `bot_${i % 20}` }, 5);
+  const memoryRetrieve = (performance.now() - started) / 500;
+
+  const relationships = new RelationshipStore();
+  started = performance.now();
+  for (let i = 0; i < 500; i++) relationships.apply(`a${i}`, `b${i}`, "SHARED_LOOT", ["GENEROUS"], i * 1000);
+  const relationshipApply = (performance.now() - started) / 500;
+
+  const wireLine = JSON.stringify({ v: 1, t: "event", kind: "seen", at: 1, actor: "Aylin", target: "Mira", zone: "Elwynn" });
+  started = performance.now();
+  for (let i = 0; i < 2000; i++) parseWireLine(wireLine);
+  const wireParse = (performance.now() - started) / 2000;
 
   // Guild politics chronicle verification
   const politics = new GuildPoliticsEngine();
@@ -146,7 +146,7 @@ export function runSociusBenchmark(botPoolSize = 500, simulatedHours = 168): Ben
     onlineTrough: onlineTrough === Number.POSITIVE_INFINITY ? 0 : onlineTrough,
     diurnalRatio,
     emptyZoneSpamCount,
-    interruptOverlapViolations,
+    subsystemLatencyMs: { alifeStep, memoryRetrieve, relationshipApply, wireParse },
     chronicleEvents: politics.getChronicle().length,
   };
 }
