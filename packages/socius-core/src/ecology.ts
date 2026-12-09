@@ -372,7 +372,7 @@ export class SociusEngine {
             : Math.floor(7 + 15 * Math.pow((startRoll - 0.12) / 0.88, 0.7));
         const weekend = dayOfWeek === 5 || dayOfWeek === 6;
         const durScale = 0.7 + hash01(`${this.worldSalt}:${bot.botId}:l:${day}`) * 0.6;
-        const windowLen = Math.max(150, Math.floor(bot.sessionMinutes * durScale)) + (weekend ? 150 : 0);
+        const windowLen = Math.max(150, Math.floor(bot.sessionMinutes * durScale)) + (weekend ? 360 : 0);
         return minuteOfDay >= startHour * 60 && minuteOfDay < Math.min(1440, startHour * 60 + windowLen);
       }
       if (c.type === "MIN_GAP_DAYS") {

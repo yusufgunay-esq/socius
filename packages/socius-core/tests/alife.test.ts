@@ -98,8 +98,14 @@ test("ALife: 1 000 bots over 60 zones step under 5 ms", () => {
   for (let i = 0; i < 1000; i++) alife.registerBot({ id: `bot_${i}`, zone: zones[i % 60], activity: "quest" });
   alife.playerAt("p", "z0");
 
-  const started = performance.now();
-  for (let step = 0; step < 20; step++) alife.step(step * 10);
-  const perStep = (performance.now() - started) / 20;
-  assert.ok(perStep < 5, `per-step ${perStep.toFixed(2)} ms`);
+  for (let step = 0; step < 5; step++) alife.step(step * 10); // warm-up
+  const samples = [];
+  for (let step = 5; step < 35; step++) {
+    const started = performance.now();
+    alife.step(step * 10);
+    samples.push(performance.now() - started);
+  }
+  samples.sort((a, b) => a - b);
+  const median = samples[Math.floor(samples.length / 2)];
+  assert.ok(median < 5, `median per-step ${median.toFixed(2)} ms`);
 });

@@ -12,7 +12,19 @@
 
 import type { MemoryStream } from "./memory-stream.ts";
 import type { RelationshipStore } from "./relationship.ts";
-import { cryptoRandom01 } from "./entropy.ts";
+import { cryptoRandomInt } from "./entropy.ts";
+
+/** One OS-entropy seed per step, then a cheap stream: a full randomBytes call per bot is too slow. */
+function stepRandom(): () => number {
+  let a = cryptoRandomInt(1, 0x7fffffff) >>> 0;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
 
 export interface ZoneGraph {
   zones: string[];
@@ -191,10 +203,11 @@ export class ALife {
       if (candidate) this.whispers.push(candidate);
     }
 
+    const rand = stepRandom();
     const encounters: Array<{ a: string; b: string; zone: string }> = [];
     for (const bot of this.bots.values()) {
       if (nextOnline.has(bot.id)) continue;
-      this.moveOffline(bot, now);
+      this.moveOffline(bot, now, rand);
     }
 
     // Offline meetings: same zone in the same step, chance bent by familiarity.
@@ -212,7 +225,7 @@ export class ALife {
         const b = ids[i + 1];
         const familiarity = this.relationships?.legacyAffinity(a, b) ?? 0;
         const chance = Math.max(0.05, Math.min(0.6, 0.2 + familiarity / 200));
-        if (cryptoRandom01() < chance) {
+        if (rand() < chance) {
           encounters.push({ a, b, zone });
           this.onEncounter?.(a, b, zone, now);
         }
@@ -229,7 +242,7 @@ export class ALife {
     };
   }
 
-  private moveOffline(bot: ALifeBot, now: number): void {
+  private moveOffline(bot: ALifeBot, now: number, rand: () => number): void {
     // A logged-out bot stays put; only active offline bots travel.
     if (bot.activity === "logout") return;
     const trip = this.travel.get(bot.id);
@@ -247,7 +260,7 @@ export class ALife {
     if (neighbours.length === 0) return;
     const hint = ACTIVITY_ZONE_HINT[bot.activity ?? ""];
     const preferred = hint ? neighbours.find((n) => n.zone === hint) : undefined;
-    const pick = preferred ?? neighbours[Math.floor(cryptoRandom01() * neighbours.length)];
+    const pick = preferred ?? neighbours[Math.floor(rand() * neighbours.length)];
     this.travel.set(bot.id, { target: pick.zone, remaining: pick.minutes });
     void now;
   }

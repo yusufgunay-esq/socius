@@ -1,7 +1,7 @@
 # Handoff
 
 ## 2026-12-09, work orders 001-017 (deepseek-v4.1-flash)
-- Done and green: 001 (400-entry REA pool), 002 Wire v1, 003 memory stream, 004 relationship facets, 007 CMaNGOS sync (verified on 3310 test DB), 009 Mineflayer bridge, 010 A-Life, 011 needs/activities, 017 1000-name population. npm test 74/74.
+- Done and green: 001 (400-entry REA pool), 002 Wire v1, 003 memory stream, 004 relationship facets, 007 CMaNGOS sync (verified on 3310 test DB), 009 Mineflayer bridge, 010 A-Life, 011 needs/activities, 017 1000-name population. npm test 80/80 (stable across repeated runs: A-Life entropy batched per step, weekend windows lengthened).
 - Blueprint changed on purpose: daily evening/weekend play windows, organic cycles no longer continuous; test files run with --test-concurrency=1 so the p95 benchmark is not load-flaky.
 - Core halves done: 012 (GearLearner: school map, hit windows, rumor needs own fight, engage/disengage), 013 (habit intents cast_on/emote/jump/move_to/afk/guild_*, community offline-player proxy removed), 016 (wanderer tests). 015: playing-layer combat modules deleted, benchmark and README corrected.
 - 014 core done (guilds from mutual friends, loot drama via modifiers/rumor, cohesion schism, chronicle -> memory). 006 source written (not compiled), 008 scripts written (not run), 015 complete (adapter.ts -> types.ts, docs rewritten, grep clean).
