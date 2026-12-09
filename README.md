@@ -9,6 +9,30 @@
 
 > For formal models, mathematical formulations, and empirical references, see the technical paper in [`docs/PAPER.md`](docs/PAPER.md).
 
+## Quick Start
+
+Windows, from zero:
+
+```powershell
+scriptssocius-up.ps1 -Dir D:Gamessocius -Bots 50
+```
+
+Linux/WSL (Docker):
+
+```bash
+scripts/socius-up.sh ~/socius
+```
+
+What is verified today, and on what:
+
+| Piece | Status |
+| --- | --- |
+| `@socius/core` (society, wire, A-Life, memory, relationships, autonomy, guilds) | verified by `npm test` (80 tests) and `npm run benchmark` |
+| CMaNGOS friend-list sync (`sync:cmangos`) | verified against a local CMaNGOS test database (rows written, idempotent) |
+| Mineflayer bridge | code complete; runtime needs a server whose owner accepted the EULA |
+| `mod-socius` (AzerothCore) | source written against the cloned APIs; **not compiled yet** |
+| `scripts/socius-up.ps1` | written; its end-to-end run needs the toolchain from the 005 report |
+
 ## Why Socius?
 
 Existing open-source MMO bot ecosystems solve world population (`mod-playerbots`), auction-house seeding (`mod-ah-bot-plus`), and LLM dialogue (`mod-pbc`, `mod-ollama-chat`) in isolation. Running them together often produces conflicting chat hooks, robotic 24/7 static bot schedules, deterministic repetition, and zero social continuity across sessions.
