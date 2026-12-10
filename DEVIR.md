@@ -2,7 +2,7 @@
 
 ## 2026-12-10, 006 live acceptance (deepseek-v4.1-flash)
 - Wire on 7880 verified live: 50 login events (full population), 78+ zone, 15 seen. `befriend Shakira -> Garco` wrote `character_social` 1|2|1.
-- `invite` via playerbots never forms a group between bots (CMSG invite unaccepted); module now calls `Group::Create` + `AddMember` directly. Rebuild + group_member re-check killed by the memory guard (system critically low on RAM); that is the one open 006 item.
+- `invite` via playerbots never forms a group between bots (CMSG invite unaccepted); module now calls `Group::Create` + `AddMember`. Rebuilt and re-run: `group_member` = group 1 with members 1 and 2, so all 006 acceptance items are met.
 - Also fixed a committed duplicate `size_t newline;` in `SociusWireClient.cpp` (the live build had used the clean build-tree copy). Commit 064a7fb pushed.
 
 ## 2026-12-09, work orders 001-017 (deepseek-v4.1-flash)
