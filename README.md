@@ -1,7 +1,5 @@
 # Socius — Zero-API Living MMO Society & Player-Bot Engine
 
-*Socius* is Latin for companion and the root of *society*. In Turkish: *yoldaş*.
-
 [![License](https://img.shields.io/badge/License-Source--Available-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-%3E%3D22.0.0-brightgreen.svg)](packages/socius-core/package.json)
 
