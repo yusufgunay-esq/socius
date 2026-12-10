@@ -63,10 +63,12 @@ Socius adds the social layer on top:
 | | Socius | `mod-playerbots` | `mod-ollama-chat` |
 | :--- | :---: | :---: | :---: |
 | **Main job** | Social life of bots | Bots that play the game | Bot chat |
-| **Needs a language model** | No | No | Yes |
-| **Runs inside a live server today** | Experimental | Yes | Yes |
+| **Needs a language model** | No (opt-in plug-in) | No | Yes |
+| **Runs inside a live server today** | Yes (AzerothCore) | Yes | Yes |
 
 Socius does not replace them. It is meant to sit beside them.
+
+The AzerothCore row moved off "Experimental" on 2026-12-10: `mod-socius` was compiled into a real `worldserver.exe`, 50 bots were online, the wire connected, and the `befriend` / `invite` intents wrote real `character_social` and `group_member` rows. That is a verified short run, not a multi-hour soak; the Mineflayer bridge still waits on the owner accepting the Minecraft EULA.
 
 ## Quick Start (Node.js 22+, Zero Dependencies)
 
