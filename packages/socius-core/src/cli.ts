@@ -198,6 +198,10 @@ function runInitAzerothCore(outDir: string): void {
 
 
 function runWire(args: string[]): void {
+  // 018: the LLM composer is opt-in; without SOCIUS_LLM_URL nothing ever leaves the box.
+  if (!process.env.SOCIUS_LLM_URL) {
+    console.log("chat: template-only (set SOCIUS_LLM_URL to enable an LLM)");
+  }
   const mode = args[0];
   if (mode === "tcp") {
     const port = Number(args[1] ?? 7878);

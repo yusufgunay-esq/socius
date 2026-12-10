@@ -4,7 +4,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { SociusEngine } from "../src/ecology.ts";
 import { FRIEND_AFFINITY_THRESHOLD, LivingSociety } from "../src/social.ts";
+import { ChatStyler, makeRng } from "../src/chat-style.ts";
 import type { ZoneState } from "../src/types.ts";
+
+// 018: the human voice is probabilistic; these tests assert on stable text,
+// so they drive the styler with a fixed seed and zero typos/fillers.
+const plainVoice = () => new ChatStyler({ rng: makeRng(Buffer.from("018-social-test-seed-aaaaaaaaaaaa")), intensity: 0 });
 
 const HUB_ZONES: ZoneState[] = [
   { zoneId: "capital_hub", minLevel: 1, maxLevel: 80, humanPlayerCount: 1, isSafeHub: true },
@@ -12,7 +17,7 @@ const HUB_ZONES: ZoneState[] = [
 
 test("Friend-First Party Formation: invites friends first, shouts LFG for missing HEALER, builds friendship on completion", () => {
   const engine = new SociusEngine({ governor: { scopeCooldownMs: 0, botCooldownMs: 0 } });
-  const society = new LivingSociety(engine);
+  const society = new LivingSociety(engine, { styler: plainVoice() });
 
   engine.registerBot({
     botId: "tank1", name: "Kaya", level: 40, role: "TANK", archetype: "QUIET_PRO",
@@ -58,8 +63,8 @@ test("Friend-First Party Formation: invites friends first, shouts LFG for missin
   assert.ok(party);
   assert.deepEqual(party.memberIds, ["tank1", "friend_dps", "stranger_healer"]);
   assert.equal(party.neededRoles.length, 0);
-  assert.ok(chatLog.some((c) => c.text.includes("Mert gel Kizil Manastir")));
-  assert.ok(chatLog.some((c) => c.text.includes("HEALER olan var mi")));
+  assert.ok(chatLog.some((c) => c.text.includes("mert gel kizil manastir")));
+  assert.ok(chatLog.some((c) => c.text.includes("healer olan var mi")));
 
   // Run completes -> Kaya and Selin gain mutual affinity, sun_blade need fulfilled
   society.completePartyRun(party.partyId, 120_000, 12);
@@ -69,7 +74,7 @@ test("Friend-First Party Formation: invites friends first, shouts LFG for missin
 
 test("Item-Need WTB Shout & Direct Peer-to-Peer Bot Trade prefers friends and grows affinity", () => {
   const engine = new SociusEngine({ governor: { scopeCooldownMs: 0, botCooldownMs: 0 } });
-  const society = new LivingSociety(engine);
+  const society = new LivingSociety(engine, { styler: plainVoice() });
 
   for (const [id, name, role] of [
     ["buyer", "Arda", "CRAFTER"],
@@ -105,7 +110,7 @@ test("Item-Need WTB Shout & Direct Peer-to-Peer Bot Trade prefers friends and gr
   assert.equal(trade.sellerId, "friend_seller");
   assert.equal(society.ensureState("buyer").needs.length, 0);
   assert.equal(society.ensureState("friend_seller").surplusInventory.get("iron_ore")?.quantity, 5);
-  assert.ok(trade.chatLog.some((c) => c.text.includes("Demir Cevheri (10 adet) satan var mi")));
+  assert.ok(trade.chatLog.some((c) => c.text.includes("demir cevheri (10 adet) satan var mi")));
   assert.ok(engine.memory.getAffinity("buyer", "friend_seller") >= FRIEND_AFFINITY_THRESHOLD + 11);
 });
 

@@ -12,6 +12,7 @@
 import { appendFileSync, existsSync, readFileSync, renameSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { bridgeEventToWire, type BridgeInboundEvent, type BridgeOutboundCommand } from "./bridge-protocol.ts";
+import type { ChatStyler } from "./chat-style.ts";
 import { SociusEngine } from "./ecology.ts";
 import { SingleFileStorage } from "./storage.ts";
 import { parseWireLine, SociusWireSession, type WireEvent, type WireIntent } from "./wire.ts";
@@ -32,7 +33,7 @@ export class SociusBridgeRunner {
   private readonly storage: SingleFileStorage;
   private readonly session: SociusWireSession;
 
-  constructor(options: { dir: string; companions: string[] }) {
+  constructor(options: { dir: string; companions: string[]; styler?: ChatStyler }) {
     this.dir = options.dir;
     this.storage = new SingleFileStorage(join(this.dir, STATE_FILE));
     for (const [key, value] of Object.entries(this.storage.getSnapshot().relationships)) {
@@ -47,6 +48,7 @@ export class SociusBridgeRunner {
     this.session = new SociusWireSession(this.engine, {
       companions: options.companions,
       greetingCooldownMs: 0,
+      styler: options.styler,
     });
   }
 

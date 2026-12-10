@@ -7,6 +7,7 @@ import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { SociusEngine } from "../src/ecology.ts";
+import { ChatStyler, makeRng } from "../src/chat-style.ts";
 import {
   encodeWire,
   parseWireLine,
@@ -88,7 +89,12 @@ test("Wire: TCP login from a remembered player is answered with a whisper line",
     "Aylin",
     15
   );
-  const session = new SociusWireSession(engine, { companions: ["Mira"], greetingCooldownMs: 0 });
+  // 018: greeting voice is probabilistic; a zero-intensity styler keeps this assertion stable.
+  const session = new SociusWireSession(engine, {
+    companions: ["Mira"],
+    greetingCooldownMs: 0,
+    styler: new ChatStyler({ rng: makeRng(Buffer.from("018-wire-test-seed-aaaaaaaaaaaaaa")), intensity: 0 }),
+  });
   const server = new WireTcpServer({ port: 0, onEvent: (event) => session.handle(event) });
   const { port } = await server.start();
 

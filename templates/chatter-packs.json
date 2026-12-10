@@ -1,58 +1,58 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mode": "ZERO_API_TEMPLATE",
   "locales": {
     "trTR": {
       "FRIEND_PARTY_INVITE": [
-        "{friend} gel {goal} giriyoruz, yer ayirdim.",
-        "{friend} hazirsan {goal} yapalim, ekip toplanıyor.",
-        "Selam {friend}, {goal} lazim mi? Girelim mi?"
+        "{nick} gel {goal} giriyoruz, yer ayirdim",
+        "{nick} hazirsan {goal} yapalim, ekip toplaniyor",
+        "{nick} {goal} lazim mi? bos yer var, gir"
       ],
       "LFG_MISSING_ROLE": [
-        "{goal} icin {role} olan var mi? {missing} kisi eksik!",
-        "LF{missing}M {role} — {goal} haziriz, davet atilir.",
-        "{goal} grubuna son 1 {role} lazim, gelen?"
+        "{goal} icin {role} ariyoruz, {missing} kisi eksik LFG",
+        "LF{missing}M {role} {goal}, haziriz davet atarim",
+        "{goal} grubuna son {role} lazim, gelen var mi LFG"
       ],
       "WTB_ITEM_NEED": [
-        "{item} ({qty} adet) satan var mi?",
-        "Elinde fazla {item} olan var mi, {qty} tane lazim.",
-        "WTB {qty}x {item}, makul fiyattan alirim."
+        "WTB {qty}x {item}, fiyatinizi yazin",
+        "elinde fazla {item} olan var mi, {qty} tane lazim WTB",
+        "AH pahali, {item} satan birebir yazsa WTB"
       ],
       "TRADE_FRIEND_REPLY": [
-        "Bende var {buyer}, gel vereyim uyguna.",
-        "{buyer} bankada duruyordu, atayim sana simdi."
+        "{nick} bende var, gel uyguna vereyim",
+        "{nick} bankada duruyordu, atayim simdi ty"
       ],
       "BOSS_KILL": {
-        "GAMER": ["gg temiz kill, loota bakalim", "tek seferde indi, elinize saglik"],
-        "ROLEPLAYER": ["Bu golge de sonunda sustu.", "Kiliclarimiz bugun bosa cikmadi."],
-        "TRICKSTER": ["Ben olmasam kesin wipe'ti, kabul edin.", "Loot'u esit paylasalim da ben ilk bakayim."],
-        "QUIET_PRO": ["Temiz. Siradaki?", "Guzeldi."],
-        "MENTOR": ["Guzel zamanlama, mekanikleri iyi tuttuk.", "Temiz rotasyon, tebrikler ekip."]
+        "GAMER": ["gg temiz kill", "tek seferde indi eline saglik kk"],
+        "ROLEPLAYER": ["bu golge de sustu sonunda", "kiliclarimiz bugun bosa cikmadi"],
+        "TRICKSTER": ["ben olmasam wipe vardi, itiraf edin", "lootu esit paylasak ben ilk bakayim"],
+        "QUIET_PRO": ["temiz. siradaki?", "guzeldi"],
+        "MENTOR": ["zamanlama iyiydi, mekanikleri tuttuk", "rotasyon temiz, sag olun ekip"]
       }
     },
     "enUS": {
       "FRIEND_PARTY_INVITE": [
-        "{friend} come join {goal}, saved you a spot.",
-        "Hey {friend}, running {goal} in 2 mins, in?"
+        "{nick} come join {goal}, saved you a spot",
+        "hey {nick}, running {goal} in 2 mins, in?"
       ],
       "LFG_MISSING_ROLE": [
-        "LF{missing}M {role} for {goal}, ready to pull!",
-        "Need a {role} for {goal} ({missing} spot left)."
+        "LF{missing}M {role} for {goal}, ready to pull",
+        "need a {role} for {goal}, {missing} spot left LFG"
       ],
       "WTB_ITEM_NEED": [
-        "WTB {qty}x {item}, whisper price.",
-        "Anyone selling {qty} {item}?"
+        "WTB {qty}x {item}, whisper price",
+        "anyone selling {qty}x {item}? WTB"
       ],
       "TRADE_FRIEND_REPLY": [
-        "Got some spare {buyer}, trade me.",
-        "I have it {buyer}, friend discount."
+        "got spare {nick}, trade me ty",
+        "i have it {nick}, friend discount"
       ],
       "BOSS_KILL": {
-        "GAMER": ["gg clean kill", "nice burst, check loot"],
-        "ROLEPLAYER": ["Another shadow falls.", "Well fought, comrades."],
-        "TRICKSTER": ["Carried again, you're welcome.", "Don't ninja my drop."],
-        "QUIET_PRO": ["Clean. Next?", "Done."],
-        "MENTOR": ["Great timing on the interrupts.", "Solid teamwork everyone."]
+        "GAMER": ["gg clean kill", "first try, check loot kk"],
+        "ROLEPLAYER": ["another shadow falls", "well fought, comrades"],
+        "TRICKSTER": ["carried again, you're welcome", "don't ninja my drop"],
+        "QUIET_PRO": ["clean. next?", "done"],
+        "MENTOR": ["great timing on the interrupts", "solid teamwork everyone"]
       }
     }
   }

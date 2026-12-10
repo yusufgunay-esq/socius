@@ -14,6 +14,7 @@
 
 import type { BotRole, ChatEmit } from "./types.ts";
 import type { BotProfile, SociusEngine } from "./ecology.ts";
+import { ChatStyler } from "./chat-style.ts";
 
 export interface ItemNeed {
   itemId: string;
@@ -75,9 +76,12 @@ export class LivingSociety {
   private readonly states = new Map<string, BotSocialState>();
   private readonly parties = new Map<string, BotParty>();
   private partySeq = 1;
+  /** One styler per engine instance: the shared 2010 voice for every chat line (018). */
+  readonly styler: ChatStyler;
 
-  constructor(engine: SociusEngine) {
+  constructor(engine: SociusEngine, opts?: { styler?: ChatStyler }) {
     this.engine = engine;
+    this.styler = opts?.styler ?? new ChatStyler();
   }
 
   ensureState(botId: string): BotSocialState {
@@ -379,7 +383,7 @@ export class LivingSociety {
       botId,
       channel,
       scopeKey,
-      text,
+      text: this.styler.humanize(text),
       source: "ZERO_API_TEMPLATE",
     };
   }

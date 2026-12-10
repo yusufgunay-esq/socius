@@ -83,6 +83,20 @@ npm run benchmark         # Tick latency with 500 bots
 npm run bridge -- <worldserver-dir> Name1,Name2
 ```
 
+## Optional LLM (off by default)
+
+Every chat line already speaks like a Turkish WoW player typing fast in 2010 (lowercase, nicknames, `kk`, `ty`) using only OS entropy and the templates in `templates/chatter-packs.json` — 100% offline. A local or hosted OpenAI-compatible model (OpenAI, OpenRouter, or an Ollama / `llama.cpp` server exposing `/v1/chat/completions`) can optionally draft a line **before** the template, but it is strictly opt-in: with no environment variables set the code makes zero network calls.
+
+| Env var | Default | Meaning |
+| :--- | :--- | :--- |
+| `SOCIUS_LLM_URL` | *(unset = OFF)* | Chat-completions endpoint; unset disables the LLM entirely |
+| `SOCIUS_LLM_KEY` | *(unset)* | `Authorization: Bearer` value, only sent when set; never logged |
+| `SOCIUS_LLM_MODEL` | `gpt-4o-mini` | Model name in the request body |
+| `SOCIUS_LLM_TIMEOUT_MS` | `4000` | Per-request timeout; overruns fall back to the template |
+| `SOCIUS_LLM_MAX_PER_MIN` | `6` | Rate cap; over-limit calls fall back to the template |
+
+Any failure (non-2xx, timeout, empty, too long, multi-line) means the bot keeps the template line, and LLM answers pass through the same humanizer as templates. The `wire` CLI prints `chat: template-only (set SOCIUS_LLM_URL to enable an LLM)` at startup when the variable is absent.
+
 ## Repository Layout
 
 - `packages/socius-core/` — Zero-dependency clean-room TypeScript core, CLI, and unit/simulation tests.

@@ -9,6 +9,7 @@
  */
 
 import { cryptoRandomInt } from "./entropy.ts";
+import { ChatStyler } from "./chat-style.ts";
 import type { SociusEngine } from "./ecology.ts";
 import type { DeedKind } from "./rumor.ts";
 import { elementForSchool, type GearItem, type GearLearner } from "./loadout.ts";
@@ -337,6 +338,8 @@ export interface WireSessionOptions {
   silent?: boolean;
   /** Learned gear: hit/took_hit/engage update it; engage returns equip intents. */
   gear?: GearLearner;
+  /** 2010 human voice for greetings (018); defaults to a fresh ChatStyler. */
+  styler?: ChatStyler;
 }
 
 const DEED_WEIGHT_BY_KIND: Record<DeedKind, number> = {
@@ -365,6 +368,7 @@ export class SociusWireSession {
   private readonly greetingCooldownMs: number;
   private readonly silent: boolean;
   private readonly gear?: GearLearner;
+  private readonly styler: ChatStyler;
   private readonly bags = new Map<string, GearItem[]>();
   private readonly groups = new Map<string, string[]>();
   private readonly greetedAt = new Map<string, number>();
@@ -376,6 +380,7 @@ export class SociusWireSession {
     this.greetingCooldownMs = opts.greetingCooldownMs ?? 5 * 60_000;
     this.silent = opts.silent ?? false;
     this.gear = opts.gear;
+    this.styler = opts.styler ?? new ChatStyler();
   }
 
   handle(event: WireEvent): WireIntent[] {
@@ -540,7 +545,9 @@ export class SociusWireSession {
     const speaker = speakers[cryptoRandomInt(0, speakers.length - 1)];
 
     const lines = GREETINGS[best >= 40 ? "friend" : best > 0 ? "familiar" : "stranger"];
-    const text = lines[cryptoRandomInt(0, lines.length - 1)].replace("{name}", player);
+    const raw = lines[cryptoRandomInt(0, lines.length - 1)].replace("{name}", player);
+    // Greetings speak the same 2010 human voice as society chatter (018).
+    const text = this.styler.humanize(raw, { selfName: speaker });
     this.greetedAt.set(player, at);
     // Meeting someone is worth remembering, exactly like the file runner did.
     this.engine.memory.record(
