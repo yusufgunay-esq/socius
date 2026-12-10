@@ -135,7 +135,6 @@ void SociusWireClient::Run()
                 _readBuffer.append(buffer, size_t(received));
                 std::lock_guard<std::mutex> lock(_inMutex);
                 size_t newline;
-                size_t newline;
                 while ((newline = _readBuffer.find('\n')) != std::string::npos)
                 {
                     _in.emplace_back(_readBuffer.substr(0, newline));

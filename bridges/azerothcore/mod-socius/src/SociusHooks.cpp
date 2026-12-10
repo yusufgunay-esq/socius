@@ -8,6 +8,7 @@
 #include "Config.h"
 #include "Group.h"
 #include "Log.h"
+#include "ObjectAccessor.h"
 #include "Player.h"
 #include "ScriptMgr.h"
 #include "SocialMgr.h"
@@ -20,6 +21,7 @@
 #endif
 
 #include <chrono>
+#include <unordered_map>
 #include <sstream>
 #include <unordered_map>
 
@@ -74,6 +76,45 @@ namespace
         return ObjectAccessor::FindPlayerByName(name);
     }
 
+
+    // seen: nearest non-self player within 30 yards, at most once per pair per 5 minutes.
+    void ScanSeen()
+    {
+        static std::unordered_map<uint64, uint32> lastSeen;
+        uint32 now = getMSTime();
+        auto const& players = ObjectAccessor::GetPlayers();
+        for (auto const& pair : players)
+        {
+            Player* player = pair.second;
+            if (!player || !player->IsInWorld())
+                continue;
+            Player* nearest = nullptr;
+            float best = 30.0f;
+            for (auto const& other : players)
+            {
+                Player* candidate = other.second;
+                if (!candidate || candidate == player || !candidate->IsInWorld() || candidate->GetMapId() != player->GetMapId())
+                    continue;
+                float distance = player->GetDistance(candidate);
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = candidate;
+                }
+            }
+            if (!nearest)
+                continue;
+            uint64 key = (uint64(player->GetGUID().GetCounter()) << 32) | nearest->GetGUID().GetCounter();
+            auto found = lastSeen.find(key);
+            if (found != lastSeen.end() && now - found->second < 300000)
+                continue;
+            lastSeen[key] = now;
+            std::ostringstream extra;
+            extra << ",\"target\":\"" << Escape(nearest->GetName()) << "\",\"zone\":\"" << player->GetZoneId() << "\"";
+            EmitEvent("seen", player, extra.str());
+        }
+    }
+
     void ExecuteIntent(std::string const& line)
     {
         std::string kind = IntentField(line, "kind");
@@ -92,17 +133,34 @@ namespace
                 bot->Whisper(text, LANG_UNIVERSAL, receiver);
             return;
         }
-        if (kind == "follow" || kind == "stay" || kind == "invite")
+        if (kind == "follow" || kind == "stay")
         {
 #ifdef MOD_PLAYERBOTS
             if (PlayerbotAI* ai = sPlayerbotsMgr.GetPlayerbotAI(bot))
-            {
-                std::string command = kind == "invite" ? "invite " + IntentField(line, "target") : kind;
-                ai->HandleCommand(CHAT_MSG_WHISPER, command, bot);
-            }
+                ai->HandleCommand(CHAT_MSG_WHISPER, kind, bot);
 #else
             LOG_DEBUG("server.loading", "[Socius] {} needs mod-playerbots", kind);
 #endif
+            return;
+        }
+        if (kind == "invite")
+        {
+            // Bots cannot accept a CMSG invite from another bot, so form the group directly.
+            Player* target = FindPlayerByName(IntentField(line, "target"));
+            if (target && target != bot && !target->GetGroup())
+            {
+                Group* group = bot->GetGroup();
+                if (!group)
+                {
+                    group = new Group();
+                    if (!group->Create(bot))
+                    {
+                        delete group;
+                        return;
+                    }
+                }
+                group->AddMember(target);
+            }
             return;
         }
         if (kind == "befriend" || kind == "unfriend")
@@ -212,8 +270,15 @@ public:
 
     void OnShutdown() override { SociusWireClient::Instance().Stop(); }
 
-    void OnUpdate(uint32 /*diff*/) override
+    void OnUpdate(uint32 diff) override
     {
+        static uint32 seenTimer = 0;
+        seenTimer += diff;
+        if (seenTimer >= 30000)
+        {
+            seenTimer = 0;
+            ScanSeen();
+        }
         std::string line;
         int executed = 0;
         while (executed < 50 && SociusWireClient::Instance().TryDequeueIntent(line))
