@@ -28,3 +28,5 @@ export * from "./wire.ts";
 export * from "./wire-transport.ts";
 export * from "./benchmark.ts";
 export * from "./alife.ts";
+export * from "./chat-style.ts";
+export * from "./chat-composer.ts";

@@ -1,5 +1,11 @@
 # Handoff
 
+## 2026-12-11, 018 chat voice + opt-in LLM (deepseek-v4.1-flash)
+- Bots now talk like Turkish WoW players (lowercase, nicknames like `dircck`/`billa`, `kk`/`ty`, one typo per line): `src/chat-style.ts`; templates re-voiced to v1.1.0.
+- Optional LLM: `src/chat-composer.ts`, env-gated (`SOCIUS_LLM_URL`/`KEY`/`MODEL`/`TIMEOUT_MS`/`MAX_PER_MIN`), OpenAI/OpenRouter/Ollama shape; unset = zero network calls, any failure falls back to the template. README `## Optional LLM (off by default)`.
+- `npm test` 94/94 (80 before). Commits `4ae5270` (worker) + follow-up re-export of the chat modules from `src/index.ts` with `tests/index-exports.test.ts`.
+- Money plan added: `_claude/MONETIZASYON.md` (dual license + install service; free non-commercial path untouched).
+
 ## 2026-12-10, 006 live acceptance (deepseek-v4.1-flash)
 - Wire on 7880 verified live: 50 login events (full population), 78+ zone, 15 seen. `befriend Shakira -> Garco` wrote `character_social` 1|2|1.
 - `invite` via playerbots never forms a group between bots (CMSG invite unaccepted); module now calls `Group::Create` + `AddMember`. Rebuilt and re-run: `group_member` = group 1 with members 1 and 2, so all 006 acceptance items are met.
