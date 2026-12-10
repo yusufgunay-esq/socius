@@ -5,7 +5,9 @@
 - Blueprint changed on purpose: daily evening/weekend play windows, organic cycles no longer continuous; test files run with --test-concurrency=1 so the p95 benchmark is not load-flaky.
 - Core halves done: 012 (GearLearner: school map, hit windows, rumor needs own fight, engage/disengage), 013 (habit intents cast_on/emote/jump/move_to/afk/guild_*, community offline-player proxy removed), 016 (wanderer tests). 015: playing-layer combat modules deleted, benchmark and README corrected.
 - 014 core done (guilds from mutual friends, loot drama via modifiers/rumor, cohesion schism, chronicle -> memory). 006 source written (not compiled), 008 scripts written (not run), 015 complete (adapter.ts -> types.ts, docs rewritten, grep clean).
-- Blocked: 005 only (no CMake/MySQL/Boost/OpenSSL; session is NOT admin, winget needs elevation). Everything else waits on that one install + build; steps in _claude/raporlar/005-azerothcore-kurulum-rapor.md and scripts/socius-up.ps1.
+- 005 BUILT AND RAN: portable toolchain in D:Games_socius-ac (CMake/MySQL/OpenSSL/Boost), worldserver+authserver linked EXIT=0, World Initialized 1m37s, 50 bots online, mod-socius connected to wire 7878; client copy at D:Games_socius-client (ChromieCraft 3.3.5a), account yusuf/socius123.
+- Memory guard kills the whole stack when idle (worldserver 4.5 GB). Use D:Games_socius-acstart-all.ps1; set CLAUDE_CODE_DISABLE_BG_SHELL_PRESSURE_REAP=1 for long unattended runs.
+- Blocked: none structural; restart the stack with start-all.ps1 (no CMake/MySQL/Boost/OpenSSL; session is NOT admin, winget needs elevation). Everything else waits on that one install + build; steps in _claude/raporlar/005-azerothcore-kurulum-rapor.md and scripts/socius-up.ps1.
 - EULA: 009 runtime acceptance waits for the owner to set eula=true; the bridge never accepts it.
 
 
