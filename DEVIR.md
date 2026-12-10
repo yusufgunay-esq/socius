@@ -1,5 +1,10 @@
 # Handoff
 
+## 2026-12-10, 006 live acceptance (deepseek-v4.1-flash)
+- Wire on 7880 verified live: 50 login events (full population), 78+ zone, 15 seen. `befriend Shakira -> Garco` wrote `character_social` 1|2|1.
+- `invite` via playerbots never forms a group between bots (CMSG invite unaccepted); module now calls `Group::Create` + `AddMember` directly. Rebuild + group_member re-check killed by the memory guard (system critically low on RAM); that is the one open 006 item.
+- Also fixed a committed duplicate `size_t newline;` in `SociusWireClient.cpp` (the live build had used the clean build-tree copy). Commit 064a7fb pushed.
+
 ## 2026-12-09, work orders 001-017 (deepseek-v4.1-flash)
 - Done and green: 001 (400-entry REA pool), 002 Wire v1, 003 memory stream, 004 relationship facets, 007 CMaNGOS sync (verified on 3310 test DB), 009 Mineflayer bridge, 010 A-Life, 011 needs/activities, 017 1000-name population. npm test 80/80 (stable across repeated runs: A-Life entropy batched per step, weekend windows lengthened).
 - Blueprint changed on purpose: daily evening/weekend play windows, organic cycles no longer continuous; test files run with --test-concurrency=1 so the p95 benchmark is not load-flaky.
