@@ -190,7 +190,7 @@ export class SociusWorld {
 
     if (responders.length > 0) {
       const scout = responders[0];
-      const call = `${bossName} cikti (${zoneId})! Toplanan var mi, grup kuruluyor!`;
+      const call = `${bossName} up in (${zoneId})! any1 forming?`;
       if (
         this.engine.governor.tryApproveSend({
           botId: scout.botId,

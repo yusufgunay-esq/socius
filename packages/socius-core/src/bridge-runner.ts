@@ -22,9 +22,9 @@ const COMMANDS_FILE = "socius_commands.ndjson";
 const STATE_FILE = "socius.state.json";
 
 export const GREETINGS = {
-  stranger: ["selam {name}", "mrb {name} kolay gelsin"],
-  familiar: ["{name} yine denk geldik", "hos geldin {name}"],
-  friend: ["{name} neredeydin ya", "tam zamaninda geldin {name} gel takilalim"],
+  stranger: ["yo {name}", "hey {name}, sup"],
+  familiar: ["{name} again huh", "wb {name}"],
+  friend: ["{name} where u been", "good timing {name}, come hang"],
 };
 
 export class SociusBridgeRunner {

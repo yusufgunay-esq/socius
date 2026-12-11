@@ -106,6 +106,9 @@ export function makeNickname(name: string, rng: Rng): string {
 const PROTECTED_UPPER = new Set(["lfg", "lfm", "lf2m", "lf3m", "wtb", "wts", "ah", "bg", "icc", "os", "en", "10h", "25h"]);
 const PROTECTED_KEEP = new Set(["tank", "healer", "dps", "hp", "mana"]);
 
+/** Chat locales: English is the default voice, Turkish is optional (019). */
+export type ChatLocale = "enUS" | "trTR";
+
 /** Whole-word Turkish reductions, applied in list order (biraz before bir). */
 const REDUCTIONS: Array<[string, string]> = [
   ["biraz", "braz"],
@@ -125,6 +128,33 @@ const REDUCTIONS: Array<[string, string]> = [
 ];
 const LUTFEN_TAIL = /lütfen(\s*[.!?,;:]*)$/;
 
+/**
+ * Whole-word English reductions, 0.6 probability per occurrence.
+ * Multi-word forms are applied before the single words they contain so
+ * "thank you" -> "ty" wins over "you" -> "u".
+ */
+const EN_REDUCTIONS: Array<[string, string]> = [
+  ["thank you", "ty"],
+  ["no problem", "np"],
+  ["right now", "rn"],
+  ["on my way", "omw"],
+  ["be right back", "brb"],
+  ["whisper me", "pst"],
+  ["message me", "pst"],
+  ["got to go", "g2g"],
+  ["you're", "ur"],
+  ["your", "ur"],
+  ["you", "u"],
+  ["please", "pls"],
+  ["thanks", "ty"],
+  ["someone", "sum1"],
+  ["somebody", "sum1"],
+  ["anyone", "any1"],
+  ["summon", "sum"],
+  ["invite", "inv"],
+  ["group", "grp"],
+];
+
 const DIALECT: Record<string, string> = {
   ç: "c",
   ğ: "g",
@@ -136,19 +166,23 @@ const DIALECT: Record<string, string> = {
 };
 const DIALECT_RE = /[çğıöşü]/;
 
-const FILLERS = [" kk", " ty", " np", " lol", " mi", " ?"];
+const TR_FILLERS = [" kk", " ty", " np", " lol", " mi", " ?"];
+const EN_FILLERS = [" ty", " np", " lol", " pls", " ?"];
 
 const pick = <T,>(items: T[], rng: Rng): T => items[Math.floor(rng() * items.length)] ?? items[0];
 
 export class ChatStyler {
   private readonly rng: Rng;
   private readonly intensity: number;
+  /** Voice locale; English by default (019). */
+  readonly locale: ChatLocale;
   private readonly nickCache = new Map<string, string>();
   private readonly knownNames: string[] = [];
 
-  constructor(opts?: { rng?: Rng; intensity?: number }) {
+  constructor(opts?: { rng?: Rng; intensity?: number; locale?: ChatLocale }) {
     this.rng = opts?.rng ?? cryptoRandom01;
     this.intensity = Math.max(0, Math.min(1, opts?.intensity ?? 0.55));
+    this.locale = opts?.locale ?? "enUS";
   }
 
   /** Nickname for a name, stable for this styler's lifetime; also registers the name. */
@@ -193,20 +227,30 @@ export class ChatStyler {
       })
       .join("");
 
-    // 3. Turkish reductions, whole word, 0.6 probability per occurrence.
-    for (const [from, to] of REDUCTIONS) {
-      const re = new RegExp(`(?<![a-zçğıöşü])${escapeRegExp(from).replace(/\s+/g, "\\s+")}(?![a-zçğıöşü])`, "g");
-      out = out.replace(re, (m) => (this.rng() < 0.6 ? to : m));
-    }
-    // "lutfen" only reduces when it is the last word.
-    out = out.replace(LUTFEN_TAIL, (m, tail: string) => (this.rng() < 0.6 ? `ltn${tail}` : m));
+    // 3. Locale-specific reductions, whole word, 0.6 probability per occurrence.
+    if (this.locale === "trTR") {
+      for (const [from, to] of REDUCTIONS) {
+        const re = new RegExp(`(?<![a-zçğıöşü])${escapeRegExp(from).replace(/\s+/g, "\\s+")}(?![a-zçğıöşü])`, "g");
+        out = out.replace(re, (m) => (this.rng() < 0.6 ? to : m));
+      }
+      // "lutfen" only reduces when it is the last word.
+      out = out.replace(LUTFEN_TAIL, (m, tail: string) => (this.rng() < 0.6 ? `ltn${tail}` : m));
 
-    // 4. Diacritics: drop them word by word with probability 0.45.
-    out = out.replace(/[\p{L}çğıöşü]+/gu, (word) => {
-      if (!DIALECT_RE.test(word)) return word;
-      if (this.rng() >= 0.45) return word;
-      return word.replace(/[çğıöşü]/g, (ch) => DIALECT[ch] ?? ch);
-    });
+      // 4. Turkish diacritics: drop them word by word with probability 0.45.
+      out = out.replace(/[\p{L}çğıöşü]+/gu, (word) => {
+        if (!DIALECT_RE.test(word)) return word;
+        if (this.rng() >= 0.45) return word;
+        return word.replace(/[çğıöşü]/g, (ch) => DIALECT[ch] ?? ch);
+      });
+    } else {
+      // English reductions; apostrophes stay in the word boundary so "you"
+      // never fires inside "you're".
+      for (const [from, to] of EN_REDUCTIONS) {
+        const body = escapeRegExp(from).replace(/\s+/g, "\\s+");
+        const re = new RegExp(`(?<![a-z'])${body}(?![a-z'])`, "g");
+        out = out.replace(re, (m) => (this.rng() < 0.6 ? to : m));
+      }
+    }
 
     // 5. At most one typo per line: double a lone consonant or break a double.
     if (this.rng() < this.intensity * 0.35) {
@@ -215,7 +259,7 @@ export class ChatStyler {
 
     // 6. One filler tail, never two.
     if (this.rng() < this.intensity * 0.25) {
-      out = out.replace(/\s+$/, "") + pick(FILLERS, this.rng);
+      out = out.replace(/\s+$/, "") + pick(this.locale === "trTR" ? TR_FILLERS : EN_FILLERS, this.rng);
     }
 
     // 7. Never 3+ sentences, never more than one "!", clamp to 90 at the last space.

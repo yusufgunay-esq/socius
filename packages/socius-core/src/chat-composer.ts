@@ -9,7 +9,7 @@
  */
 
 import { cryptoRandom01 } from "./entropy.ts";
-import { ChatStyler } from "./chat-style.ts";
+import { ChatStyler, type ChatLocale } from "./chat-style.ts";
 
 export interface ChatRequest {
   /** Template key, e.g. "LFG_MISSING_ROLE". */
@@ -32,12 +32,17 @@ const SYSTEM_PROMPT =
   "Never mention being an AI, an assistant, a model or a prompt. Never state a rule. " +
   "Never invent an item, zone or role that is not in the given data.";
 
-/** Flatten the chatter packs into the string line pool for one template key. */
-function templateLines(packs: unknown, kind: string): string[] {
+/**
+ * Flatten the chatter packs into the string line pool for one template key.
+ * Uses the styler's locale, falling back enUS -> trTR -> flat root (019).
+ */
+function templateLines(packs: unknown, kind: string, locale: ChatLocale): string[] {
   const root = packs as Record<string, unknown> | null;
   const locales = (root?.locales ?? root) as Record<string, unknown> | undefined;
-  const locale = (locales?.trTR ?? locales?.enUS ?? locales) as Record<string, unknown> | undefined;
-  const entry = locale?.[kind];
+  const selected = (locales?.[locale] ?? locales?.enUS ?? locales?.trTR ?? locales) as
+    | Record<string, unknown>
+    | undefined;
+  const entry = selected?.[kind];
   const lines: string[] = [];
   const collect = (value: unknown): void => {
     if (Array.isArray(value)) {
@@ -60,7 +65,7 @@ export function templateComposer(packs: unknown, styler: ChatStyler): ChatCompos
     name: "template",
     compose: async (req: ChatRequest): Promise<string | null> => {
       for (const name of req.nearbyNames) styler.nick(name);
-      const lines = templateLines(packs, req.kind);
+      const lines = templateLines(packs, req.kind, styler.locale);
       if (lines.length === 0) return null;
       const line = lines[Math.floor(cryptoRandom01() * lines.length)];
       return styler.humanize(fillSlots(line, req.slots), { selfName: req.botName });

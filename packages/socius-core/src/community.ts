@@ -66,8 +66,8 @@ export class CommunityRealism {
 
     const topMem = this.engine.memory.retrieve(greeter.botId, [playerId, "party", "boss_kill", "quest"], nowMs, 1)[0];
     const text = topMem
-      ? `Hos geldin! Gecen (${topMem.summary}) guzeldi, bugun de bir seyler yapalim mi?`
-      : `Hos geldin, ozlettin! Musait olunca yaz, beraber girelim.`;
+      ? `wb! last time (${topMem.summary}) was fun, up for more today?`
+      : `wb, missed u! msg me when ur free, lets run something.`;
 
     const scopeKey = `zone#${zoneId}`;
     this.engine.governor.noteHumanMessage(scopeKey, nowMs);
@@ -131,7 +131,7 @@ export class CommunityRealism {
       botId,
       channel: "PARTY",
       scopeKey: `zone#${zoneId}`,
-      text: `${mins} dk kapiya bakip geliyorum, hemen donerim.`,
+      text: `afk ${mins} min, brb.`,
       source: "ZERO_API_TEMPLATE",
     };
   }

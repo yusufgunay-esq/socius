@@ -27,7 +27,7 @@ test("Bridge runner: reads the event file, whispers once, remembers across resta
 
     login("Aylin");
     const again = new SociusBridgeRunner({ dir, companions: ["Mira"], styler: plainVoice() }).cycle();
-    assert.match(String(again[0].params.text), /yine denk geldik|hos geldin/);
+    assert.match(String(again[0].params.text), /again huh|wb aylin/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

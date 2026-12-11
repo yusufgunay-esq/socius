@@ -168,7 +168,7 @@ export class LivingSociety {
         leaderId,
         "PARTY",
         `zone#${leader.currentZoneId}`,
-        `${friend.name} gel ${goalLabel} giriyoruz, yer ayirdim.`,
+        `${friend.name} come ${goalLabel}, saved u a spot.`,
         nowMs
       );
       if (inviteChat) chatLog.push(inviteChat);
@@ -181,7 +181,7 @@ export class LivingSociety {
         leaderId,
         "ZONE",
         `zone#${leader.currentZoneId}`,
-        `${goalLabel} icin ${missingRole} olan var mi? ${desiredRoles.length - members.length} kisi eksik!`,
+        `lf${desiredRoles.length - members.length}M ${missingRole} for ${goalLabel}, pst`,
         nowMs + 1000
       );
       if (lfgChat) chatLog.push(lfgChat);
@@ -198,7 +198,7 @@ export class LivingSociety {
             stranger.botId,
             "ZONE",
             `zone#${leader.currentZoneId}`,
-            `Ben ${stranger.role} gelirim, davet at.`,
+            `im ${stranger.role}, inv me`,
             nowMs + 2500,
             true
           );
@@ -298,7 +298,7 @@ export class LivingSociety {
       buyerId,
       "ZONE",
       `zone#${buyer.currentZoneId}`,
-      `${need.itemName} (${need.quantity} adet) satan var mi?`,
+      `wtb ${need.quantity}x ${need.itemName}, any1 selling?`,
       nowMs
     );
     if (wtbChat) chatLog.push(wtbChat);
@@ -311,8 +311,8 @@ export class LivingSociety {
       "ZONE",
       `zone#${buyer.currentZoneId}`,
       chosen.isFriend
-        ? `Bende var ${buyer.name}, gel vereyim uyguna.`
-        : `Bende var, tane ${chosen.stock.askUnitPrice} altindan vereyim.`,
+        ? `got it ${buyer.name}, cheap for u`
+        : `got it, ${chosen.stock.askUnitPrice}g each`,
       nowMs + 1500,
       true
     );
@@ -490,12 +490,12 @@ export class LivingSociety {
         isBotToBot: false,
       });
       return ok.allowed
-        ? { botId, channel: "WHISPER", scopeKey, targetId: playerId, text, source: "ZERO_API_TEMPLATE" }
+        ? { botId, channel: "WHISPER", scopeKey, targetId: playerId, text: this.styler.humanize(text), source: "ZERO_API_TEMPLATE" }
         : null;
     };
 
     if (tier === "RIVAL") {
-      return { botId, accepted: false, reason: "RIVAL_REFUSED", reply: makeReply("Baskasini bul.") };
+      return { botId, accepted: false, reason: "RIVAL_REFUSED", reply: makeReply("find some1 else") };
     }
 
     if (st.partyId !== null) {
@@ -503,18 +503,18 @@ export class LivingSociety {
         botId,
         accepted: false,
         reason: "BUSY_IN_PARTY",
-        reply: makeReply("Su an gruptayim, cikinca yazayim."),
+        reply: makeReply("in a party rn, msg me later"),
       };
     }
 
     let reason: HelpRequestResult["reason"] = "FREE_STRANGER";
-    let text = `Bostayim, ${questOrGoalLabel} icin hemen yardim edeyim. At davet.`;
+    let text = `free rn, can help with ${questOrGoalLabel}, inv me`;
     if (tier === "CLOSE_FRIEND" || tier === "FRIEND") {
       reason = "FRIEND_HELP";
-      text = `Tabii, ${questOrGoalLabel} icin hemen geliyorum! At davet.`;
+      text = `sure, coming for ${questOrGoalLabel}! inv me`;
     } else if (bot.archetype === "MENTOR") {
       reason = "MENTOR_HELP";
-      text = `Elbette, ${questOrGoalLabel} beraber halledelim. Konum at.`;
+      text = `yeah sure, we can do ${questOrGoalLabel} together, send loc`;
     }
 
     this.engine.rebindBot(botId, playerId);

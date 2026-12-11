@@ -44,6 +44,21 @@ test("chat-style: a registered bot name inside a line becomes its nickname", () 
   assert.ok(out.includes(nick.toLowerCase()) || out.includes(nick), `nickname ${nick} missing: ${out}`);
 });
 
+test("chat-style: English is the default locale — reductions fire, no Turkish filler tail", () => {
+  const styler = new ChatStyler({ rng: makeRng(SEED), intensity: 1 });
+  const outs: string[] = [];
+  for (let i = 0; i < 20; i++) outs.push(styler.humanize("please"));
+  assert.ok(outs.some((o) => o.includes("pls")), `no English reduction in: ${outs.join(" | ")}`);
+  assert.ok(outs.every((o) => !o.includes("kk")), `Turkish filler leaked: ${outs.join(" | ")}`);
+});
+
+test("chat-style: locale trTR still produces Turkish reductions", () => {
+  const styler = new ChatStyler({ rng: makeRng(SEED), intensity: 0, locale: "trTR" });
+  const outs: string[] = [];
+  for (let i = 0; i < 20; i++) outs.push(styler.humanize("tamam"));
+  assert.ok(outs.some((o) => o.includes("tmm")), `no Turkish reduction in: ${outs.join(" | ")}`);
+});
+
 test("chat-style: nickname rules match the spec examples", () => {
   const always = (v: number) => () => v;
   // 35% band: first-4 cut with trailing consonant-cluster trim

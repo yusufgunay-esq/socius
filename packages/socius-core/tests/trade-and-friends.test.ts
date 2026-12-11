@@ -91,7 +91,7 @@ test("Player Help Request: friends & mentors help + bind/follow, busy bots decli
   assert.equal(mentorRes.reason, "MENTOR_HELP");
   assert.equal(engine.getBot("mentor1")?.boundOwnerId, "yusuf");
   assert.equal(engine.getBot("mentor1")?.orderQueue[0]?.verb, "FOLLOW");
-  assert.ok(mentorRes.reply?.text.includes("Ejderha Gorevi"));
+  assert.ok(mentorRes.reply?.text.includes("ejderha gorevi"));
 
   const busyRes = society.requestPlayerHelp({ playerId: "yusuf", botId: "busy1", questOrGoalLabel: "Ejderha Gorevi", nowMs: 11_000 });
   assert.equal(busyRes.accepted, false);

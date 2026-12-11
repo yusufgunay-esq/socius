@@ -124,7 +124,7 @@ test("Wire: TCP login from a remembered player is answered with a whisper line",
     assert.equal(parsed.msg.kind, "whisper");
     assert.equal(parsed.msg.actor, "Mira");
     assert.equal((parsed.msg as { target: string }).target, "Aylin");
-    assert.match((parsed.msg as { text: string }).text, /yine denk geldik|hos geldin/);
+    assert.match((parsed.msg as { text: string }).text, /again huh|wb aylin/);
   }
 });
 

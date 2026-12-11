@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "mode": "ZERO_API_TEMPLATE",
   "locales": {
     "trTR": {
@@ -32,20 +32,20 @@
     },
     "enUS": {
       "FRIEND_PARTY_INVITE": [
-        "{nick} come join {goal}, saved you a spot",
-        "hey {nick}, running {goal} in 2 mins, in?"
+        "hey {nick} come {goal}, saved u a spot",
+        "{nick} {goal} in 5, u in?"
       ],
       "LFG_MISSING_ROLE": [
-        "LF{missing}M {role} for {goal}, ready to pull",
-        "need a {role} for {goal}, {missing} spot left LFG"
+        "LF{missing}M {role} {goal} pst",
+        "need {role} for {goal}, {missing} spot left LFG"
       ],
       "WTB_ITEM_NEED": [
-        "WTB {qty}x {item}, whisper price",
-        "anyone selling {qty}x {item}? WTB"
+        "wtb {qty}x {item} pst price",
+        "any1 selling {qty}x {item}? wtb"
       ],
       "TRADE_FRIEND_REPLY": [
         "got spare {nick}, trade me ty",
-        "i have it {nick}, friend discount"
+        "i got it {nick}, cheap for u"
       ],
       "BOSS_KILL": {
         "GAMER": ["gg clean kill", "first try, check loot kk"],

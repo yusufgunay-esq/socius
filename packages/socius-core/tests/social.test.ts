@@ -63,8 +63,8 @@ test("Friend-First Party Formation: invites friends first, shouts LFG for missin
   assert.ok(party);
   assert.deepEqual(party.memberIds, ["tank1", "friend_dps", "stranger_healer"]);
   assert.equal(party.neededRoles.length, 0);
-  assert.ok(chatLog.some((c) => c.text.includes("mert gel kizil manastir")));
-  assert.ok(chatLog.some((c) => c.text.includes("healer olan var mi")));
+  assert.ok(chatLog.some((c) => c.text.includes("mert come kizil manastir")));
+  assert.ok(chatLog.some((c) => c.text.toLowerCase().includes("healer for kizil manastir")));
 
   // Run completes -> Kaya and Selin gain mutual affinity, sun_blade need fulfilled
   society.completePartyRun(party.partyId, 120_000, 12);
@@ -110,7 +110,7 @@ test("Item-Need WTB Shout & Direct Peer-to-Peer Bot Trade prefers friends and gr
   assert.equal(trade.sellerId, "friend_seller");
   assert.equal(society.ensureState("buyer").needs.length, 0);
   assert.equal(society.ensureState("friend_seller").surplusInventory.get("iron_ore")?.quantity, 5);
-  assert.ok(trade.chatLog.some((c) => c.text.includes("demir cevheri (10 adet) satan var mi")));
+  assert.ok(trade.chatLog.some((c) => c.text.toLowerCase().includes("demir cevheri, any1 selling")));
   assert.ok(engine.memory.getAffinity("buyer", "friend_seller") >= FRIEND_AFFINITY_THRESHOLD + 11);
 });
 

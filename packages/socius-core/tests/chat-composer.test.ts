@@ -127,6 +127,16 @@ test("composer: templateComposer fills slots in the 2010 voice from chatter-pack
   assert.ok(line!.includes("kizil manastir"));
 });
 
+test("composer: templateComposer defaults to the enUS pack, trTR when the styler is trTR", async () => {
+  const en = await templateComposer(PACKS, new ChatStyler({ intensity: 0 })).compose(REQ);
+  assert.ok(en);
+  assert.ok(!/icin|lazim|davet|grubuna/.test(en!), `enUS styler picked a Turkish line: ${en}`);
+
+  const tr = await templateComposer(PACKS, new ChatStyler({ intensity: 0, locale: "trTR" })).compose(REQ);
+  assert.ok(tr);
+  assert.ok(/icin|haziriz|davet|lazim|grubuna/.test(tr!), `trTR styler picked an English line: ${tr}`);
+});
+
 test("composer: composeChat falls through to the template when the LLM returns null", async () => {
   await withEnv({ SOCIUS_LLM_URL: "http://127.0.0.1:9/v1/chat/completions" }, async () => {
     const { impl } = stubFetch({ ok: false, status: 503 });

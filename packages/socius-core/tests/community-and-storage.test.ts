@@ -53,7 +53,7 @@ test("CommunityRealism: proactive friend greeting, anti-guild-stacking (#2076), 
   // Short AFK blocked in combat, allowed out of combat, expires automatically
   assert.equal(realism.triggerShortAfk({ botId: "friend1", zoneId: "capital_hub", inCombat: true, durationMs: 120_000, nowMs: 100_000 }), null);
   const afkChat = realism.triggerShortAfk({ botId: "friend1", zoneId: "capital_hub", inCombat: false, durationMs: 120_000, nowMs: 100_000 });
-  assert.ok(afkChat?.text.includes("2 dk"));
+  assert.ok(afkChat?.text.includes("2 min"));
   assert.equal(realism.isBotAfk("friend1", 150_000), true);
   assert.equal(realism.isBotAfk("friend1", 225_000), false);
 

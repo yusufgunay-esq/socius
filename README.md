@@ -85,7 +85,7 @@ npm run bridge -- <worldserver-dir> Name1,Name2
 
 ## Optional LLM (off by default)
 
-Every chat line already speaks like a Turkish WoW player typing fast in 2010 (lowercase, nicknames, `kk`, `ty`) using only OS entropy and the templates in `templates/chatter-packs.json` — 100% offline. A local or hosted OpenAI-compatible model (OpenAI, OpenRouter, or an Ollama / `llama.cpp` server exposing `/v1/chat/completions`) can optionally draft a line **before** the template, but it is strictly opt-in: with no environment variables set the code makes zero network calls.
+Every chat line already speaks like an MMO player typing fast (lowercase, nicknames, `ty`, `pst`) using only OS entropy and the templates in `templates/chatter-packs.json` — 100% offline. English (`enUS`) is the default voice; Turkish (`trTR`) is an optional locale: pass `new ChatStyler({ locale: "trTR" })` to keep the Turkish reductions and tails. A local or hosted OpenAI-compatible model (OpenAI, OpenRouter, or an Ollama / `llama.cpp` server exposing `/v1/chat/completions`) can optionally draft a line **before** the template, but it is strictly opt-in: with no environment variables set the code makes zero network calls.
 
 | Env var | Default | Meaning |
 | :--- | :--- | :--- |
