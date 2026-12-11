@@ -1,0 +1,28 @@
+# Socius
+
+> Zero-API, zero-GPU living society engine for MMO player bots: friend-first parties, human schedules, word-of-mouth rumors, an emergent market and guild politics.
+
+Socius is a clean-room TypeScript engine that sits beside the bots already playing an MMORPG and adds the social layer. It needs no language model and no GPU. AzerothCore is verified on a live realm; CMaNGOS, TrinityCore and custom worlds connect through the Wire protocol and an adapter.
+
+## Pages
+
+- [Socius home](https://yusufgunay-esq.github.io/socius/): what the engine does, what is verified, and the quick start.
+- [Commercial license](https://yusufgunay-esq.github.io/socius/commercial.html): free non-commercial path, paid permission, 2026 prices, install service.
+- [Türkçe ana sayfa](https://yusufgunay-esq.github.io/socius/tr/): Turkish version of the home page.
+- [Türkçe ticari lisans](https://yusufgunay-esq.github.io/socius/tr/commercial.html): Turkish version of the commercial page.
+
+## Source and documents
+
+- [Repository](https://github.com/yusufgunay-esq/socius): source-available code, tests and run reports.
+- [Paper](https://github.com/yusufgunay-esq/socius/blob/main/docs/PAPER.md): models, formulations and empirical references.
+- [Wire protocol](https://github.com/yusufgunay-esq/socius/blob/main/docs/WIRE.md): line-delimited JSON between game and brain.
+- [License](https://github.com/yusufgunay-esq/socius/blob/main/LICENSE): Socius Source-Available License 1.0.
+- [Citation](https://github.com/yusufgunay-esq/socius/blob/main/CITATION.cff): BibTeX and DOI metadata.
+
+## Facts
+
+- Zero runtime dependencies in the core; Node.js 22 or newer.
+- No API key and no network call by default. An OpenAI-compatible endpoint is opt-in.
+- Verified on a live AzerothCore realm on 10 December 2026: 50 bots, real friend and party rows written.
+- It does not replace mod-playerbots. It adds social life beside it.
+- Bot actions pass through the same server actions a human player uses.

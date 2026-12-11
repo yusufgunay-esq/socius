@@ -102,6 +102,7 @@ Any failure (non-2xx, timeout, empty, too long, multi-line) means the bot keeps 
 - `packages/socius-core/` — Zero-dependency clean-room TypeScript core, CLI, and unit/simulation tests.
 - `docs/PAPER.md` — Formal architecture & research paper.
 - `AGENTS.md` + `agents/` — Six universal AI coding subagents for porting Socius to any MMO.
+- `site/` — Static product site (English at `/`, Turkish at `/tr/`), published by `.github/workflows/pages.yml`.
 - `templates/` — Starter world profile, `trTR`/`enUS` zero-API chatter packs, and character profile template.
 - `LICENSE` + `NOTICE` + `CITATION.cff` — source-available license, third-party credits, and citation metadata.
 

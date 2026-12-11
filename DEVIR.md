@@ -1,5 +1,13 @@
 # Handoff
 
+## 2026-12-11, product site EN/TR + commercial page (deepseek-v4.1-flash)
+- `site/` is a zero-dependency static site: English `/`, Turkish `/tr/`, commercial pages, 404, `llms.txt`, `robots.txt`, `sitemap.xml`, self-hosted fonts, canvas society graph.
+- Content follows `_claude/MONETIZASYON.md` verbatim: free non-commercial path, $99/$999 tiers, install service, 14-day refund, no license key or phone-home. Prices are labelled initial 2026 and the invoice carries the final price.
+- Verified: `geo-seo-denet` 0 errors (5 documented warnings: no invented aggregateRating, noindex 404), axe 0 violations, no console errors, no overflow at 1440/390, LCP ~0.9s desktop (shoot's 3.6s TR figure is its software-GPU/observer artifact; a direct PerformanceObserver run measured 888ms).
+- Hub page `yusufgunay-esq.github.io` synced to origin (local Ahali commit preserved as branch `ahali-card-local`), Socius row now links the site; JSON-LD, `llms.txt` and `sitemap.xml` updated.
+- Deploy: enable Pages with GitHub Actions; `.github/workflows/pages.yml` uploads `site/`. The canonical is `https://yusufgunay-esq.github.io/socius/`; after deploy submit the sitemap and POST the IndexNow key file once.
+- Open: repo is private, so Pages needs a public repo or a paid plan; prices and the market anchors in the money plan stay valid until launch week.
+
 ## 2026-12-11, 018 chat voice + opt-in LLM (deepseek-v4.1-flash)
 - Bots now talk like Turkish WoW players (lowercase, nicknames like `dircck`/`billa`, `kk`/`ty`, one typo per line): `src/chat-style.ts`; templates re-voiced to v1.1.0.
 - Optional LLM: `src/chat-composer.ts`, env-gated (`SOCIUS_LLM_URL`/`KEY`/`MODEL`/`TIMEOUT_MS`/`MAX_PER_MIN`), OpenAI/OpenRouter/Ollama shape; unset = zero network calls, any failure falls back to the template. README `## Optional LLM (off by default)`.
