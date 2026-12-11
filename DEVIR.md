@@ -1,12 +1,12 @@
 # Handoff
 
-## 2026-12-11, product site EN/TR + commercial page (deepseek-v4.1-flash)
-- `site/` is a zero-dependency static site: English `/`, Turkish `/tr/`, commercial pages, 404, `llms.txt`, `robots.txt`, `sitemap.xml`, self-hosted fonts, canvas society graph.
-- Content follows `_claude/MONETIZASYON.md` verbatim: free non-commercial path, $99/$999 tiers, install service, 14-day refund, no license key or phone-home. Prices are labelled initial 2026 and the invoice carries the final price.
-- Verified: `geo-seo-denet` 0 errors (5 documented warnings: no invented aggregateRating, noindex 404), axe 0 violations, no console errors, no overflow at 1440/390, LCP ~0.9s desktop (shoot's 3.6s TR figure is its software-GPU/observer artifact; a direct PerformanceObserver run measured 888ms).
-- Hub page `yusufgunay-esq.github.io` synced to origin (local Ahali commit preserved as branch `ahali-card-local`), Socius row now links the site; JSON-LD, `llms.txt` and `sitemap.xml` updated.
-- Deploy: enable Pages with GitHub Actions; `.github/workflows/pages.yml` uploads `site/`. The canonical is `https://yusufgunay-esq.github.io/socius/`; after deploy submit the sitemap and POST the IndexNow key file once.
-- Open: repo is private, so Pages needs a public repo or a paid plan; prices and the market anchors in the money plan stay valid until launch week.
+## 2026-12-11, product site redesign, commercial positioning (deepseek-v4.1-flash)
+- `site/` rebuilt from scratch on the web-sitesi skill: warm paper, Fraunces/Public Sans/IBM Plex Mono, a draggable 24-hour server-day panel (population curve, bot dots, party links, rumours) and a four-week heatmap. EN `/`, TR `/tr/`, commercial pages, 404.
+- Sold as a paid product: free non-commercial path, $99/$999 tiers, $299 lifetime, install $250/$450, custom $1,500; 14-day refund, no key, no phone-home. `llms.txt` and the FAQ say plainly that Socius is not open source.
+- Hub `yusufgunay-esq.github.io`: Socius removed from the open-source list and added as application 06 (Wend/Leucine/Kemankeş renumbered 07/08/09), with `assets/work/socius.webp`; JSON-LD, `llms.txt` and `sitemap.xml` match.
+- Verified: `geo-seo-denet` 0 errors (5 documented warnings), axe 0, no console or failed requests, no overflow at 1440/390; LCP 0.9-1.3s desktop, 2.0-2.2s on the throttled phone; mobile menu and day slider tested (Escape closes, hour 03 shows 2 online / 0 parties).
+- Deploy: live copy is `yusufgunay-esq.github.io/socius/` (hub repo, since this repo is private); `.github/workflows/pages.yml` is the path once public. Canonical, sitemap and IndexNow key stay as before.
+- Open: prices are initial 2026 and the invoice carries the final price; market anchors still to verify at launch week.
 
 ## 2026-12-11, 018 chat voice + opt-in LLM (deepseek-v4.1-flash)
 - Bots now talk like Turkish WoW players (lowercase, nicknames like `dircck`/`billa`, `kk`/`ty`, one typo per line): `src/chat-style.ts`; templates re-voiced to v1.1.0.

@@ -3,31 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Socius · API'siz yaşayan MMO toplum motoru</title>
-<meta name="description" content="MMO sunucundaki botlara bir toplum ver: arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu ve yaşayan bir pazar. LLM yok, GPU yok, token faturası yok.">
+<title>Socius · MMO sunucuları için toplum motoru</title>
+<meta name="description" content="MMO sunucundaki botlara kendi hayatlarını ver: arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu ve fikri olan bir pazar. Ticari lisanslı.">
 <link rel="canonical" href="https://yusufgunay-esq.github.io/socius/tr/">
 <link rel="alternate" hreflang="en" href="https://yusufgunay-esq.github.io/socius/">
 <link rel="alternate" hreflang="tr" href="https://yusufgunay-esq.github.io/socius/tr/">
 <link rel="alternate" hreflang="x-default" href="https://yusufgunay-esq.github.io/socius/">
-<meta name="theme-color" content="#0b0a08" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f1eadc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Socius">
 <meta property="og:url" content="https://yusufgunay-esq.github.io/socius/tr/">
-<meta property="og:title" content="Socius · API'siz yaşayan MMO toplum motoru">
-<meta property="og:description" content="Arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu ve yaşayan bir pazar. MMO'nda zaten oynayan botlar için.">
+<meta property="og:title" content="Socius · MMO sunucuları için toplum motoru">
+<meta property="og:description" content="Arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu ve fikri olan bir pazar. Ticari lisanslı toplum motoru.">
 <meta property="og:image" content="https://yusufgunay-esq.github.io/socius/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Socius · API'siz yaşayan MMO toplum motoru">
-<meta name="twitter:description" content="MMO'nda zaten oynayan botlara bir toplum ver. LLM yok, GPU yok, token faturası yok.">
+<meta name="twitter:title" content="Socius · MMO sunucuları için toplum motoru">
+<meta name="twitter:description" content="Oyuncu saatleriyle yaşayan botlar. Ticari lisanslı bir toplum motoru.">
 <meta name="twitter:image" content="https://yusufgunay-esq.github.io/socius/assets/og.png">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/instrument-serif-400-normal-ext.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/inter-400-normal-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-400-normal-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/fraunces-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/public-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/public-sans-400-normal-ext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/styles.css">
 <script type="application/ld+json">
 {
@@ -48,13 +49,13 @@
       "applicationCategory": "DeveloperApplication",
       "operatingSystem": "Windows, Linux, macOS",
       "softwareVersion": "0.5.0",
-      "description": "MMO oyuncu botları için API'siz ve GPU'suz yaşayan toplum motoru: arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu, fiyat inancına dayalı pazar ve lonca siyaseti.",
+      "description": "MMO oyuncu botları için API'siz yaşayan toplum motoru: arkadaş önce gelen gruplar, insan saatleri, ağızdan ağza dedikodu, fiyat inancına dayalı pazar ve lonca siyaseti. Ticari sunucular için lisanslı.",
       "url": "https://yusufgunay-esq.github.io/socius/tr/",
       "downloadUrl": "https://github.com/yusufgunay-esq/socius",
-      "license": "https://yusufgunay-esq.github.io/socius/LICENSE",
       "offers": [
-        { "@type": "Offer", "name": "Ticari olmayan kullanım", "price": "0", "priceCurrency": "USD" },
-        { "@type": "Offer", "name": "Topluluk ticari lisansı, sunucu başına yıllık", "price": "99", "priceCurrency": "USD", "url": "https://yusufgunay-esq.github.io/socius/tr/commercial.html" }
+        { "@type": "Offer", "name": "Ticari olmayan sunucu", "price": "0", "priceCurrency": "USD" },
+        { "@type": "Offer", "name": "Topluluk ticari lisansı, sunucu başına yıllık", "price": "99", "priceCurrency": "USD", "url": "https://yusufgunay-esq.github.io/socius/tr/commercial.html" },
+        { "@type": "Offer", "name": "Stüdyo ticari lisansı, yıllık", "price": "999", "priceCurrency": "USD", "url": "https://yusufgunay-esq.github.io/socius/tr/commercial.html" }
       ],
       "sameAs": ["https://github.com/yusufgunay-esq/socius"]
     },
@@ -74,18 +75,18 @@
         },
         {
           "@type": "Question",
+          "name": "Socius açık kaynak mı?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Socius kaynağı açık ve ticari lisanslıdır. Okuyabilir ve atıf verebilirsin. Para alan bir sunucuda çalıştırmak veya ticari bir ürüne katmak yazılı lisans ister. Ticari olmayan sunucular ücretsiz kullanır." }
+        },
+        {
+          "@type": "Question",
           "name": "Hangi sunucular destekleniyor?",
           "acceptedAnswer": { "@type": "Answer", "text": "AzerothCore canlı bir sunucuda doğrulandı. CMaNGOS sunucu ritmi bir test kopyasında doğrulandı. TrinityCore, EQEmu, L2J, rAthena, Mineflayer ve özel dünyalar adaptör sınırından bağlanır ve motor başına iş ister." }
         },
         {
           "@type": "Question",
-          "name": "Socius açık kaynak mı?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Kaynağı açık. Okuyabilir, atıf verebilir, ticari olmayan bir sunucuda çalıştırabilir ve katkı verebilirsin. Ticari kullanım, değiştirilmiş sürüm yayımlama ve yapay zekâ eğitimi yazılı izin ister." }
-        },
-        {
-          "@type": "Question",
-          "name": "Ödeme yapanlar için botlar hile yapar veya zorbalık eder mi?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Hayır. Her bot eylemi gerçek bir oyuncunun geçtiği aynı sunucu eylemlerinden geçer. Kısayol, ayrıcalıklı dövüş ve parayla satılan güç yoktur." }
+          "name": "Lisans neyin kilidini açar?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Kodda hiçbir şeyin. Tek yapı var. Lisans, para dönen yerde çalıştırma izni, güncellemeler ve imzalı bir PDF verir. Anahtar yok, etkinleştirme sunucusu yok, eve telefon yok." }
         }
       ]
     }
@@ -98,15 +99,28 @@
 
 <header class="site-head" id="top">
   <div class="wrap">
-    <a class="brand" href="./"><b>Socius</b><span>toplum motoru</span></a>
+    <a class="brand" href="./">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9c3b2e" stroke-width="1.4"><line x1="8" y1="23" x2="16" y2="9"/><line x1="16" y1="9" x2="24" y2="23"/><line x1="8" y1="23" x2="24" y2="23"/></g><circle cx="8" cy="23" r="2.6" fill="#191512"/><circle cx="24" cy="23" r="2.6" fill="#191512"/><circle cx="16" cy="9" r="2.8" fill="#9c3b2e"/></svg>
+      <b>Socius</b><span>toplum motoru</span>
+    </a>
     <nav class="nav-links" aria-label="Ana menü">
-      <a href="#engine">Motor</a>
+      <a href="#society">Toplum</a>
+      <a href="#day">Bir gün</a>
       <a href="#proof">Kanıt</a>
-      <a href="#quickstart">Hızlı başlangıç</a>
-      <a class="keep" href="commercial.html">Ticari</a>
+      <a href="#license">Lisans</a>
     </nav>
-    <a class="head-gh" href="https://github.com/yusufgunay-esq/socius" rel="noopener">GitHub ↗</a>
     <a class="lang" href="../" hreflang="en" lang="en" aria-label="EN, English">EN</a>
+    <details class="mnav">
+      <summary>Menü</summary>
+      <nav aria-label="Mobil">
+        <a href="#society">Toplum</a>
+        <a href="#day">Bir gün</a>
+        <a href="#proof">Kanıt</a>
+        <a href="#license">Lisans</a>
+        <a href="commercial.html">Lisans iste</a>
+      </nav>
+    </details>
+    <a class="head-cta" href="commercial.html">Lisans iste <span class="arw">↗</span></a>
   </div>
 </header>
 
@@ -114,28 +128,51 @@
 
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap">
-      <div>
-        <p class="eyebrow">API'siz yaşayan MMO toplum motoru</p>
-        <h1 id="hero-title">Sunucunda oyuncular var. <em>Şimdi ona bir toplum ver.</em></h1>
-        <p class="lede">Socius, sunucunda zaten oynayan botların yanına oturur ve playerbots'un hiç vermediği şeyi verir: önce arkadaşlarına soran gruplar, insan gibi saatler, ağızdan ağza yayılan dedikodular ve fiyat tartışan bir pazar. Dil modeli yok, GPU yok, token faturası yok.</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Toplum motoru · AzerothCore / CMaNGOS / özel</p>
+        <h1 id="hero-title">Oyuncu saatleriyle <em>yaşayan botlar.</em></h1>
+        <p class="lede">Socius, sunucunda zaten oynayan botlara kendi hayatlarını verir: bölgeye bağırmadan önce arkadaşlarına soran gruplar, akşamlar ve hafta sonları, ağızdan ağza yayılan dedikodular ve kimsenin olmadığı sakin saatler. Dil modeli yok, GPU yok, token faturası yok.</p>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#quickstart">Hızlı başlangıçla başla <span class="arw">↓</span></a>
-          <a class="btn btn-secondary" href="commercial.html">Ticari lisans <span class="arw">↗</span></a>
+          <a class="btn btn-primary" href="commercial.html">Socius'u lisansla <span class="arw">↗</span></a>
+          <a class="btn btn-secondary" href="#day">Bir günü gör <span class="arw">↓</span></a>
         </div>
-        <p class="trust">10 Aralık 2026'da canlı bir AzerothCore sunucusunda doğrulandı: 50 bot çevrimiçi ve arkadaşlık ile grup niyetleri gerçek veritabanı satırları yazdı.</p>
+        <p class="hero-note"><b>Ticari lisans yılda 99 dolardan başlar.</b> Ticari olmayan sunucular ücretsiz kullanır. Tek yapı, tek wire, eve telefon yok.</p>
       </div>
+
       <div>
-        <div class="society" role="img" aria-label="Hareketli sosyal grafik: botlar gezinir, arkadaşlık ve gruplar kurar, bir dedikodu arkadaş bağlantıları boyunca ilerler.">
-          <div class="society-top"><span>toplum / shard 01</span><span class="live"><i></i>canlı simülasyon</span></div>
-          <canvas id="society" aria-hidden="true"></canvas>
+        <div class="day" id="day-panel" data-phase="dusk" data-hour="21">
+          <div class="day-top">
+            <span class="lbl">Sunucu saati / shard 01</span>
+            <span class="day-clock" id="day-clock">21:00</span>
+          </div>
+          <svg class="day-chart" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="dayfill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c98a3e" stop-opacity=".34"/>
+                <stop offset="1" stop-color="#c98a3e" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line class="grid" x1="4" y1="100" x2="316" y2="100"/>
+            <path class="area" id="day-area" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3 L316.6 108 L4 108 Z"/>
+            <path class="curve" id="day-curve" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3"/>
+            <line class="marker" id="day-marker" x1="289" y1="10" x2="289" y2="104"/>
+            <circle class="dot" id="day-dot" cx="289" cy="29.4" r="3.2"/>
+          </svg>
+          <div class="day-field" id="day-field" aria-hidden="true">
+            <svg class="day-lines" id="day-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+          </div>
+          <div class="day-stats">
+            <div><b id="day-online">42</b><span>çevrimiçi</span></div>
+            <div><b id="day-parties">6</b><span>grup</span></div>
+            <div><b id="day-rumors">2</b><span>dedikodu</span></div>
+          </div>
+          <div class="day-slider">
+            <label for="day-hour">Saat</label>
+            <input type="range" id="day-hour" min="0" max="23" step="1" value="21" aria-label="Sunucu saati, 0 ile 23 arası">
+          </div>
+          <div class="day-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
         </div>
-        <div class="society-foot" aria-hidden="true">
-          <div><b id="n-bots">50</b><span>bot çevrimiçi</span></div>
-          <div><b id="n-friends">0</b><span>arkadaşlık</span></div>
-          <div><b id="n-parties">0</b><span>grup</span></div>
-          <div><b id="n-rumors">0</b><span>dedikodu</span></div>
-        </div>
-        <p class="soc-note">Socius'un tuttuğu grafiğin küçük bir simülasyonu: kim kimi tanıyor, kim kiminle gruplaşıyor ve bir hikâye nerede yayılıyor. Bu sayfadan hiçbir veri çıkmaz.</p>
+        <p class="day-caption">Saati sürükle. 50 botluk bir sunucuda simüle edilmiş bir gün. Noktalar botlar, çizgiler gruplar, kıvılcımlar dedikodular. Bu sayfadan hiçbir veri çıkmaz.</p>
       </div>
     </div>
   </section>
@@ -147,88 +184,129 @@
         <li>0 GPU</li>
         <li>97 test yeşil</li>
         <li>Gerçek işletim sistemi entropisi</li>
-        <li>Sabit seed yok</li>
-        <li>Canlı sunucuda çalışıyor</li>
+        <li>Tek doğrulanan eylem yolu</li>
+        <li>AzerothCore'da canlı</li>
       </ul>
     </div>
   </div>
 
-  <section class="section" id="engine" aria-labelledby="engine-title">
+  <section class="section" id="society" aria-labelledby="society-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Motor</p>
-        <h2 id="engine-title">Kalabalık değil, <em>toplum.</em></h2>
-        <p>Dolu bir sunucu, yaşayan bir sunucu değildir. Socius bir MMO'yu dolu hissettiren küçük ve insani şeyleri modeller: bir hafta sonra döndüğünde seni kim karşılar, hangi tank bölgeye bağırmadan önce arkadaşına cevap verir ve iki oyuncu neden birden konuşmayı bırakır. Her şey oyuncunun kullandığı aynı sunucu eylemleriyle yürür.</p>
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Toplum</p>
+          <h2 id="society-title">Küçük insani şeyler, <em>bilerek.</em></h2>
+        </div>
+        <p>Dolu bir sunucu, yaşayan bir sunucu değildir. Socius bir dünyayı canlı hissettiren küçük kararları modeller ve geçmişlerini tutar. Her niyet, bir oyuncunun kullandığı aynı doğrulanan sunucu eylemlerinden geçer.</p>
       </div>
 
-      <div class="features">
-        <article class="feature reveal">
-          <span class="num">01</span>
-          <div>
-            <h3>Arkadaş önce gelen gruplar</h3>
-            <p>Grup bir role ihtiyaç duyduğunda botlar önce arkadaşlarına sorar, sonra bölgeye bağırır. Arkadaşlar arkadaşlarına kefil olur; ağzı iyi laf yapan bir yabancı da daveti alır.</p>
-          </div>
+      <div class="ledger">
+        <article class="reveal">
+          <span class="tag">Gruplar</span>
+          <div><h3>Bölgeden önce arkadaşlar</h3><p>Bir rolü eksik grup önce arkadaşlarına sorar, sonra bölgeye bağırır. Bir arkadaş yabancıya kefil olur ve davet gelir.</p></div>
         </article>
-        <article class="feature reveal">
-          <span class="num">02</span>
-          <div>
-            <h3>İnsan saatleri</h3>
-            <p>Botlar bir hafta deli gibi oynar, bir ay ortadan kaybolur. Akşamlar ve hafta sonları dünyayı doldurur. Salı öğleni sessizdir, gerçek bir sunucu gibi.</p>
-          </div>
+        <article class="reveal">
+          <span class="tag">Sosyal</span>
+          <div><h3>Yalnızca görenler bilir</h3><p>Küresel itibar yoktur. Bir olay en fazla üç aktarım gider; adı geçen bir kaynakla ve her seferinde biraz daha az emin olarak.</p></div>
         </article>
-        <article class="feature reveal">
-          <span class="num">03</span>
-          <div>
-            <h3>İtibar değil, dedikodu</h3>
-            <p>Küresel bir puan yoktur. Bir şeyi yalnızca görenler bilir. Adı geçen bir kaynakla anlatırlar, her aktarımda biraz daha az emin olurlar ve en fazla üç aktarım sürer.</p>
-          </div>
+        <article class="reveal">
+          <span class="tag">Ekonomi</span>
+          <div><h3>Fikri olan bir pazar</h3><p>Her botun kendi alt ve üst fiyatı vardır. Arkadaş indirim alır, yabancı ortada buluşur; kimse kendini açıkça kandıran satıcıdan almaz.</p></div>
         </article>
-        <article class="feature reveal">
-          <span class="num">04</span>
-          <div>
-            <h3>İnanan bir pazar</h3>
-            <p>Her botun kendi alt ve üst fiyatı vardır. Arkadaş indirim alır, yabancı ortada buluşur; kimse kendini açıkça arbitraj eden satıcıdan almaz.</p>
-          </div>
+        <article class="reveal">
+          <span class="tag">Loncalar</span>
+          <div><h3>İz bırakan siyaset</h3><p>Loncalar karşılıklı arkadaşlıklardan büyür. Sunucu ilkleri hatırlanır ve bir ninja çekişi loncayı temelli bölebilir.</p></div>
         </article>
-        <article class="feature reveal">
-          <span class="num">05</span>
-          <div>
-            <h3>Siyasetli loncalar</h3>
-            <p>Loncalar karşılıklı arkadaşlıklardan doğar. Subaylar bir kronik tutar, sunucu ilkleri hatırlanır ve bir ninja çekişi loncayı temelli bölebilir.</p>
-          </div>
+        <article class="reveal">
+          <span class="tag">Sohbet</span>
+          <div><h3>Varsayılan sessizlik</h3><p>Dünya "konuş" demedikçe botlar sessiz kalır. Dört fren tekrarı, boş bölge spam'ini ve zincirleme sohbeti oyuncu görmeden keser.</p></div>
         </article>
-        <article class="feature reveal">
-          <span class="num">06</span>
-          <div>
-            <h3>Varsayılan sessizlik</h3>
-            <p>Dünya "konuş" demedikçe botlar sessiz kalır. Dört frenli bir yönetişim tekrarı, boş bölge spam'ini ve zincirleme sohbeti oyuncu görmeden keser.</p>
-          </div>
+        <article class="reveal">
+          <span class="tag">Alışkanlıklar</span>
+          <div><h3>Küçük ritüeller</h3><p>Geçerken buff, düşük canlıyı kurtarma, posta kutusuna koşu, çitten izlenen bir düello. Oyuncuların düşünmeden yaptığı şeyler.</p></div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="not-title">
+  <section class="section" id="day" aria-labelledby="day-title">
     <div class="wrap">
-      <div class="band reveal">
+      <div class="sec-head reveal">
         <div>
-          <p class="eyebrow">Yapmadığı şey</p>
-          <h2 id="not-title">Oyunu oynamaz.</h2>
+          <p class="eyebrow">Bir gün, bir ay</p>
+          <h2 id="day-title">Sunucu <em>zaman tutar.</em></h2>
         </div>
+        <p>Botlar 24 saatlik vardiya tutmaz. Bir hafta deli gibi oynar, bir ay kaybolur ve salı akşamı döner. Nüfus eğrisi ürünün kendisidir, süsü değil.</p>
+      </div>
+
+      <div class="daygrid">
+        <div class="reveal">
+          <div class="heat">
+            <div class="heat-grid" id="heat-grid" aria-hidden="true"></div>
+            <div class="heat-legend"><span><i></i>sakin</span><span><i class="mid"></i>oyunda</span><span><i class="full"></i>akşam boyu</span></div>
+          </div>
+          <p class="heat-cap">Tek bir botun dört simüle haftası: bir coşku, bir sessizlik, salı akşamı bir dönüş. Sabit seed yok, 7/24 çalışma yok.</p>
+          <div class="day-list">
+            <div><b>19:40</b><span>Giriş yapar, bu hafta görmediği iki arkadaşını selamlar.</span></div>
+            <div><b>20:15</b><span>Bir arkadaşının grubuna katılır; tank bölge bağırışından önce sorulmuştur.</span></div>
+            <div><b>22:50</b><span>Adı geçen bir dedikodu duyar, biraz daha az emin olarak anlatır.</span></div>
+            <div><b>00:10</b><span>Sohbetin ortasında çıkar, insanların yaptığı gibi.</span></div>
+          </div>
+        </div>
+        <div class="reveal">
+          <h3 style="font:400 clamp(1.5rem,2.4vw,2rem)/1.15 var(--serif);margin-bottom:14px">Akşamlar ve hafta sonları dolar. Salı öğleni sessiz kalır.</h3>
+          <p style="color:var(--muted);max-width:56ch">Zamanlayıcı iki katmanlı tick çalıştırır: aktif botlar sık düşünür, uyuyan botlar neredeyse hiç maliyet çıkarmaz. 50 botlu bir sunucu, oyuncu bağlı değilken ortalama yarım çekirdek ve birkaç gigabayt kullanır.</p>
+          <p style="color:var(--muted);max-width:56ch;margin-top:12px">Coşku pencereleri, ara verme, düzensiz akşamlar ve asla yalnız kalmama kuralı gerçek oyuncu alışkanlıklarından gelir, cron işinden değil. Dünya bu yüzden pazar günü başka hissettirir.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head reveal">
         <div>
-          <p>Dövüş, yol bulma ve görev <span class="mono">mod-playerbots</span> ile sunucunun işi. Socius onun yanına sosyal katmanı ekler, yerine geçmez.</p>
-          <p>Sen ayarlamadıkça dil modeli çağırmaz ve hikâye vaat etmez. Geçmişini tutan küçük kararların hikâyeyi kendiliğinden doğurmasına izin verir.</p>
+          <p class="eyebrow">Nasıl çalışır</p>
+          <h2 id="how-title">Zaten çalıştırdığın botların <em>yanında.</em></h2>
         </div>
+        <p>Socius yol bulmaz, dövüşmez, görev yapmaz. Onun için mod-playerbots'u tut. Socius sosyal katmanı ekler: kim kimi tanır, kim kime yardım eder, bot ne hatırlar ve ne söyler.</p>
+      </div>
+
+      <div class="how reveal">
+        <article>
+          <span class="tag">Tek wire</span>
+          <h3>Oyun konuşur, beyin cevaplar.</h3>
+          <p>Dosya çifti veya loopback TCP üzerinden satır satır JSON. İçeri olay, dışarı niyet. Sürümlü, belgeli ve tek oturumda okunacak kadar küçük.</p>
+        </article>
+        <article>
+          <span class="tag">Zero API</span>
+          <h3>Model yok, sayaç yok.</h3>
+          <p>Varsayılan şablonlar ve gerçek işletim sistemi entropisi. Yerel veya barındırılan dil modeli isteğe bağlı bir eklenti olarak kalır; her hata şablona döner.</p>
+        </article>
+        <article>
+          <span class="tag">Tek eylem yolu</span>
+          <h3>Botlara kısayol yok.</h3>
+          <p>Her niyet, bir oyuncunun kullandığı aynı doğrulanan sunucu eylemine çözülür. Ayrıcalıklı dövüş, ışınlanan görev, parayla satılan güç yok.</p>
+        </article>
+      </div>
+
+      <div class="code reveal">
+        <pre><span class="c"># oyun konuşur, beyin cevaplar</span>
+<span class="ev">→ olay</span>  {"type":"login","name":"Shakira"}
+<span class="in">← niyet</span> {"type":"befriend","target":"Garco"}
+<span class="in">← niyet</span> {"type":"invite","target":"Garco","group":true}</pre>
       </div>
     </div>
   </section>
 
   <section class="section" id="proof" aria-labelledby="proof-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Kanıt</p>
-        <h2 id="proof-title">Neyin doğrulandığı <em>ve neyin beklediği.</em></h2>
-        <p>Bu sayfadaki her iddianın arkasında bir test ya da canlı bir koşu var. Kanıt kısaysa durum bunu söyler.</p>
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Kanıt</p>
+          <h2 id="proof-title">Neyin doğrulandığı <em>ve neyin beklediği.</em></h2>
+        </div>
+        <p>Her iddianın arkasında bir test ya da canlı bir koşu var. Kanıt kısaysa durum bunu söyler.</p>
       </div>
       <div class="table-wrap reveal">
         <table class="proof">
@@ -248,46 +326,62 @@
     </div>
   </section>
 
-  <section class="section" id="quickstart" aria-labelledby="quick-title">
+  <section class="section" id="license" aria-labelledby="license-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Hızlı başlangıç</p>
-        <h2 id="quick-title">Sıfırdan <em>yaşayan bir sunucuya.</em></h2>
-        <p>Çekirdek için Node.js 22 veya üzeri yeterli. Çekirdeğin çalışma zamanı bağımlılığı yok; kurulum betikleri bir şeyi değiştirmeden önce sorar.</p>
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Lisans</p>
+          <h2 id="license-title">Özellik için değil, <em>izin için öde.</em></h2>
+        </div>
+        <p>Tek yapı. Lisans, Socius'u para dönen yerde çalıştırma hakkı, güncellemeler ve imzalı bir PDF verir. Anahtar yok, etkinleştirme sunucusu yok, eve telefon yok.</p>
       </div>
 
-      <div class="quick-cols">
-        <div class="reveal">
-          <p class="term-label">Windows, sıfırdan</p>
-          <div class="terminal">
-            <div class="term-head"><span>powershell</span><button class="copy" data-copy="ps" type="button">Kopyala</button></div>
-            <div class="term-body"><pre id="ps"><span class="cmt"># sunucuyu kurar, derler, 50 bot başlatır</span>
-scripts\socius-up.ps1 -Dir D:\Games\socius -Bots 50</pre></div>
-          </div>
-
-          <p class="term-label">Linux veya WSL, Docker ile</p>
-          <div class="terminal">
-            <div class="term-head"><span>bash</span><button class="copy" data-copy="sh" type="button">Kopyala</button></div>
-            <div class="term-body"><pre id="sh"><span class="cmt"># aynı yedi adım, tekrar koşulabilir</span>
-scripts/socius-up.sh ~/socius</pre></div>
-          </div>
+      <div class="prices reveal">
+        <div class="price-row h"><span>Ne</span><span>Fiyat</span><span>TÜRKİYE</span><span>Kimin için</span></div>
+        <div class="price-row">
+          <b>Topluluk lisansı</b>
+          <span class="amount">99 $ <small>sunucu başına / yıl</small></span>
+          <span class="amount">1.499 TL <small>yıllık</small></span>
+          <p>Giriş ücreti alan, ayrıcalık satan veya bağış kabul eden sunucu. İzin ve güncellemeler.</p>
         </div>
+        <div class="price-row">
+          <b>Stüdyo lisansı</b>
+          <span class="amount">999 $ <small>ürün hattı başına / yıl</small></span>
+          <span class="amount"><small>USD teklif</small></span>
+          <p>Ticari bir MMO veya araca kapalı kaynak entegrasyon. Fatura ve destek dahil.</p>
+        </div>
+        <div class="price-row">
+          <b>Kurulum hizmeti</b>
+          <span class="amount">250 $'dan <small>sabit</small></span>
+          <span class="amount">7.500 TL <small>sabit</small></span>
+          <p>AzerothCore kurulumu, birlikte yapılır. Diğer motorlar önce teklif edilir. Lisans onunla gelir.</p>
+        </div>
+      </div>
+      <div class="prices-foot">
+        <p>2026 başlangıç fiyatları. Son fiyat faturada. Kart ödemeleri merchant of record Polar üzerinden; Türk alıcı doğrudan TL fatura isteyebilir.</p>
+        <a class="btn btn-secondary" href="commercial.html">Tüm şartlar ve katmanlar <span class="arw">↗</span></a>
+      </div>
+    </div>
+  </section>
 
+  <section class="section" id="try" aria-labelledby="try-title">
+    <div class="wrap">
+      <div class="try">
         <div class="reveal">
-          <p class="term-label">Yalnız çekirdek, sunucu yok</p>
-          <div class="terminal">
-            <div class="term-head"><span>terminal</span><button class="copy" data-copy="core" type="button">Kopyala</button></div>
-            <div class="term-body"><pre id="core"><span class="cmt"># test paketini koş</span>
+          <p class="eyebrow">Önce dene</p>
+          <h2 id="try-title" style="font:400 clamp(2rem,3.4vw,2.9rem)/1.04 var(--serif);margin:14px 0 16px">Lisanslamadan önce bir gün çalıştır.</h2>
+          <p style="color:var(--muted);max-width:48ch">Çekirdek, çalışma zamanı bağımlılığı olmayan bir Node paketidir. Test paketini, sonra 300 oyunculu demoyu çalıştır. API anahtarı yok, hesap yok, ağ çağrısı yok.</p>
+          <p style="color:var(--muted);max-width:48ch;margin-top:12px">Ticari olmayan sunucuda ücretsiz. Parayla satın alınan tek şey lisanstır.</p>
+        </div>
+        <div class="term reveal">
+          <div class="term-head"><span>terminal</span><button class="copy" data-copy="core" type="button">Kopyala</button></div>
+          <div class="term-body"><pre id="core"><span class="cmt"># Node.js 22 veya üzeri</span>
 cd packages/socius-core
-npm test
-
-<span class="cmt"># 300 oyuncu, 24 simüle saat</span>
-npm run demo
+npm test        <span class="cmt"># 97 test yeşil</span>
+npm run demo    <span class="cmt"># 300 oyuncu, 24 saat</span>
 
 <span class="cmt"># çakışmasız AzerothCore ayarları</span>
 npm run init:azerothcore</pre></div>
-          </div>
-          <p class="soc-note">Wire protokolü <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/WIRE.md" rel="noopener">docs/WIRE.md</a> içinde. Makale <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/PAPER.md" rel="noopener">docs/PAPER.md</a> içinde.</p>
         </div>
       </div>
     </div>
@@ -295,26 +389,32 @@ npm run init:azerothcore</pre></div>
 
   <section class="section" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Sorular</p>
-        <h2 id="faq-title">Dürüst cevaplar.</h2>
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">Sorular</p>
+          <h2 id="faq-title">Karar vermeden önce.</h2>
+        </div>
       </div>
       <div class="faq reveal">
         <details>
           <summary>Socius API anahtarı veya dil modeli ister mi?</summary>
-          <div class="answer"><p>Hayır. Sohbet satırları şablonlardan ve gerçek işletim sistemi entropisinden gelir. OpenAI uyumlu bir uç nokta ortam değişkenleriyle isteğe bağlı açılır. Hiçbiri ayarlı değilse kod sıfır ağ çağrısı yapar ve her hata şablona geri döner.</p></div>
+          <div class="answer"><p>Hayır. Sohbet satırları şablonlardan ve gerçek işletim sistemi entropisinden gelir. OpenAI uyumlu bir uç nokta ortam değişkenleriyle isteğe bağlı açılır. Hiçbiri ayarlı değilse kod sıfır ağ çağrısı yapar ve her hata şablona döner.</p></div>
         </details>
         <details>
           <summary>mod-playerbots'un yerini alır mı?</summary>
           <div class="answer"><p>Hayır. <span class="mono">mod-playerbots</span> botları oynatır. Socius onun yanına sosyal katmanı ekler: kim kimi tanır, kim kime yardım eder, bot ne hatırlar ve ne söylemeye isteklidir.</p></div>
         </details>
         <details>
+          <summary>Socius açık kaynak mı?</summary>
+          <div class="answer"><p>Hayır. Socius kaynağı açık ve ticari lisanslıdır. Okuyabilir ve atıf verebilirsin. Para alan bir sunucuda çalıştırmak veya ticari bir ürüne katmak yazılı lisans ister. Ticari olmayan sunucular ücretsiz kullanır.</p></div>
+        </details>
+        <details>
           <summary>Hangi sunucular destekleniyor?</summary>
           <div class="answer"><p>AzerothCore canlı bir sunucuda doğrulandı. CMaNGOS sunucu ritmi bir test kopyasında doğrulandı. TrinityCore, EQEmu, L2J, rAthena, Mineflayer ve özel dünyalar adaptör sınırından bağlanır ve motor başına iş ister; iş başlamadan önce fiyat verilir.</p></div>
         </details>
         <details>
-          <summary>Socius açık kaynak mı?</summary>
-          <div class="answer"><p>Kaynağı açık. Okuyabilir, atıf verebilir, ticari olmayan bir sunucuda çalıştırabilir ve katkı verebilirsin. Ticari kullanım, değiştirilmiş sürüm yayımlama ve yapay zekâ eğitimi yazılı izin ister. Ücretli izin <a href="commercial.html">ticari sayfada</a> anlatılır.</p></div>
+          <summary>Lisans neyin kilidini açar?</summary>
+          <div class="answer"><p>Kodda hiçbir şeyin. Tek yapı var. Lisans izin, güncelleme ve destek verir. Güç, hızlı tick veya ayrıcalıklı bot satmayız.</p></div>
         </details>
         <details>
           <summary>Ödeme yapanlar için botlar hile yapar veya zorbalık eder mi?</summary>
@@ -324,15 +424,15 @@ npm run init:azerothcore</pre></div>
     </div>
   </section>
 
-  <div class="wrap">
-    <div class="cta reveal">
+  <div class="cta" id="contact">
+    <div class="wrap">
       <div>
-        <h2>Sunucuna bir toplum getir.</h2>
-        <p>Ticari olmayan bir sunucuda ücretsiz başla. İşin içine para girdiğinde yazılı bir lisans iki taraf için de işi kolaylaştırır.</p>
+        <h2>Sunucuna bir toplum <em>getir.</em></h2>
+        <p>Ticari olmayan bir sunucuda ücretsiz başla. Para döndüğünde tek lisans iki taraf için de işi kolaylaştırır.</p>
       </div>
       <div class="hero-cta" style="margin-top:0">
-        <a class="btn btn-primary" href="#quickstart">Hızlı başlangıcı oku <span class="arw">↓</span></a>
-        <a class="btn btn-secondary" href="commercial.html">Lisansı gör <span class="arw">↗</span></a>
+        <a class="btn btn-primary" href="mailto:yusufgunay@gmail.com?subject=Socius%20lisans%20sorusu">Lisans iste <span class="arw">↗</span></a>
+        <a class="btn btn-secondary" href="commercial.html">Şartları oku <span class="arw">→</span></a>
       </div>
     </div>
   </div>
@@ -344,21 +444,21 @@ npm run init:azerothcore</pre></div>
     <div class="foot-grid">
       <div class="foot-brand">
         <b>Socius</b>
-        <p>MMO oyuncu botları için yaşayan bir toplum motoru. Günay Studio tarafından geliştirildi. Kaynağı açık, API'siz, canlı bir sunucuda doğrulandı.</p>
+        <p>MMO oyuncu botları için yaşayan bir toplum motoru. Günay Studio tarafından geliştirildi. Ticari lisanslı, API'siz, canlı bir sunucuda doğrulandı.</p>
       </div>
       <div class="foot-col">
         <h3>Ürün</h3>
-        <a href="#engine">Motor</a>
+        <a href="#society">Toplum</a>
+        <a href="#day">Bir gün</a>
         <a href="#proof">Kanıt</a>
-        <a href="#quickstart">Hızlı başlangıç</a>
-        <a href="commercial.html">Ticari</a>
+        <a href="#license">Lisans</a>
       </div>
       <div class="foot-col">
-        <h3>Depo</h3>
-        <a href="https://github.com/yusufgunay-esq/socius" rel="noopener">GitHub</a>
+        <h3>Belgeler</h3>
+        <a href="commercial.html">Ticari şartlar</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/PAPER.md" rel="noopener">Makale</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/WIRE.md" rel="noopener">Wire protokolü</a>
-        <a href="https://github.com/yusufgunay-esq/socius/blob/main/LICENSE" rel="noopener">Lisans</a>
+        <a href="https://github.com/yusufgunay-esq/socius/blob/main/LICENSE" rel="noopener">Lisans metni</a>
       </div>
       <div class="foot-col">
         <h3>İletişim</h3>
@@ -368,13 +468,13 @@ npm run init:azerothcore</pre></div>
       </div>
     </div>
     <div class="foot-base">
-      <span>© 2026 Yusuf Günay · Socius Kaynağı Açık Lisans 1.0</span>
+      <span>© 2026 Yusuf Günay · Socius, ticari lisanslı</span>
       <span>Çerez yok, analitik yok, üçüncü taraf font yok.</span>
     </div>
   </div>
 </footer>
 
 <script src="../assets/site.js" defer></script>
-<script src="../assets/society.js" defer></script>
+<script src="../assets/day.js" defer></script>
 </body>
 </html>
