@@ -44,9 +44,9 @@
       if (!pre) return;
       var text = pre.textContent.replace(/^\s+|\s+$/g, "");
       var done = function () {
-        btn.textContent = "Copied";
+        btn.textContent = btn.getAttribute("data-done-text") || "Copied";
         btn.setAttribute("data-done", "1");
-        setTimeout(function () { btn.textContent = "Copy"; btn.removeAttribute("data-done"); }, 1600);
+        setTimeout(function () { btn.textContent = btn.getAttribute("data-label") || "Copy"; btn.removeAttribute("data-done"); }, 1600);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function () {});

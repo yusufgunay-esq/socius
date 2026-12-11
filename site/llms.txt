@@ -6,7 +6,7 @@ Socius is a clean-room TypeScript engine that sits beside the bots already playi
 
 ## Pages
 
-- [Socius home](https://yusufgunay-esq.github.io/socius/): what the society does, the server-day panel, the verified evidence and the license.
+- [Socius home](https://yusufgunay-esq.github.io/socius/): a scroll-driven server day (parties, rumours, market), the verified evidence and the license.
 - [Commercial license](https://yusufgunay-esq.github.io/socius/commercial.html): tiers, 2026 prices, install service, terms and refund.
 - [Türkçe ana sayfa](https://yusufgunay-esq.github.io/socius/tr/): Turkish version of the home page.
 - [Türkçe ticari lisans](https://yusufgunay-esq.github.io/socius/tr/commercial.html): Turkish version of the commercial page.

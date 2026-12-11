@@ -1,5 +1,12 @@
 # Handoff
 
+## 2026-12-12, product site v2 (dark server-day map), hub and Paddle readiness (claude-sonnet-5-5)
+- `site/` redesigned: one fixed night-map canvas (`assets/realm.js`) whose 24-hour server day is scrubbed by scroll or by the population-curve slider; chat log built from the engine's real templates; dark palette. EN `/`, TR `/tr/`, commercial and 404 pages updated; `day.js` removed. Checks: `npm test` 97/97, geo-seo 0 errors, axe 0, no failed requests, LCP 0.4s desktop / 2.1s throttled phone.
+- Payment rail is Paddle only (Polar removed). Refund wording now matches the studio policy: 30 days, no reason. Footer links to the hub's terms, privacy and refunds.
+- Hub (`yusufgunay-esq.github.io`): Socius card re-shot; Wend, Leucine and Kemankeş became full-width cards; Divit and BochaZip got composed marketing cards; order is now Tern, Socius, BochaZip, Kertik, Divit, OPCON, Wend, Kemankeş, Leucine. `/pricing/`, `/terms/`, `/privacy/`, `/refunds/` cover every Paddle product, root `robots.txt` lists all 12 sitemaps (a robots.txt inside a project path is ignored).
+- Search Console showed "Getirilemedi" for all sitemaps; every sitemap and every URL in them returns 200 with valid XML, so it is Google's pending state, not a fault.
+- Open for the owner: Paddle domain approval, live token and price IDs in the hub `odeme.js`, final BochaZip price, retiring the Microsoft Store listings once Paddle is live.
+
 ## 2026-12-11, product site redesign, commercial positioning (deepseek-v4.1-flash)
 - `site/` rebuilt from scratch on the web-sitesi skill: warm paper, Fraunces/Public Sans/IBM Plex Mono, a draggable 24-hour server-day panel (population curve, bot dots, party links, rumours) and a four-week heatmap. EN `/`, TR `/tr/`, commercial pages, 404.
 - Sold as a paid product: free non-commercial path, $99/$999 tiers, $299 lifetime, install $250/$450, custom $1,500; 14-day refund, no key, no phone-home. `llms.txt` and the FAQ say plainly that Socius is not open source.

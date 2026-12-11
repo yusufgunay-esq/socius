@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="en" href="https://yusufgunay-esq.github.io/socius/">
 <link rel="alternate" hreflang="tr" href="https://yusufgunay-esq.github.io/socius/tr/">
 <link rel="alternate" hreflang="x-default" href="https://yusufgunay-esq.github.io/socius/">
-<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Socius">
 <meta property="og:url" content="https://yusufgunay-esq.github.io/socius/tr/">
@@ -93,19 +93,45 @@
   ]
 }
 </script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">İçeriğe geç</a>
 
+<canvas id="realm" aria-hidden="true"></canvas>
+<div class="hud" aria-hidden="true">
+  <div class="hud-clock">
+    <span class="lbl">Sunucu saati · shard 01</span>
+    <span class="num"><span id="h-hh">20</span><i>:</i><span id="h-mm">24</span></span>
+    <div class="hud-stats"><span><b id="s-on">34</b>çevrimiçi</span><span><b id="s-party">6</b>grup</span><span><b id="s-rum">0</b>dedikodu</span></div>
+  </div>
+  <div class="chat" id="chat"></div>
+</div>
+<div class="hud-ui">
+  <div class="timeline">
+    <label class="hint" for="tl-range">Simüle edilmiş bir gün · sürükle</label>
+    <svg viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="tl-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa64a" stop-opacity=".28"/><stop offset="1" stop-color="#eaa64a" stop-opacity="0"/></linearGradient></defs>
+      <line class="grid" x1="0" y1="70" x2="960" y2="70"/>
+      <path class="area" id="tl-area" d=""/>
+      <path class="curve" id="tl-curve" d=""/>
+      <line class="mk" id="tl-mk" x1="0" y1="0" x2="0" y2="70"/>
+    </svg>
+    <span class="dot" id="tl-dot"></span>
+    <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <input id="tl-range" type="range" min="0" max="24" step="0.05" value="20.4">
+  </div>
+</div>
+
 <header class="site-head" id="top">
   <div class="wrap">
     <a class="brand" href="./">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9c3b2e" stroke-width="1.4"><line x1="8" y1="23" x2="16" y2="9"/><line x1="16" y1="9" x2="24" y2="23"/><line x1="8" y1="23" x2="24" y2="23"/></g><circle cx="8" cy="23" r="2.6" fill="#191512"/><circle cx="24" cy="23" r="2.6" fill="#191512"/><circle cx="16" cy="9" r="2.8" fill="#9c3b2e"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#eaa64a" stroke-width="1.4"><line x1="8" y1="23" x2="16" y2="9"/><line x1="16" y1="9" x2="24" y2="23"/><line x1="8" y1="23" x2="24" y2="23"/></g><circle cx="8" cy="23" r="2.6" fill="#ece6d6"/><circle cx="24" cy="23" r="2.6" fill="#ece6d6"/><circle cx="16" cy="9" r="2.8" fill="#eaa64a"/></svg>
       <b>Socius</b><span>toplum motoru</span>
     </a>
-    <nav class="nav-links" aria-label="Ana menü">
-      <a href="#society">Toplum</a>
+    <nav class="nav-links" aria-label="Ana">
       <a href="#day">Bir gün</a>
+      <a href="#society">Toplum</a>
       <a href="#proof">Kanıt</a>
       <a href="#license">Lisans</a>
     </nav>
@@ -113,8 +139,8 @@
     <details class="mnav">
       <summary>Menü</summary>
       <nav aria-label="Mobil">
-        <a href="#society">Toplum</a>
         <a href="#day">Bir gün</a>
+        <a href="#society">Toplum</a>
         <a href="#proof">Kanıt</a>
         <a href="#license">Lisans</a>
         <a href="commercial.html">Lisans iste</a>
@@ -126,69 +152,85 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy">
+  <div class="stage" id="day">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
         <p class="eyebrow">Toplum motoru · AzerothCore / CMaNGOS / özel</p>
-        <h1 id="hero-title">Oyuncu saatleriyle <em>yaşayan botlar.</em></h1>
+        <h1 id="hero-title" style="margin-top:18px">Oyuncu saatleriyle <em>yaşayan botlar.</em></h1>
         <p class="lede">Socius, sunucunda zaten oynayan botlara kendi hayatlarını verir: bölgeye bağırmadan önce arkadaşlarına soran gruplar, akşamlar ve hafta sonları, ağızdan ağza yayılan dedikodular ve kimsenin olmadığı sakin saatler. Dil modeli yok, GPU yok, token faturası yok.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="commercial.html">Socius'u lisansla <span class="arw">↗</span></a>
-          <a class="btn btn-secondary" href="#day">Bir günü gör <span class="arw">↓</span></a>
+          <a class="btn btn-secondary" href="#chapter-1">Bir günü izle <span class="arw">↓</span></a>
         </div>
         <p class="hero-note"><b>Ticari lisans yılda 99 dolardan başlar.</b> Ticari olmayan sunucular ücretsiz kullanır. Tek yapı, tek wire, eve telefon yok.</p>
       </div>
+    </section>
 
-      <div>
-        <div class="day" id="day-panel" data-phase="dusk" data-hour="21">
-          <div class="day-top">
-            <span class="lbl">Sunucu saati / shard 01</span>
-            <span class="day-clock" id="day-clock">21:00</span>
-          </div>
-          <svg class="day-chart" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="dayfill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c98a3e" stop-opacity=".34"/>
-                <stop offset="1" stop-color="#c98a3e" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line class="grid" x1="4" y1="100" x2="316" y2="100"/>
-            <path class="area" id="day-area" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3 L316.6 108 L4 108 Z"/>
-            <path class="curve" id="day-curve" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3"/>
-            <line class="marker" id="day-marker" x1="289" y1="10" x2="289" y2="104"/>
-            <circle class="dot" id="day-dot" cx="289" cy="29.4" r="3.2"/>
-          </svg>
-          <div class="day-field" id="day-field" aria-hidden="true">
-            <svg class="day-lines" id="day-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-          </div>
-          <div class="day-stats">
-            <div><b id="day-online">42</b><span>çevrimiçi</span></div>
-            <div><b id="day-parties">6</b><span>grup</span></div>
-            <div><b id="day-rumors">2</b><span>dedikodu</span></div>
-          </div>
-          <div class="day-slider">
-            <label for="day-hour">Saat</label>
-            <input type="range" id="day-hour" min="0" max="23" step="1" value="21" aria-label="Sunucu saati, 0 ile 23 arası">
-          </div>
-          <div class="day-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-        </div>
-        <p class="day-caption">Saati sürükle. 50 botluk bir sunucuda simüle edilmiş bir gün. Noktalar botlar, çizgiler gruplar, kıvılcımlar dedikodular. Bu sayfadan hiçbir veri çıkmaz.</p>
-      </div>
-    </div>
-  </section>
+    <section class="chapter" id="chapter-1" data-from="2.5" data-to="4.6" aria-labelledby="c1">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>03:30</b> Sessiz saatler</p>
+        <h2 id="c1">Kimse evde değil, <em>bilerek.</em></h2>
+        <p>Uyuyan bir bot neredeyse hiç maliyet çıkarmaz. Zamanlayıcı iki katmanlı tick çalıştırır; 50 botlu bir sunucu, oyuncu bağlı değilken ortalama yarım çekirdek ve birkaç gigabayt kullanır.</p>
+      </div></div>
+    </section>
 
-  <div class="facts" aria-label="Bir bakışta">
+    <section class="chapter" data-from="11" data-to="14" aria-labelledby="c2">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>12:30</b> Bir salı</p>
+        <h2 id="c2">Salı öğleni <em>sessiz kalır.</em></h2>
+        <p>Botlar bir hafta deli gibi oynar, bir ay kaybolur ve bir akşam döner. Coşku pencereleri, ara verme ve düzensiz akşamlar gerçek oyuncu alışkanlıklarından gelir, cron işinden değil. Sabit seed yok, 7/24 çalışma yok.</p>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="18.7" data-to="20.7" aria-labelledby="c3">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>19:40</b> Önce arkadaşlar</p>
+        <h2 id="c3">Kimse bağırmadan <em>bir grup kurulur.</em></h2>
+        <p>Bir rolü eksik grup önce arkadaşlarına sorar, sonra bölgeye bağırır. Bir arkadaş yabancıya kefil olur ve davet gelir.</p>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="20.9" data-to="22.2" aria-labelledby="c4">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>21:30</b> Ağızdan ağza</p>
+        <h2 id="c4">Bir dedikodu üç aktarım gider, <em>ve küçülür.</em></h2>
+        <p>Küresel itibar yoktur. Bir olayı görenler bilir; diğerleri onu birinden duyar, adı geçen bir kaynakla ve her anlatışta biraz daha az emin olarak.</p>
+        <span class="src">Örnek isimler ve yüzdeler, kuralı göstermek için çizildi.</span>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="22.2" data-to="23.2" aria-labelledby="c5">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>22:40</b> Pazar</p>
+        <h2 id="c5">Herkesin bir fiyatı var, <em>bir de sana bakışı.</em></h2>
+        <p>Her botun kendi alt ve üst fiyatı vardır. Yakın arkadaş %15, arkadaş %10 az öder, yabancı ortada buluşmak için pazarlık eder; kimse kendini açıkça kandıran satıcıdan almaz.</p>
+        <span class="src">Fiyatlar örnek olarak çizildi.</span>
+      </div></div>
+    </section>
+
+    <section class="chapter last" data-from="23.2" data-to="23.95" aria-labelledby="c6">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>23:35</b> Çıkış</p>
+        <h2 id="c6">Sohbetin ortasında çıkarlar, <em>insanların yaptığı gibi.</em></h2>
+        <p>Sohbet varsayılan olarak sessizdir. Dört fren tekrarı, boş bölge spam'ini ve zincirleme sohbeti oyuncu görmeden keser. Sonra sunucu kararır ve yarın farklı olur.</p>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="rest">
+
+  <section class="statement" aria-labelledby="statement-title">
     <div class="wrap">
-      <ul>
-        <li>Beklemede 0 API çağrısı</li>
-        <li>0 GPU</li>
-        <li>97 test yeşil</li>
+      <h2 id="statement-title" class="reveal">Model yok. GPU yok.<br><em>Sayaç yok.</em></h2>
+      <ul class="facts reveal" aria-label="Bir bakışta">
+        <li><b>0</b> API çağrısı beklemede</li>
+        <li><b>97</b> test yeşil</li>
         <li>Gerçek işletim sistemi entropisi</li>
         <li>Tek doğrulanan eylem yolu</li>
         <li>AzerothCore'da canlı</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="society" aria-labelledby="society-title">
     <div class="wrap">
@@ -199,65 +241,22 @@
         </div>
         <p>Dolu bir sunucu, yaşayan bir sunucu değildir. Socius bir dünyayı canlı hissettiren küçük kararları modeller ve geçmişlerini tutar. Her niyet, bir oyuncunun kullandığı aynı doğrulanan sunucu eylemlerinden geçer.</p>
       </div>
-
-      <div class="ledger">
-        <article class="reveal">
-          <span class="tag">Gruplar</span>
-          <div><h3>Bölgeden önce arkadaşlar</h3><p>Bir rolü eksik grup önce arkadaşlarına sorar, sonra bölgeye bağırır. Bir arkadaş yabancıya kefil olur ve davet gelir.</p></div>
-        </article>
-        <article class="reveal">
-          <span class="tag">Sosyal</span>
-          <div><h3>Yalnızca görenler bilir</h3><p>Küresel itibar yoktur. Bir olay en fazla üç aktarım gider; adı geçen bir kaynakla ve her seferinde biraz daha az emin olarak.</p></div>
-        </article>
-        <article class="reveal">
-          <span class="tag">Ekonomi</span>
-          <div><h3>Fikri olan bir pazar</h3><p>Her botun kendi alt ve üst fiyatı vardır. Arkadaş indirim alır, yabancı ortada buluşur; kimse kendini açıkça kandıran satıcıdan almaz.</p></div>
-        </article>
-        <article class="reveal">
+      <div class="ledger reveal">
+        <article>
           <span class="tag">Loncalar</span>
-          <div><h3>İz bırakan siyaset</h3><p>Loncalar karşılıklı arkadaşlıklardan büyür. Sunucu ilkleri hatırlanır ve bir ninja çekişi loncayı temelli bölebilir.</p></div>
+          <h3>İz bırakan siyaset</h3>
+          <p>Loncalar karşılıklı arkadaşlıklardan büyür. Sunucu ilkleri hatırlanır ve bir ninja çekişi loncayı temelli bölebilir.</p>
         </article>
-        <article class="reveal">
-          <span class="tag">Sohbet</span>
-          <div><h3>Varsayılan sessizlik</h3><p>Dünya "konuş" demedikçe botlar sessiz kalır. Dört fren tekrarı, boş bölge spam'ini ve zincirleme sohbeti oyuncu görmeden keser.</p></div>
-        </article>
-        <article class="reveal">
+        <article>
           <span class="tag">Alışkanlıklar</span>
-          <div><h3>Küçük ritüeller</h3><p>Geçerken buff, düşük canlıyı kurtarma, posta kutusuna koşu, çitten izlenen bir düello. Oyuncuların düşünmeden yaptığı şeyler.</p></div>
+          <h3>Küçük ritüeller</h3>
+          <p>Geçerken buff, düşük canlıyı kurtarma, posta kutusuna koşu, çitten izlenen bir düello. Oyuncuların düşünmeden yaptığı şeyler.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="day" aria-labelledby="day-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">Bir gün, bir ay</p>
-          <h2 id="day-title">Sunucu <em>zaman tutar.</em></h2>
-        </div>
-        <p>Botlar 24 saatlik vardiya tutmaz. Bir hafta deli gibi oynar, bir ay kaybolur ve salı akşamı döner. Nüfus eğrisi ürünün kendisidir, süsü değil.</p>
-      </div>
-
-      <div class="daygrid">
-        <div class="reveal">
-          <div class="heat">
-            <div class="heat-grid" id="heat-grid" aria-hidden="true"></div>
-            <div class="heat-legend"><span><i></i>sakin</span><span><i class="mid"></i>oyunda</span><span><i class="full"></i>akşam boyu</span></div>
-          </div>
-          <p class="heat-cap">Tek bir botun dört simüle haftası: bir coşku, bir sessizlik, salı akşamı bir dönüş. Sabit seed yok, 7/24 çalışma yok.</p>
-          <div class="day-list">
-            <div><b>19:40</b><span>Giriş yapar, bu hafta görmediği iki arkadaşını selamlar.</span></div>
-            <div><b>20:15</b><span>Bir arkadaşının grubuna katılır; tank bölge bağırışından önce sorulmuştur.</span></div>
-            <div><b>22:50</b><span>Adı geçen bir dedikodu duyar, biraz daha az emin olarak anlatır.</span></div>
-            <div><b>00:10</b><span>Sohbetin ortasında çıkar, insanların yaptığı gibi.</span></div>
-          </div>
-        </div>
-        <div class="reveal">
-          <h3 style="font:400 clamp(1.5rem,2.4vw,2rem)/1.15 var(--serif);margin-bottom:14px">Akşamlar ve hafta sonları dolar. Salı öğleni sessiz kalır.</h3>
-          <p style="color:var(--muted);max-width:56ch">Zamanlayıcı iki katmanlı tick çalıştırır: aktif botlar sık düşünür, uyuyan botlar neredeyse hiç maliyet çıkarmaz. 50 botlu bir sunucu, oyuncu bağlı değilken ortalama yarım çekirdek ve birkaç gigabayt kullanır.</p>
-          <p style="color:var(--muted);max-width:56ch;margin-top:12px">Coşku pencereleri, ara verme, düzensiz akşamlar ve asla yalnız kalmama kuralı gerçek oyuncu alışkanlıklarından gelir, cron işinden değil. Dünya bu yüzden pazar günü başka hissettirir.</p>
-        </div>
+        <article>
+          <span class="tag">Hafıza</span>
+          <h3>Tavanı olan bir hafıza</h3>
+          <p>Her bot gördüğü ve duyduğu şeylerin sınırlı bir hafızasını tutar. Eski kayıtlar yığılmak yerine yoğunlaşır, böylece sunucu ucuza çalışır.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -358,7 +357,7 @@
         </div>
       </div>
       <div class="prices-foot">
-        <p>2026 başlangıç fiyatları. Son fiyat faturada. Kart ödemeleri merchant of record Polar üzerinden; Türk alıcı doğrudan TL fatura isteyebilir.</p>
+        <p>2026 başlangıç fiyatları. Son fiyat faturada. Kart ödemeleri merchant of record Paddle üzerinden; Türk alıcı doğrudan TL fatura isteyebilir.</p>
         <a class="btn btn-secondary" href="commercial.html">Tüm şartlar ve katmanlar <span class="arw">↗</span></a>
       </div>
     </div>
@@ -369,12 +368,12 @@
       <div class="try">
         <div class="reveal">
           <p class="eyebrow">Önce dene</p>
-          <h2 id="try-title" style="font:400 clamp(2rem,3.4vw,2.9rem)/1.04 var(--serif);margin:14px 0 16px">Lisanslamadan önce bir gün çalıştır.</h2>
-          <p style="color:var(--muted);max-width:48ch">Çekirdek, çalışma zamanı bağımlılığı olmayan bir Node paketidir. Test paketini, sonra 300 oyunculu demoyu çalıştır. API anahtarı yok, hesap yok, ağ çağrısı yok.</p>
-          <p style="color:var(--muted);max-width:48ch;margin-top:12px">Ticari olmayan sunucuda ücretsiz. Parayla satın alınan tek şey lisanstır.</p>
+          <h2 id="try-title">Lisanslamadan önce bir gün çalıştır.</h2>
+          <p>Çekirdek, çalışma zamanı bağımlılığı olmayan bir Node paketidir. Test paketini, sonra 300 oyunculu demoyu çalıştır. API anahtarı yok, hesap yok, ağ çağrısı yok.</p>
+          <p>Ticari olmayan sunucuda ücretsiz. Parayla satın alınan tek şey lisanstır.</p>
         </div>
         <div class="term reveal">
-          <div class="term-head"><span>terminal</span><button class="copy" data-copy="core" type="button">Kopyala</button></div>
+          <div class="term-head"><span>terminal</span><button class="copy" data-copy="core" data-done-text="Kopyalandı" data-label="Kopyala" type="button">Kopyala</button></div>
           <div class="term-body"><pre id="core"><span class="cmt"># Node.js 22 veya üzeri</span>
 cd packages/socius-core
 npm test        <span class="cmt"># 97 test yeşil</span>
@@ -430,13 +429,14 @@ npm run init:azerothcore</pre></div>
         <h2>Sunucuna bir toplum <em>getir.</em></h2>
         <p>Ticari olmayan bir sunucuda ücretsiz başla. Para döndüğünde tek lisans iki taraf için de işi kolaylaştırır.</p>
       </div>
-      <div class="hero-cta" style="margin-top:0">
+      <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:yusufgunay@gmail.com?subject=Socius%20lisans%20sorusu">Lisans iste <span class="arw">↗</span></a>
         <a class="btn btn-secondary" href="commercial.html">Şartları oku <span class="arw">→</span></a>
       </div>
     </div>
   </div>
 
+  </div>
 </main>
 
 <footer class="site-foot">
@@ -448,8 +448,8 @@ npm run init:azerothcore</pre></div>
       </div>
       <div class="foot-col">
         <h3>Ürün</h3>
-        <a href="#society">Toplum</a>
         <a href="#day">Bir gün</a>
+        <a href="#society">Toplum</a>
         <a href="#proof">Kanıt</a>
         <a href="#license">Lisans</a>
       </div>
@@ -459,6 +459,9 @@ npm run init:azerothcore</pre></div>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/PAPER.md" rel="noopener">Makale</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/WIRE.md" rel="noopener">Wire protokolü</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/LICENSE" rel="noopener">Lisans metni</a>
+        <a href="https://yusufgunay-esq.github.io/terms/" rel="noopener">Satış şartları</a>
+        <a href="https://yusufgunay-esq.github.io/privacy/" rel="noopener">Gizlilik</a>
+        <a href="https://yusufgunay-esq.github.io/refunds/" rel="noopener">İade politikası</a>
       </div>
       <div class="foot-col">
         <h3>İletişim</h3>
@@ -474,7 +477,8 @@ npm run init:azerothcore</pre></div>
   </div>
 </footer>
 
+<script type="application/json" id="realm-cfg">{"lang":"tr","zones":["Başkent","Rıhtım","Eski orman","Madenler","Kapı","Sırt"],"t":{"party":"grup","certainty":"kesinlik","saw":"gördü","deed":"loot'u ninjaladı","closeFriend":"yakın arkadaş, −%15","friend":"arkadaş, −%10","stranger":"yabancı, pazarlık","ask":"istek","illustrative":"örnek","sys":["{x} bir loot'u ninjaladı. {w} gördü.","{b} duydu, kaynak {w}. Kesinlik %80.","{c} duydu, kaynak {b}. Kesinlik %60.","{d} duydu, kaynak {c}. Son aktarım, kesinlik %42."]}}</script>
 <script src="../assets/site.js" defer></script>
-<script src="../assets/day.js" defer></script>
+<script src="../assets/realm.js" defer></script>
 </body>
 </html>

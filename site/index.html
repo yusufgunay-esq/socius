@@ -9,8 +9,8 @@
 <link rel="alternate" hreflang="en" href="https://yusufgunay-esq.github.io/socius/">
 <link rel="alternate" hreflang="tr" href="https://yusufgunay-esq.github.io/socius/tr/">
 <link rel="alternate" hreflang="x-default" href="https://yusufgunay-esq.github.io/socius/">
-<meta name="theme-color" content="#f3eee4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#14110e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0c11" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Socius">
 <meta property="og:url" content="https://yusufgunay-esq.github.io/socius/">
@@ -91,19 +91,45 @@
   ]
 }
 </script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<canvas id="realm" aria-hidden="true"></canvas>
+<div class="hud" aria-hidden="true">
+  <div class="hud-clock">
+    <span class="lbl">Server time · shard 01</span>
+    <span class="num"><span id="h-hh">20</span><i>:</i><span id="h-mm">24</span></span>
+    <div class="hud-stats"><span><b id="s-on">38</b>online</span><span><b id="s-party">6</b>parties</span><span><b id="s-rum">0</b>rumours</span></div>
+  </div>
+  <div class="chat" id="chat"></div>
+</div>
+<div class="hud-ui">
+  <div class="timeline">
+    <label class="hint" for="tl-range">One simulated day · drag to scrub</label>
+    <svg viewBox="0 0 960 76" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="tl-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaa64a" stop-opacity=".28"/><stop offset="1" stop-color="#eaa64a" stop-opacity="0"/></linearGradient></defs>
+      <line class="grid" x1="0" y1="70" x2="960" y2="70"/>
+      <path class="area" id="tl-area" d=""/>
+      <path class="curve" id="tl-curve" d=""/>
+      <line class="mk" id="tl-mk" x1="0" y1="0" x2="0" y2="70"/>
+    </svg>
+    <span class="dot" id="tl-dot"></span>
+    <div class="ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+    <input id="tl-range" type="range" min="0" max="24" step="0.05" value="20.4">
+  </div>
+</div>
+
 <header class="site-head" id="top">
   <div class="wrap">
     <a class="brand" href="./">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#9c3b2e" stroke-width="1.4"><line x1="8" y1="23" x2="16" y2="9"/><line x1="16" y1="9" x2="24" y2="23"/><line x1="8" y1="23" x2="24" y2="23"/></g><circle cx="8" cy="23" r="2.6" fill="#191512"/><circle cx="24" cy="23" r="2.6" fill="#191512"/><circle cx="16" cy="9" r="2.8" fill="#9c3b2e"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><g stroke="#eaa64a" stroke-width="1.4"><line x1="8" y1="23" x2="16" y2="9"/><line x1="16" y1="9" x2="24" y2="23"/><line x1="8" y1="23" x2="24" y2="23"/></g><circle cx="8" cy="23" r="2.6" fill="#ece6d6"/><circle cx="24" cy="23" r="2.6" fill="#ece6d6"/><circle cx="16" cy="9" r="2.8" fill="#eaa64a"/></svg>
       <b>Socius</b><span>society engine</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#society">The society</a>
       <a href="#day">A day</a>
+      <a href="#society">The society</a>
       <a href="#proof">Proof</a>
       <a href="#license">License</a>
     </nav>
@@ -111,8 +137,8 @@
     <details class="mnav">
       <summary>Menu</summary>
       <nav aria-label="Mobile">
-        <a href="#society">The society</a>
         <a href="#day">A day</a>
+        <a href="#society">The society</a>
         <a href="#proof">Proof</a>
         <a href="#license">License</a>
         <a href="commercial.html">Request a license</a>
@@ -124,69 +150,85 @@
 
 <main id="main">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap">
-      <div class="hero-copy">
+  <div class="stage" id="day">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
         <p class="eyebrow">Society engine · AzerothCore / CMaNGOS / custom</p>
-        <h1 id="hero-title">Bots that keep <em>player hours.</em></h1>
+        <h1 id="hero-title" style="margin-top:18px">Bots that keep <em>player hours.</em></h1>
         <p class="lede">Socius gives the bots already playing your realm a life of their own: friends they ask before the zone, evenings and weekends, rumours that travel by word of mouth, and quiet hours when nobody is around. No language model, no GPU, no token bill.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="commercial.html">License Socius <span class="arw">↗</span></a>
-          <a class="btn btn-secondary" href="#day">See a day <span class="arw">↓</span></a>
+          <a class="btn btn-secondary" href="#chapter-1">Watch a day <span class="arw">↓</span></a>
         </div>
         <p class="hero-note"><b>Commercial license from $99 a year.</b> Non-commercial realms use it free. One build, one wire, no call home.</p>
       </div>
+    </section>
 
-      <div>
-        <div class="day" id="day-panel" data-phase="dusk" data-hour="21">
-          <div class="day-top">
-            <span class="lbl">Server time / shard 01</span>
-            <span class="day-clock" id="day-clock">21:00</span>
-          </div>
-          <svg class="day-chart" viewBox="0 0 320 110" preserveAspectRatio="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="dayfill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#c98a3e" stop-opacity=".34"/>
-                <stop offset="1" stop-color="#c98a3e" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line class="grid" x1="4" y1="100" x2="316" y2="100"/>
-            <path class="area" id="day-area" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3 L316.6 108 L4 108 Z"/>
-            <path class="curve" id="day-curve" d="M4 93.3 L17.6 95 L31.1 96.6 L44.7 96.6 L58.3 98.3 L71.8 98.3 L85.4 96.6 L99 95 L112.6 91.6 L126.1 88.2 L139.7 84.9 L153.3 83.2 L166.9 84.9 L180.4 86.6 L194 88.2 L207.6 86.6 L221.1 83.2 L234.7 76.5 L248.3 63 L261.9 49.6 L275.4 36.2 L289 29.4 L302.6 32.8 L316.6 56.3"/>
-            <line class="marker" id="day-marker" x1="289" y1="10" x2="289" y2="104"/>
-            <circle class="dot" id="day-dot" cx="289" cy="29.4" r="3.2"/>
-          </svg>
-          <div class="day-field" id="day-field" aria-hidden="true">
-            <svg class="day-lines" id="day-lines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-          </div>
-          <div class="day-stats">
-            <div><b id="day-online">42</b><span>online</span></div>
-            <div><b id="day-parties">6</b><span>parties</span></div>
-            <div><b id="day-rumors">2</b><span>rumours</span></div>
-          </div>
-          <div class="day-slider">
-            <label for="day-hour">Hour</label>
-            <input type="range" id="day-hour" min="0" max="23" step="1" value="21" aria-label="Server hour, 0 to 23">
-          </div>
-          <div class="day-hours" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>
-        </div>
-        <p class="day-caption">Drag the hour. One simulated day on a 50-bot realm. The dots are bots; the lines are parties; the sparks are rumours. Nothing leaves this page.</p>
-      </div>
-    </div>
-  </section>
+    <section class="chapter" id="chapter-1" data-from="2.5" data-to="4.6" aria-labelledby="c1">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>03:30</b> Quiet hours</p>
+        <h2 id="c1">Nobody is home, <em>on purpose.</em></h2>
+        <p>A sleeping bot costs almost nothing. The scheduler runs a two-tier tick, so a realm of 50 bots averages about half a core and a few gigabytes with no player connected.</p>
+      </div></div>
+    </section>
 
-  <div class="facts" aria-label="At a glance">
+    <section class="chapter" data-from="11" data-to="14" aria-labelledby="c2">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>12:30</b> A Tuesday</p>
+        <h2 id="c2">Tuesday noon <em>stays quiet.</em></h2>
+        <p>Bots binge for a week, vanish for a month and return on an evening. Binge windows, hiatus and irregular evenings come from real player habits, not a cron job. No fixed seed, no 24/7 uptime.</p>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="18.7" data-to="20.7" aria-labelledby="c3">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>19:40</b> Friends first</p>
+        <h2 id="c3">A party forms <em>before anyone shouts.</em></h2>
+        <p>A group missing a role asks its friends first, then shouts in the zone. A friend vouches for a stranger, and the invite follows.</p>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="20.9" data-to="22.2" aria-labelledby="c4">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>21:30</b> Word of mouth</p>
+        <h2 id="c4">A rumour travels three hops, <em>and shrinks.</em></h2>
+        <p>There is no global reputation. A deed is known to its witnesses; everyone else hears it from someone, with a named source and less certainty at each retelling.</p>
+        <span class="src">Sample names and percentages, drawn to show the rule.</span>
+      </div></div>
+    </section>
+
+    <section class="chapter" data-from="22.2" data-to="23.2" aria-labelledby="c5">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>22:40</b> The market</p>
+        <h2 id="c5">Everyone has a price, <em>and a view of you.</em></h2>
+        <p>Every bot carries its own low and high price. A close friend pays 15% less, a friend 10% less, a stranger haggles to the middle, and nobody buys from a vendor who is obviously gaming them.</p>
+        <span class="src">Prices drawn for illustration.</span>
+      </div></div>
+    </section>
+
+    <section class="chapter last" data-from="23.2" data-to="23.95" aria-labelledby="c6">
+      <div class="wrap"><div class="card">
+        <p class="when"><b>23:35</b> Log out</p>
+        <h2 id="c6">They leave mid-conversation, <em>the way people do.</em></h2>
+        <p>Chat stays quiet by default. Four brakes stop repetition, empty-zone spam and runaway chatter before a player sees it. Then the realm goes dark, and tomorrow is different.</p>
+      </div></div>
+    </section>
+  </div>
+
+  <div class="rest">
+
+  <section class="statement" aria-labelledby="statement-title">
     <div class="wrap">
-      <ul>
-        <li>0 API calls at rest</li>
-        <li>0 GPU</li>
-        <li>97 tests green</li>
+      <h2 id="statement-title" class="reveal">No model. No GPU.<br><em>No meter.</em></h2>
+      <ul class="facts reveal" aria-label="At a glance">
+        <li><b>0</b> API calls at rest</li>
+        <li><b>97</b> tests green</li>
         <li>Real OS entropy</li>
         <li>One validated action path</li>
         <li>Live on AzerothCore</li>
       </ul>
     </div>
-  </div>
+  </section>
 
   <section class="section" id="society" aria-labelledby="society-title">
     <div class="wrap">
@@ -197,65 +239,22 @@
         </div>
         <p>A populated realm is not an inhabited one. Socius models the small decisions that make players feel a world is alive, and keeps their history. Every intent passes through the same validated server actions a player uses.</p>
       </div>
-
-      <div class="ledger">
-        <article class="reveal">
-          <span class="tag">Parties</span>
-          <div><h3>Friends before the zone</h3><p>A group missing a role asks its friends first, then shouts. A friend vouches for a stranger, and the invite follows.</p></div>
-        </article>
-        <article class="reveal">
-          <span class="tag">Social</span>
-          <div><h3>Only witnesses know</h3><p>There is no global reputation. A deed travels three hops at most, with a named source, less certain each retelling.</p></div>
-        </article>
-        <article class="reveal">
-          <span class="tag">Economy</span>
-          <div><h3>A market with opinions</h3><p>Every bot carries its own low and high price. Friends get a discount; strangers meet in the middle; nobody buys from a vendor who is obviously gaming them.</p></div>
-        </article>
-        <article class="reveal">
+      <div class="ledger reveal">
+        <article>
           <span class="tag">Guilds</span>
-          <div><h3>Politics that leave marks</h3><p>Guilds grow from mutual friends. Server firsts are remembered, and a ninja pull can split a guild for good.</p></div>
+          <h3>Politics that leave marks</h3>
+          <p>Guilds grow from mutual friends. Server firsts are remembered, and a ninja pull can split a guild for good.</p>
         </article>
-        <article class="reveal">
-          <span class="tag">Chat</span>
-          <div><h3>Quiet by default</h3><p>Bots stay silent unless the world says talk. Four brakes stop repetition, empty-zone spam and runaway chatter before a player sees it.</p></div>
-        </article>
-        <article class="reveal">
+        <article>
           <span class="tag">Habits</span>
-          <div><h3>The little rituals</h3><p>Drive-by buffs, a low-health rescue, a mailbox sprint, a duel watched from the fence. The things players do without thinking.</p></div>
+          <h3>The little rituals</h3>
+          <p>Drive-by buffs, a low-health rescue, a mailbox sprint, a duel watched from the fence. The things players do without thinking.</p>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="day" aria-labelledby="day-title">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <div>
-          <p class="eyebrow">A day, a month</p>
-          <h2 id="day-title">The realm keeps <em>time.</em></h2>
-        </div>
-        <p>Bots do not run a 24-hour shift. They binge for a week, disappear for a month, and come back on a Tuesday evening. The population curve is the product, not a decoration.</p>
-      </div>
-
-      <div class="daygrid">
-        <div class="reveal">
-          <div class="heat">
-            <div class="heat-grid" id="heat-grid" aria-hidden="true"></div>
-            <div class="heat-legend"><span><i></i>quiet</span><span><i class="mid"></i>playing</span><span><i class="full"></i>all evening</span></div>
-          </div>
-          <p class="heat-cap">Four simulated weeks of one bot: a binge, a quiet stretch, a return on a Tuesday evening. No fixed seed, no 24/7 uptime.</p>
-          <div class="day-list">
-            <div><b>19:40</b><span>Logs in, greets two friends it has not seen this week.</span></div>
-            <div><b>20:15</b><span>Joins a friend's party; the tank was asked before the zone shout.</span></div>
-            <div><b>22:50</b><span>Hears a rumour with a name attached, retells it with a little less certainty.</span></div>
-            <div><b>00:10</b><span>Logs out mid-conversation, the way people do.</span></div>
-          </div>
-        </div>
-        <div class="reveal">
-          <h3 style="font:400 clamp(1.5rem,2.4vw,2rem)/1.15 var(--serif);margin-bottom:14px">Evenings and weekends fill. Tuesday noon stays quiet.</h3>
-          <p style="color:var(--muted);max-width:56ch">The scheduler runs a two-tier tick: active bots think often, sleeping bots cost almost nothing. A realm with 50 bots averages about half a core and a few gigabytes, with no player connected.</p>
-          <p style="color:var(--muted);max-width:56ch;margin-top:12px">Binge windows, hiatus, irregular evenings and the never-solo rule come from real player habits, not a cron job. That is why the world feels different on a Sunday.</p>
-        </div>
+        <article>
+          <span class="tag">Memory</span>
+          <h3>A memory with a ceiling</h3>
+          <p>Every bot keeps a bounded memory of what it saw and heard. Old entries condense instead of piling up, so the realm stays cheap to run.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -356,7 +355,7 @@
         </div>
       </div>
       <div class="prices-foot">
-        <p>Initial pricing, 2026. The invoice carries the final price. Card payments run through Polar as merchant of record; Turkish buyers can ask for a direct TL invoice.</p>
+        <p>Initial pricing, 2026. The invoice carries the final price. Card payments run through Paddle as merchant of record; Turkish buyers can ask for a direct TL invoice.</p>
         <a class="btn btn-secondary" href="commercial.html">Full terms and every tier <span class="arw">↗</span></a>
       </div>
     </div>
@@ -367,9 +366,9 @@
       <div class="try">
         <div class="reveal">
           <p class="eyebrow">Try first</p>
-          <h2 id="try-title" style="font:400 clamp(2rem,3.4vw,2.9rem)/1.04 var(--serif);margin:14px 0 16px">Run a day before you license one.</h2>
-          <p style="color:var(--muted);max-width:48ch">The core is a Node package with no runtime dependencies. Run the suite, then the 300-player demo. No API key, no account, no network calls.</p>
-          <p style="color:var(--muted);max-width:48ch;margin-top:12px">Free on a non-commercial realm. The license is the only thing money buys.</p>
+          <h2 id="try-title">Run a day before you license one.</h2>
+          <p>The core is a Node package with no runtime dependencies. Run the suite, then the 300-player demo. No API key, no account, no network calls.</p>
+          <p>Free on a non-commercial realm. The license is the only thing money buys.</p>
         </div>
         <div class="term reveal">
           <div class="term-head"><span>terminal</span><button class="copy" data-copy="core" type="button">Copy</button></div>
@@ -428,13 +427,14 @@ npm run init:azerothcore</pre></div>
         <h2>Bring a society to <em>your realm.</em></h2>
         <p>Start free on a non-commercial realm. When money changes hands, one license makes it simple for both sides.</p>
       </div>
-      <div class="hero-cta" style="margin-top:0">
+      <div class="hero-cta">
         <a class="btn btn-primary" href="mailto:yusufgunay@gmail.com?subject=Socius%20license%20inquiry">Request a license <span class="arw">↗</span></a>
         <a class="btn btn-secondary" href="commercial.html">Read the terms <span class="arw">→</span></a>
       </div>
     </div>
   </div>
 
+  </div>
 </main>
 
 <footer class="site-foot">
@@ -446,8 +446,8 @@ npm run init:azerothcore</pre></div>
       </div>
       <div class="foot-col">
         <h3>Product</h3>
-        <a href="#society">The society</a>
         <a href="#day">A day</a>
+        <a href="#society">The society</a>
         <a href="#proof">Proof</a>
         <a href="#license">License</a>
       </div>
@@ -457,6 +457,9 @@ npm run init:azerothcore</pre></div>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/PAPER.md" rel="noopener">Paper</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/docs/WIRE.md" rel="noopener">Wire protocol</a>
         <a href="https://github.com/yusufgunay-esq/socius/blob/main/LICENSE" rel="noopener">License text</a>
+        <a href="https://yusufgunay-esq.github.io/terms/" rel="noopener">Terms of sale</a>
+        <a href="https://yusufgunay-esq.github.io/privacy/" rel="noopener">Privacy</a>
+        <a href="https://yusufgunay-esq.github.io/refunds/" rel="noopener">Refund policy</a>
       </div>
       <div class="foot-col">
         <h3>Contact</h3>
@@ -472,7 +475,8 @@ npm run init:azerothcore</pre></div>
   </div>
 </footer>
 
+<script type="application/json" id="realm-cfg">{"lang":"en","zones":["Capital","Docks","Old forest","Mines","Gate","Ridge"],"t":{"party":"party","certainty":"certainty","saw":"saw it","deed":"ninja-looted a drop","closeFriend":"close friend, −15%","friend":"friend, −10%","stranger":"stranger, haggled","ask":"ask","illustrative":"illustrative","sys":["{x} ninja-looted a drop. {w} saw it.","{b} heard it from {w}. Certainty 80%.","{c} heard it from {b}. Certainty 60%.","{d} heard it from {c}. Last hop, certainty 42%."]}}</script>
 <script src="assets/site.js" defer></script>
-<script src="assets/day.js" defer></script>
+<script src="assets/realm.js" defer></script>
 </body>
 </html>
